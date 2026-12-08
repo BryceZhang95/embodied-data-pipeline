@@ -72,6 +72,11 @@ def main():
     f.add_argument("profile", type=Path)
     f.add_argument("dataset", type=Path)
     f.add_argument("unit")
+    post = cmds.add_parser("postprocess", help="postprocess a completed ABC or YAM legacy dataset")
+    post.add_argument("dataset", choices=("abc","yam"))
+    post.add_argument("--root", type=Path, help="legacy dataset root; defaults to the production mount")
+    post.add_argument("--output", type=Path, help="separate candidate directory (default: ROOT/postprocessed-v1)")
+    post.add_argument("--check-only", action="store_true", help="validate the completion inventory without writing")
     a = cmds.add_parser("audit", help="read-only audit; stdout is JSON, exit 1 if gaps found")
     a.add_argument("path",type=Path)
     a.add_argument("--all", action="store_true", help="path is standard_v3; inspect all unit directories")
@@ -80,6 +85,16 @@ def main():
     a.add_argument("--ledger", type=Path, help="external per-unit QC JSONL for --training; single unit only")
     a.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
+    if args.command == "postprocess":
+        from release.postprocess import run
+        try:
+            result = run(args.dataset, args.root, args.output, args.check_only)
+        except (OSError, ValueError, TypeError, KeyError, RuntimeError) as exc:
+            result = {"status":"error","reason":str(exc)}
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        if result["status"] == "waiting_for_legacy_completion":
+            return 2
+        return int(result["status"] not in ("ready","complete"))
     if args.command == "finalize":
         print(build(args.profile, args.dataset, args.unit, work=args.work))
         return 0

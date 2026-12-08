@@ -137,7 +137,28 @@ def map_views(src, out, info, row, rec, idx, paths, role_counts, plan):
         rec["qc_results"]["integrity"]["result"]["views"][role]["path"] = view["path"]
 
 
-def recover(args, tmp):
+ABC_INVENTORY_SHA = "97a615105a83bfc18f2143009d36e565630e32b0eee573b22ba0604604c581f1"
+
+
+def abc_inventory(path):
+    """One pinned inventory read for every unit in a dataset-wide postprocess."""
+    if hashlib.sha256(path.read_bytes()).hexdigest() != ABC_INVENTORY_SHA:
+        raise ValueError("unexpected ABC source inventory")
+    episodes, labels = set(), {}
+    with gzip.open(path, "rt") as stream:
+        for line in stream:
+            row = json.loads(line)
+            name = row["path"]
+            if name.endswith("/episode.mcap"):
+                if name in episodes:
+                    raise ValueError(f"duplicate source episode {name}")
+                episodes.add(name)
+            elif name.endswith("/annotation.mcap"):
+                labels[name] = row
+    return episodes, labels
+
+
+def recover(args, tmp, *, inventory=None):
     plan = None
     yam = args.yam_references is not None
     if yam:
@@ -159,20 +180,9 @@ def recover(args, tmp):
         original = dict(enumerate(plan["episodes"]))
         if args.abc_inventory is None:
             raise ValueError("--abc-inventory must point to the pinned ABC sources.jsonl.gz")
-        if (
-            hashlib.sha256(args.abc_inventory.read_bytes()).hexdigest()
-            != "97a615105a83bfc18f2143009d36e565630e32b0eee573b22ba0604604c581f1"
-        ):
-            raise ValueError("unexpected ABC source inventory")
-        wanted = {str(Path(rel).with_name("annotation.mcap")) for rel in original.values()}
-        with gzip.open(args.abc_inventory, "rt") as stream:
-            expected_labels = {
-                r["path"]: r
-                for line in stream
-                if "annotation.mcap" in line
-                for r in [json.loads(line)]
-                if r["path"] in wanted
-            }
+        expected, expected_labels = inventory if inventory is not None else abc_inventory(args.abc_inventory)
+        if not set(original.values()).issubset(expected):
+            raise ValueError("ABC unit contains episodes outside the pinned source inventory")
     selected = set(args.episodes) if args.episodes else original.keys()
     out = tmp / "standard_v3"
     meta = out / "meta"

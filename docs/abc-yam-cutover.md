@@ -1,4 +1,4 @@
-# ABC 和 YAM 如何从旧作业切换
+# ABC 和 YAM 的真实数据验收
 
 2026-12-08 用真实数据验证。ABC 在 211 读原始 MCAP，YAM 在 29 读源 Parquet、发布方任务表和原视频。每个样本同时对照旧转换结果、从源重算的结果和复用旧 checkpoint 的结果。工作目录与生产分离。下面的命令用于写**新的候选目录**。
 
@@ -19,69 +19,9 @@
 
 实机样本可在 211 的 `/mnt/data/zhangqinchuan/parity-1208/verified-output/standard_v3/{with,control}` 和 29 的 `/tmp/standard55-parity-1208/complete-task-release/standard_v3/spell_out_CVPR` 查看。29 的 /tmp 属于试验空间，长期证据保存在仓库。
 
-## 两个窗口都使用同一个版本
+## 生产执行方式
 
-使用个人私库的 v0.1.1，在各自独立的只读版本工作区运行。共享 checkout 仍可供其它作业读取。新版本会将原始 episode 身份同步写入 episodes.jsonl 和 unified_train_index.jsonl。独立试验中，局部编号 0、1 对应 YAM 原集 323、344。全量 YAM 的原集顺序保持。
-
-~~~sh
-repo=/mnt/sfs_turbo/zhangqinchuan/code/embodied-data-pipeline-v0.1.1
-cd "$repo"
-git describe --exact-match --tags HEAD
-~~~
-
-**ABC 窗口（211）。** 继续使用现有下载器和固定源清单。切换处理时，以一个已完成单元为界，冻结旧回执，只给新 worker 分配尚未领取的单元。新任务的 manifest 必须把 media 指到本轮独立缓存。用公共仓库的 abc_mcap.py 和标准写入器，既有的 source-mask、时钟及 480 高等比视频规则继续生效。
-
-~~~sh
-py=/mnt/data/zhangqinchuan/envs/embodied-data-pipeline-v1/bin/python
-abc=/mnt/sfs/public/datasets/abc-130k
-work="$abc/work-v0.1.1"
-candidate="$abc/candidate-v0.1.1"
-rev=d4c79f5aecb902f3157e6139661cb1b0b2a36689
-# units 是含有独立 media 路径的 manifest 目录；unit 是其中一个就绪文件名
-"$py" -m standard55_pipeline --adapter standard55_pipeline/adapters/abc_mcap.py \
-  --source "$units" --task "$unit" --source-revision "$rev" --output "$work/new"
-"$py" pipeline.py finalize "$work/new/$unit" examples/profiles/abc-train.json "$candidate" "$unit"
-~~~
-
-**ABC 已完成单元。** 先在旧 checkpoint 上扫描有监督的夹爪，再从旧行组、训练窗口和原生标注恢复标准产物。下面的 unit 是 train 单元。validation 需要与实际源 split 对应的 profile，并另做一个 validation 样本验收。确认源清单、旧 QC 与原生标注一致后，可复用视频、55D 和审核结论。
-
-~~~sh
-abc=/mnt/sfs/public/datasets/abc-130k
-old="$abc/processing-v3/$unit"
-"$py" scripts/check_gripper_range.py "$old"
-"$py" scripts/recover_checkpoint.py --abc-manifest "$abc/standard55-work/$rev/units/$unit" \
-  --abc-inventory /mnt/data/zhangqinchuan/dataset_pilot/inputs/sources.jsonl.gz \
-  --work "$work/recovered/$unit" "$old"
-"$py" pipeline.py finalize "$work/recovered/$unit" examples/profiles/abc-train.json "$candidate" "$unit"
-~~~
-
-**YAM 窗口（29）。** 现有生产按源分片保存可恢复的 .yam-parts。最省改动的切换点是当前分片写完之后。冻结已完成的旧分片，把未领取的分片交给公共 runner，写入单独的 new-parts。下载和参考资产继续使用原来的位置。即使旧调度器已经生成合并目录，也从分片读取训练证据。待分片齐全，从两处各选唯一的已完成版本，按源顺序聚合，再走 finalize。它会对照固定 SHA 的上游集清单，检查各分片覆盖、任务文字、行组和相机偏移，统一任务词表，重新生成全局帧号、训练索引、对应的 QC 路径及必要的语言列。全量入口遇到漏集、重复集或错序会退出。--episodes 只用于独立试验，全量调用省略。独立试验在隔离目录中运行，以旧发布版和 v0.1.1 候选源码执行。试验 profile 使用 real-parity 名称；接入示例使用稳定的 profile_id。正式作业使用上方固定 tag，回执记录可追溯的提交号。
-
-~~~sh
-py=/mnt/sfs_turbo/public/apps/miniforge3/envs/cosmos-framework-py312/bin/python
-yam=/localfolder/public/datasets/yam
-work="$yam/work-v0.1.1"
-candidate="$yam/candidate-v0.1.1"
-refs=/mnt/sfs_turbo/zhangqinchuan/code/yam_production
-export YAM_REFERENCE_DIR="$refs"
-mkdir -p "$work/jobs"
-# 示例为源 data/chunk-000/file-003.parquet。仅在该分片尚未交付时投递。
-echo '{"kind":"yam_v0_data_shard","source":"/localfolder/public/datasets/yam/source/yam","data_chunk_index":0,"data_file_index":3}' > "$work/jobs/003"
-"$py" -m standard55_pipeline --adapter standard55_pipeline/adapters/yam.py \
-  --source "$work/jobs" --task 003 --source-revision yam_processed_v0 --output "$work/new-parts"
-# parts 是 Bash 数组，按源分片顺序列出已冻结的旧、新 checkpoint。每个分片只出现一次。
-# 如果旧版已完成全部分片，直接用 parts=("$yam"/.yam-parts/[0-9][0-9][0-9])。
-"$py" scripts/recover_checkpoint.py --yam-references "$refs" --work "$work/yam" "${parts[@]}"
-"$py" pipeline.py finalize "$work/yam" examples/profiles/yam-train.json "$candidate" yam
-~~~
-
-复核一个具体集时，运行下面的命令。old 是旧 checkpoint 目录，new 是含 meta/、data/ 和 videos/ 的正式单元。两个 ID 分别使用各自的集内编号。
-
-~~~sh
-"$py" scripts/compare_checkpoint.py "$old" "$new" --before-id "$old_id" --after-id "$new_id"
-~~~
-
-两边的 candidate、work 均指新的绝对路径，预留 Parquet 及正式媒体空间。在能硬链接的同一文件系统发布，可复用媒体字节；跨文件系统可能复制整个 MP4。正式单元通过后有 SUCCESS.json。训练仍按 episode-qc.jsonl 的 is_trainable 和训练索引取数，不能用文件存在或 PROCESS_COMPLETE 判定可训练。切换正式数据库、OBS、服务或清理旧文件是后续部署动作。
+ABC 和 YAM 的旧作业各自跑完整库，然后执行一次 `pipeline.py postprocess`。它复用上面的恢复与校验逻辑。两台机器的命令、输入位置、重试和完成标志见[后处理说明](postprocess.md)。
 
 ## 哪些部分需要重跑
 

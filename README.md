@@ -5,7 +5,7 @@
 | 现在要做什么 | 入口 |
 |---|---|
 | 接新数据集，走一遍能实际运行的示例 | [新库接入](docs/onboarding.md) |
-| ABC / YAM 从正在运行的旧流程切换，复用已有分片 | [真实数据验收与切换](docs/abc-yam-cutover.md) |
+| ABC / YAM 整库处理完成后，一次性后处理 | [后处理命令和完成判据](docs/postprocess.md) |
 | 检查旧数据哪里不符合约定 | [验收口径及命令](docs/audit.md) |
 | 看五个库以前是怎么做的，哪些经验已经合并 | [五库复盘及迁移次序](docs/retrospective.md) |
 | 向数据库提交八项 QC，导出 train/validation | [数据库交接](handoff/database/README.md) |
