@@ -43,7 +43,7 @@ def calibrate(table,config,mappings,columns):
             transformed=np.einsum('ij,njk->nik',H,a).reshape(len(table),-1).astype(np.float32)
             columns[f'observation.calibration.{cam}.{kind}']=pa.FixedSizeListArray.from_arrays(pa.array(transformed.ravel()),3*width)
 
-def convert(manifest, output, *, prepared=False):
+def convert(manifest, output, *, prepared=False, evidence=None):
     manifest=Path(manifest).resolve();base=manifest.parent;c=json.loads(manifest.read_text());out=Path(output).resolve()
     from check_manifest import check
     check(c)
@@ -65,7 +65,8 @@ def convert(manifest, output, *, prepared=False):
     stage=out.with_name('.'+out.name+'.building-'+uuid.uuid4().hex);stage.mkdir(parents=True)
     pa.set_cpu_count(1);pa.set_io_thread_count(1)
     try:
-        m=media.prepare(c,c['episodes'],base,stage);pts,decode_report=media.decode_timing(stage,m)
+        m=media.prepare(c,c['episodes'],base,stage,evidence)
+        output_axis,decode_report=media.decode_timing(stage,m,evidence,qualify_native=not prepared)
         vocab=Vocabulary();subvocab=Vocabulary();cache=SourceCache();stats=Stats();epmeta=[];side=[];timing=[];buffer=[];buffer_rows=0;file_number=0;global_row=0
         features=None;maximum_rows=int(c.get('parquet_rows',50000))
         def flush():
@@ -116,7 +117,7 @@ def convert(manifest, output, *, prepared=False):
                 if not np.array_equal(values(t["mask_language"]), [bool(x.strip()) for x in tasktexts]):
                     raise ValueError("task text/physical mask mismatch")
             if maps:
-                main=next(iter(maps));mainmap=maps[main];axis=pts[mainmap['file']][0];a=mainmap['video_frame_offset']
+                main=next(iter(maps));mainmap=maps[main];axis=output_axis(mainmap['file'])[0];a=mainmap['video_frame_offset']
                 timestamp=axis[a:a+n]-axis[a]
             else:timestamp=times['source_timestamp'].copy() if clock['kind'] in ('measured','published') else np.arange(n,dtype=np.float64)/float(c['fps'])
             if prepared and not np.allclose(values(t["timestamp"]), timestamp, rtol=0, atol=1e-4):
@@ -163,7 +164,8 @@ def convert(manifest, output, *, prepared=False):
         if not report['passed']:raise ValueError('Output validation failed: '+str(report['errors'][:5]))
         dump(stage/'SUCCESS.json',{'status':'passed','standard_format_version':VERSION,'frames':global_row,'episodes':len(side),'manifest_sha256':info['custom']['manifest_sha256'],'qc':'qc_report.json'})
         stage.rename(out)
-        return {'output':str(out),'frames':global_row,'episodes':len(side),'video_files':len(m['files']),'passed':True}
+        return {'output':str(out),'frames':global_row,'episodes':len(side),'video_files':len(m['files']),'passed':True,
+                'verified_native':{r['file']:r for r in decode_report if 'media_sha256' in r}}
     except Exception:
         # Keep failed staging for diagnosis; no success marker, no source mutation.
         raise

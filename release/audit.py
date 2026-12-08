@@ -11,7 +11,7 @@ SCALARS = ("frame_index", "episode_index", "index", "task_index", "timestamp", "
            "source_dt", "mask_source_dt", "action_dt", "mask_action_dt")
 
 
-def inspect_unit(root, *, deep=False, layout=True):
+def inspect_unit(root, *, deep=False, layout=True, verified_native=None):
     root = Path(root)
     errors = {}
     result = {"path": str(root), "scope": "full" if deep else "metadata", "issues": errors}
@@ -63,7 +63,7 @@ def inspect_unit(root, *, deep=False, layout=True):
                     errors["mapping." + slot] = sorted(set(missing + errors.get("mapping." + slot, [])))
         if deep:
             from validate import validate
-            verification = validate(root, decode=True, samples=8)
+            verification = validate(root, decode=True, samples=8, verified_native=verified_native)
             result["readback"] = verification
             if verification["passed"]:
                 from release.deep import check_metadata

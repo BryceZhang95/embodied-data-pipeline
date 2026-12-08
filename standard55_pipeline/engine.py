@@ -18,6 +18,8 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from format.tools.language import Vocabulary, encode_segments
+from format.tools.video_evidence import digest, save_axis, source_stamp
+from .video_cache import measure
 from .quality import assess, replay_masks
 
 
@@ -34,7 +36,10 @@ def load_adapter(path):
     return module
 
 
-def decode(path, required_size=None):
+def decode(path, required_size=None, evidence_dir=None, *, media_digest=None):
+    stamp = source_stamp(path)
+    pts = []
+    size = None
     with av.open(str(path)) as container:
         stream = container.streams.video[0]
         stream.codec_context.thread_count = 6
@@ -50,16 +55,27 @@ def decode(path, required_size=None):
             if frame.is_corrupt or frame.pts is None:
                 raise ValueError(f"Invalid decoded frame in {path}")
             t = float(frame.pts * frame.time_base)
+            current_size = frame.width, frame.height
+            if size is not None and current_size != size:
+                raise ValueError(f"Dynamic resolution in {path}")
+            if not np.isfinite(t) or (pts and t <= pts[-1]):
+                raise ValueError(f"Nonmonotonic PTS in {path}")
+            size = current_size
+            pts.append(t)
             if first is None:
                 first = t
             irregular += abs((t - first) * fps - count) > 0.25
             count += 1
         if not count:
             raise ValueError(f"Empty video: {path}")
-        return dict(frames=count, fps=fps, irregular_pts=irregular)
+        stats = dict(frames=count, fps=fps, irregular_pts=irregular)
+        proof = save_axis(evidence_dir, path, pts, size, media_digest) if evidence_dir is not None else None
+        if source_stamp(path) != stamp:
+            raise ValueError(f"Video changed during decode: {path}")
+        return (stats, proof) if evidence_dir is not None else stats
 
 
-def link_views(ep, out, row, fps, measured, declared):
+def link_views(ep, out, row, fps, measured, declared, view_sources, role_sizes):
     views = {}
     for v in ep.views:
         if not re.fullmatch(r"[A-Za-z0-9_-]+", v.role) or v.role in views or min(v.chunk, v.file) < 0:
@@ -67,7 +83,11 @@ def link_views(ep, out, row, fps, measured, declared):
         key = "videos/observation.images." + v.role + "/"
         rel = Path(key) / f"chunk-{v.chunk:03}/file-{v.file:03}.mp4"
         source = v.source.resolve()
-        stats = measured[source].result()
+        if view_sources.setdefault(str(rel), str(source)) != str(source):
+            raise ValueError(f"Video slot changed source: {rel}")
+        stats, proof = measured[source].result()
+        if role_sizes and tuple(role_sizes[v.role]) != (proof["width"], proof["height"]):
+            raise ValueError(f"{v.role}: measured geometry differs from adapter declaration")
         if not source.is_file():
             raise FileNotFoundError(source)
         dest = out / rel
@@ -139,7 +159,7 @@ def check_rows(ep, length, info):
         raise ValueError(f"{eid}: table columns and target features differ")
 
 
-def write_task(plan, task, work, dest, video_workers, first_index=0):
+def write_task(plan, task, work, dest, video_workers, first_index=0, *, video_cache=None):
     stream_views = plan.videos is None
     start = time.monotonic()
     video_wait = numeric_write = 0.0
@@ -182,6 +202,9 @@ def write_task(plan, task, work, dest, video_workers, first_index=0):
     else:
         shutil.copyfile(plan.tasks, meta / "tasks.parquet")
     task_vocab = {r["task_index"]: r["task"] for r in pq.read_table(meta / "tasks.parquet").to_pylist()}
+    view_sources = {}
+    evidence_dir = work / "video-evidence"
+    evidence_dir.mkdir()
     sub_vocab = Vocabulary()
     seen = set()
     rows = []
@@ -200,10 +223,10 @@ def write_task(plan, task, work, dest, video_workers, first_index=0):
             def decode_ready(path, size):
                 if plan.prepare_video:
                     plan.prepare_video(path)
-                return decode(path, size)
+                return measure(path, size, evidence_dir, video_cache, decode)
 
             lazy = stream_views or plan.prepare_video is not None or bool(by_role)
-            measured = {} if lazy else {p: decoders.submit(decode, p, required_size) for p in paths}
+            measured = {} if lazy else {p: decoders.submit(decode_ready, p, required_size) for p in paths}
             for ep in plan.episodes:
                 row = ep.metadata.copy()
                 eid = row["episode_index"]
@@ -220,7 +243,7 @@ def write_task(plan, task, work, dest, video_workers, first_index=0):
                         if path not in measured:
                             size = tuple(by_role[view.role]) if by_role else required_size
                             measured[path] = decoders.submit(decode_ready, path, size)
-                views = link_views(ep, out, row, info["fps"], measured, declared)
+                views = link_views(ep, out, row, info["fps"], measured, declared, view_sources, by_role)
                 before_write = time.monotonic()
                 video_wait += before_write - before_video
                 record, index = assess(ep, info, views, dest / "standard_v3")
@@ -271,8 +294,8 @@ def write_task(plan, task, work, dest, video_workers, first_index=0):
                     first_write = time.monotonic() - start
             if lazy and not stream_views and set(measured) != set(paths):
                 raise ValueError("Manifest contains unreferenced video")
-            for future in measured.values():
-                future.result()
+            proofs = [future.result()[1] for future in measured.values()]
+            dump(evidence_dir / "files.json", dict(sources=proofs, views=view_sources))
     finally:
         if writer:
             writer.close()
@@ -288,7 +311,8 @@ def write_task(plan, task, work, dest, video_workers, first_index=0):
     dump(meta / "info.json", info)
     replay_start = time.monotonic()
     checks = replay_masks(work, out, len(rows))
-    dump(work / "PROCESS_COMPLETE.json", dict(task=task, episodes=len(rows), frames=offset - first_index, **checks))
+    dump(work / "PROCESS_COMPLETE.json", dict(task=task, episodes=len(rows), frames=offset - first_index,
+         video_evidence_sha256=digest(evidence_dir / "files.json"), **checks))
     if stream_views:
         return dict(first_write_s=first_write, writer_total_s=time.monotonic()-start,
                     video_wait_s=video_wait, assess_and_write_s=numeric_write,
@@ -316,7 +340,7 @@ def _publish_task(adapter, source, output, task, video_workers):
     plan = load_adapter(adapter).open_task(source / task)
     work = Path(tempfile.mkdtemp(dir=output, prefix="." + task + "-"))
     try:
-        timings = write_task(plan, task, work, dest, video_workers)
+        timings = write_task(plan, task, work, dest, video_workers, video_cache=output / ".video-qc-cache")
         run_info = output/".pipeline-run.json"
         if run_info.is_file():
             receipt = work/"PROCESS_COMPLETE.json"

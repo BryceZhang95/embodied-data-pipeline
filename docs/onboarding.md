@@ -8,10 +8,18 @@ demo=$(mktemp -d)
 python standard55_pipeline/examples/make_fixture.py "$demo/source/u"
 python -m standard55_pipeline --source "$demo/source" --output "$demo/work" --task u --source-revision fixture-v1 --adapter standard55_pipeline/adapters/example_npz.py
 python pipeline.py finalize "$demo/work/u" examples/npz-profile.json "$demo/release" u
-python pipeline.py audit --deep --training "$demo/release/standard_v3/u"
+python pipeline.py audit --training "$demo/release/standard_v3/u"
 ~~~
 
 验收返回 2 集、90 帧。两集都保留，示例适配器将它们设为待人审；第二集额外带 episode_mask_not_constant。第一集第 2 至 8 帧的 subtask_index 为 0，第 9 帧回到 -1。mask_language 表示本帧的任务文本非空；空白子任务段可以同时有任务级指令。
+
+## 视频质检、发布和重试
+
+并行适配器在首次完整解码时检查坏帧、尺寸、实际显示时间和时钟规律，同时保存每帧时间戳。相同源文件按内容 SHA-256 在同一固定版本工作目录下共用 `.video-qc-cache/`，并发任务使用文件锁。完成的单元在 `video-evidence/` 留下可独立使用的证据，完成回执绑定证据清单。缓存空间主要是每帧 8 字节的时间戳，另有每个文件的检查摘要。
+
+`finalize` 对原样发布的 MP4（硬链接或逐字节复制）从质检证据生成最终时间戳表。发布前核对实际 MP4 和时间戳文件的 SHA-256，逐集对照 staging 的相机槽位、文件、帧偏移、区间长度与行数，并用正式读取器抽帧。动作、mask、训练窗口与台账照常从磁盘核对。重新封装、合并或编码后的媒体走输出完整解码；只有旧完成回执且缺少逐帧证据的单元沿用完整验证。独立取证或怀疑历史文件损坏时，可显式运行 `audit --deep --training` 强制重新解码。日常发布查看 `SUCCESS.json` 的 `media_verification`，其中 `reused_decode` 和 `decoded_here` 为最终验收复用或现场解码的文件数。
+
+源适配阶段失败时，使用相同源版本、适配器和工作目录重试。失败任务重写数值行，完整且匹配的媒体证据按文件复用，尚未形成回执的视频重新解码。发布失败时对同一已完成的 staging 单元再执行 `finalize`，重建该单元的候选数据并重新验收。源适配器从 MCAP 抽取图像、重采样或生成新视频的费用单独计算。历史排除原因进入 QC 和索引；不存在的物理末帧仍会阻止该区间发布，不会因跳过重复解码而变为有效帧。
 
 ## 替换示例适配器
 

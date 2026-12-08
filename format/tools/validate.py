@@ -6,9 +6,12 @@ from pathlib import Path
 import numpy as np
 import pyarrow as pa
 import pyarrow.parquet as pq
+from video_evidence import digest
 from common import SLOTS,VECTORS,values
 
-def validate(root,decode=False,samples=5):
+def validate(root,decode=False,samples=5, *, verified_native=None):
+    media_counts = dict(reused_decode=0, decoded_here=0)
+    checked_axes = set()
     root=Path(root);errors=[];sampled=[];frames=0;episodes=[];tables=OrderedDict();seen_files={};intervals=[]
     try:
         info=json.loads((root/'meta/info.json').read_text());custom=info['custom']
@@ -35,6 +38,9 @@ def validate(root,decode=False,samples=5):
         if [e['episode_index'] for e in episodes]!=list(range(len(episodes))):errors.append('Noncontiguous episodes')
         expected_global=0;mode=custom['action']['mode']
         timingrows=pq.ParquetFile(root/'meta/video_timing/episodes.parquet').read().to_pylist();timing={(r['episode_index'],r['camera']):r for r in timingrows}
+        cameras = {k.removeprefix('observation.images.') for k,f in info['features'].items() if f['dtype']=='video'}
+        if len(timingrows) != len(timing) or set(timing) != {(e['episode_index'],cam) for e in episodes for cam in cameras}:
+            raise ValueError('Episode-camera timing membership mismatch')
         for e in episodes:
             ep=e['episode_index'];n=e['length'];s=side[ep]
             if e['dataset_from_index']!=expected_global or e['dataset_to_index']!=expected_global+n:errors.append(f'EP {ep}: global row range')
@@ -124,9 +130,16 @@ def validate(root,decode=False,samples=5):
                 cam=key.removeprefix('observation.images.');prefix='videos/'+key+'/';r=timing[(ep,cam)]
                 path=root/info['video_path'].format(video_key=key,chunk_index=e[prefix+'chunk_index'],file_index=e[prefix+'file_index'])
                 axis=np.load(root/r['pts_path'],mmap_mode='r',allow_pickle=False);first=r['video_frame_offset'];end=first+n
-                if not path.is_file() or axis.dtype!=np.float64 or first<0 or end>len(axis) or not np.isfinite(axis).all() or np.any(np.diff(axis)<=0):errors.append(f'EP {ep}: video interval/PTS')
-                if abs(float(axis[first])-e[prefix+'from_timestamp'])>1e-8:errors.append(f'EP {ep}: video from offset')
-                if e[prefix+'to_timestamp']<=axis[end-1]:errors.append(f'EP {ep}: video to offset')
+                if r['pts_path'] not in checked_axes:
+                    checked_axes.add(r['pts_path'])
+                    if axis.ndim != 1 or axis.dtype != np.float64 or not np.isfinite(axis).all() or np.any(np.diff(axis)<=0):
+                        raise ValueError(f'EP {ep}: invalid PTS axis')
+                if not path.is_file() or r['length'] != n or first < 0 or end > len(axis):
+                    raise ValueError(f'EP {ep}: video interval/length')
+                step = axis[-1]-axis[-2] if len(axis)>1 else 1/info['fps']
+                stop = axis[end] if end<len(axis) else axis[-1]+step
+                if abs(float(axis[first])-e[prefix+'from_timestamp'])>1e-8 or abs(float(stop)-e[prefix+'to_timestamp'])>1e-8:
+                    errors.append(f'EP {ep}: camera interval/PTS')
                 intervals.append((str(path),r['pts_path']))
         if frames!=info['total_frames'] or sum(seen_files.values())!=frames:errors.append('Physical row total mismatch')
         for p,t in tables.items():
@@ -134,7 +147,19 @@ def validate(root,decode=False,samples=5):
                 if name not in info['features']:errors.append('Unregistered field '+name)
         if decode:
             import av
+            published_files = {str(Path(p).relative_to(root)) for p, _ in intervals}
+            if set(verified_native or {}) - published_files:
+                raise ValueError('Verified native media missing from episode-camera index')
             for p,axispath in set(intervals):
+                rel = str(Path(p).relative_to(root))
+                proof = (verified_native or {}).get(rel)
+                if proof:
+                    if (proof['pts_path'] != axispath or digest(p) != proof['media_sha256']
+                            or digest(root/axispath) != proof['pts_sha256']):
+                        raise ValueError(f'Published video or PTS differs from decode evidence: {rel}')
+                    media_counts['reused_decode'] += 1
+                    continue
+                media_counts['decoded_here'] += 1
                 actual=[]
                 with av.open(p) as c:
                     stream=c.streams.video[0];stream.codec_context.thread_count=1
@@ -150,7 +175,7 @@ def validate(root,decode=False,samples=5):
                 row=ds[int(i)];sampled.append({'index':int(i),'episode_index':row['episode_index'],'frame_index':row['frame_index'],'cameras':{k:list(v.shape) for k,v in row.items() if k.startswith('observation.images.') and isinstance(v,np.ndarray)}})
             ds.close()
     except Exception as exc:errors.append(f'{type(exc).__name__}: {exc}')
-    return {'passed':not errors,'errors':errors,'frames':frames,'episodes':len(episodes),'sampled_reads':sampled,'full_decode':decode,'scope':'structural+55D+physical-time+vocabulary+subtasks+actual-PTS; source meaning comes from declared adapter mappings'}
+    return {'passed':not errors,'errors':errors,'frames':frames,'episodes':len(episodes),'sampled_reads':sampled,'full_decode':decode,'media_verification':media_counts,'scope':'structural+55D+physical-time+vocabulary+subtasks+actual-PTS; source meaning comes from declared adapter mappings'}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('root');p.add_argument('--decode',action='store_true');p.add_argument('--samples',type=int,default=8);p.add_argument('--output');a=p.parse_args();r=validate(a.root,a.decode,a.samples)

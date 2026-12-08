@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import pyarrow.parquet as pq
 
@@ -29,7 +30,13 @@ class ReleaseTests(unittest.TestCase):
             mapped = [dict(json.loads(x), source_episode_id=source)
                       for x,source in zip(side.read_text().splitlines(), (323,344), strict=True)]
             side.write_text("".join(json.dumps(r)+"\n" for r in mapped))
-            root = build(REPO/"examples/npz-profile.json",base/"release","u",work=base/"work/u")
+            import media
+            # No full scan or packet index construction is allowed for the shared native file.
+            with (patch.object(media, "decode_output_axis", side_effect=AssertionError("extra full decode")),
+                  patch.object(media, "packet_axis", side_effect=AssertionError("extra packet scan"))):
+                root = build(REPO/"examples/npz-profile.json",base/"release","u",work=base/"work/u")
+            self.assertEqual(json.loads((root/"SUCCESS.json").read_text())["media_verification"],
+                             {"reused_decode": 1, "decoded_here": 0})
             out = subprocess.check_output([sys.executable,"pipeline.py","audit","--deep","--training",str(root)],cwd=REPO)
             result = json.loads(out)["results"][0]
             self.assertTrue(result["passed"],result)

@@ -101,6 +101,10 @@ def handoff(work, out, destination):
             if labels(a,before_words) != labels(b,after_words):
                 raise ValueError(f"episode {eid}: changed frame labels")
             integrity = record["qc_results"]["integrity"]["result"]
+            maps = published[eid]["videos"]
+            roles = [Path(v["path"]).parts[1].removeprefix("observation.images.") for v in old["views"]]
+            if len(roles) != len(set(roles)) or set(roles) != set(maps):
+                raise ValueError(f"episode {eid}: camera roles differ from staged QC")
             for view in old["views"]:
                 camera = Path(view["path"]).parts[1]
                 role = camera.removeprefix("observation.images.")
@@ -108,6 +112,14 @@ def handoff(work, out, destination):
                 path = info["video_path"].format(video_key=camera,chunk_index=row[prefix+"chunk_index"],
                                                 file_index=row[prefix+"file_index"])
                 axis = timing[eid,role]
+                mapping = maps[role]
+                if (Path(mapping["source"]) != (src/view["path"]).resolve()
+                        or mapping["source_from_frame"] != view["frame_offset"]
+                        or mapping["pts_path"] != axis["pts_path"]
+                        or mapping["file"] != path
+                        or mapping["video_frame_offset"] != axis["video_frame_offset"]
+                        or axis["length"] != row["length"]):
+                    raise ValueError(f"episode {eid}: changed {role} video or frame interval")
                 view.update(path=path,frame_offset=axis["video_frame_offset"],
                             frames=len(np.load(out/axis["pts_path"],mmap_mode="r",allow_pickle=False)))
                 if role in integrity.get("views", {}):

@@ -3,10 +3,12 @@ from __future__ import annotations
 import hashlib,os,shutil,uuid
 from pathlib import Path
 from fractions import Fraction
+from functools import lru_cache
 from collections import defaultdict
 import av
 import numpy as np
 from common import dump
+from video_evidence import digest, source_stamp
 
 def _header(path):
     with av.open(str(path)) as container:
@@ -127,8 +129,12 @@ def _concat_group(items, destination, key, file_index):
         temporary.unlink(missing_ok=True)
 
 
-def probe(path):
+def probe(path, known_frames=None):
     h=_header(path)
+    if known_frames is not None:
+        if h['frames'] and h['frames'] != known_frames:
+            raise ValueError(f"Header frame count differs from staged decode: {path}")
+        h['frames'] = known_frames
     if not h['frames']:
         with av.open(str(path)) as c:h['frames']=sum(1 for _ in c.decode(video=0))
     h['codec_name']={'libdav1d':'av1','libaom-av1':'av1'}.get(h['codec'],h['codec'])
@@ -174,11 +180,16 @@ def packet_axis(path, expected):
     if len(a)!=expected or not np.isfinite(a).all() or np.any(np.diff(a)<=0):raise ValueError('Cannot establish one packet / frame ordinal; use a dataset-specific adapter')
     return a
 
-def prepare(config, episodes, base, output):
+def prepare(config, episodes, base, output, evidence=None):
     policy=config['media']['policy'];nominal=float(config['fps']);max_bytes=int(config['media'].get('max_file_bytes',500_000_000))
     if policy not in ('native','normalize'):raise ValueError('media.policy must explicitly be native or normalize')
     if policy=='normalize' and float(config['media']['fps'])!=nominal:raise ValueError('media.fps must equal dataset fps after normalization')
     clips=[];headers={};profiles={};occurrences=defaultdict(int);source_axes={}
+    # A task can reference thousands of video shards; keep only recent memmaps open.
+    @lru_cache(maxsize=16)
+    def staged_axis(source):
+        return np.load(evidence[source]["axis"], mmap_mode="r", allow_pickle=False)
+
     cameras=set(episodes[0]['videos'])
     if not cameras:
         lengths={i:int(e['length']) for i,e in enumerate(episodes)}
@@ -190,16 +201,30 @@ def prepare(config, episodes, base, output):
             if not cam or any(x in cam for x in ['/', '\\', '..']):raise ValueError('Unsafe camera name')
             spec={'path':source} if isinstance(source,str) else source
             p=(base/spec['path']).resolve();h=headers.setdefault(str(p),None)
-            if h is None:h=probe(p);headers[str(p)]=h
+            if h is None:
+                proof = evidence[str(p)] if evidence is not None else None
+                h = probe(p, proof["frames"] if proof else None)
+                headers[str(p)] = h
+                if proof:
+                    if (h['width'], h['height']) != (proof['width'], proof['height']):
+                        raise ValueError(f"Video geometry differs from staged decode: {p}")
             if 'from_timestamp' in spec:
-                if str(p) not in source_axes:source_axes[str(p)]=packet_axis(p,h['frames'])
-                axis=source_axes[str(p)];target=float(spec['from_timestamp']);tolerance=float(spec.get('timestamp_tolerance',1e-4))
-                first=int(np.argmin(np.abs(axis-target)))
+                if evidence is not None:
+                    axis = staged_axis(str(p))
+                else:
+                    if str(p) not in source_axes:
+                        source_axes[str(p)] = packet_axis(p, h['frames'])
+                    axis = source_axes[str(p)]
+                target=float(spec['from_timestamp']);tolerance=float(spec.get('timestamp_tolerance',1e-4))
+                right = int(np.searchsorted(axis, target))
+                first = min({max(0, right-1), min(len(axis)-1, right)}, key=lambda i: (abs(axis[i]-target), i))
                 if abs(axis[first]-target)>tolerance:raise ValueError('Existing episode timestamp does not match actual PTS; review source timing')
             else:first=int(spec.get('from_frame',0))
             length=int(spec.get('length',h['frames']-first))
             if 'to_timestamp' in spec:
-                axis=source_axes[str(p)];end=int(np.searchsorted(axis,float(spec['to_timestamp'])-float(spec.get('timestamp_tolerance',1e-4))))
+                if 'from_timestamp' not in spec:
+                    raise ValueError('to_timestamp requires from_timestamp')
+                end=int(np.searchsorted(axis,float(spec['to_timestamp'])-float(spec.get('timestamp_tolerance',1e-4))))
                 if end-first!=length:raise ValueError('Existing episode time interval / row count mismatch')
             if first<0 or length<=0 or first+length>h['frames']:raise ValueError('Invalid source video frame range')
             declared=float(spec.get('fps',e.get('fps',h['fps'])))
@@ -245,35 +270,71 @@ def prepare(config, episodes, base, output):
             if len(batch)==1:
                 method=_reuse(batch[0][0],p,'auto');offsets={batch[0][1]['episode_index']:0}
             else:
+                if evidence is not None:
+                    for source, *_ in batch:
+                        if digest(source) != evidence[str(source)]['media_sha256']:
+                            raise ValueError(f"Source changed before remux: {source}")
                 rows=_concat_group([x[:3] for x in batch],p,'observation.images.'+cam,i)
                 if any(r['invalid'] for r in rows.values()):raise ValueError('Source packet/frame mismatch; quarantine explicitly in adapter')
                 offsets={ep:r['video_frame_offset'] for ep,r in rows.items()};method='packet_copy_concat'
             for _,row,_,c in batch:
                 mappings[row['episode_index']][cam]=dict(file=str(p.relative_to(output)),video_frame_offset=offsets[row['episode_index']],length=c['length'],chunk_index=i//1000,file_index=i%1000,source=str(c['path']),source_from_frame=c['first'],source_fps=c['source_fps'],image_transform=c['affine'])
-            files.append(dict(cam=cam,path=str(p.relative_to(output)),method=method,sources=[str(x[3]['path']) for x in batch],header=probe(p),reencoded=(policy=='normalize')))
+            files.append(dict(cam=cam,path=str(p.relative_to(output)),method=method,sources=[str(x[3]['path']) for x in batch],header=(batch[0][2] if len(batch)==1 else probe(p)),reencoded=(policy=='normalize')))
     return {'episodes':dict(mappings),'files':files,'lengths':lengths,'policy':policy}
 
-def decode_timing(output, media):
-    """Full decode: exact PTS, finite strictly increasing, no silent corruption skip."""
-    cache={};reports=[]
+def decode_output_axis(path, header):
+    pts = []
+    with av.open(str(path)) as container:
+        stream = container.streams.video[0]
+        stream.codec_context.thread_count = 1
+        for frame in container.decode(stream):
+            if frame.is_corrupt or frame.pts is None:
+                raise ValueError(f"Invalid decoded frame: {path}")
+            if (frame.width, frame.height) != (header["width"], header["height"]):
+                raise ValueError(f"Dynamic resolution requires explicit adapter: {path}")
+            pts.append(float(frame.pts * frame.time_base))
+    return np.asarray(pts, np.float64)
+
+
+def decode_timing(output, media, evidence=None, *, qualify_native=False):
+    """Reuse verified axes only for byte-preserving copies. Remuxed files get decoded."""
+    axis_paths={};reports=[]
     for f in media['files']:
-        p=output/f['path'];pts=[];sizes=set()
-        with av.open(str(p)) as c:
-            s=c.streams.video[0];s.codec_context.thread_count=1
-            for frame in c.decode(s):
-                if getattr(frame,'is_corrupt',False):raise ValueError('Decoder marked corrupt frame: '+str(p))
-                if frame.pts is None:raise ValueError('Frame has no actual PTS: '+str(p))
-                pts.append(float(frame.pts*frame.time_base));sizes.add((frame.width,frame.height))
-        a=np.asarray(pts,np.float64)
-        if len(a)!=f['header']['frames'] or not np.isfinite(a).all() or np.any(np.diff(a)<=0):raise ValueError('Decoded count / actual PTS invalid: '+str(p))
-        if sizes!={(f['header']['width'],f['header']['height'])}:raise ValueError('Dynamic resolution requires explicit adapter')
-        relative=Path(f['path']).relative_to('videos').with_suffix('.pts.npy');q=output/'meta/video_timing'/relative;q.parent.mkdir(parents=True,exist_ok=True);np.save(q,a,allow_pickle=False)
-        cache[f['path']]=(a,str(q.relative_to(output)))
-        reports.append({'file':f['path'],'frames':len(a),'passed':True})
+        p = output / f['path']
+        relative = Path(f['path']).relative_to('videos').with_suffix('.pts.npy')
+        q = output / 'meta/video_timing' / relative
+        q.parent.mkdir(parents=True, exist_ok=True)
+        native = f['method'] in ('copy', 'hardlink', 'hardlink_existing') and not f.get('reencoded')
+        proof = evidence[f['sources'][0]] if native and evidence is not None else None
+        record = dict(file=f['path'], passed=True)
+        if proof:
+            shutil.copyfile(proof['axis'], q)
+            a = np.load(q, mmap_mode='r', allow_pickle=False)
+            record.update(method='stage_decode', media_sha256=proof['media_sha256'],
+                          pts_sha256=proof['pts_sha256'])
+        else:
+            stamp = source_stamp(p)
+            a = decode_output_axis(p, f['header'])
+            np.save(q, a, allow_pickle=False)
+            record['method'] = 'output_decode'
+            if native and qualify_native:
+                record.update(media_sha256=digest(p), pts_sha256=digest(q))
+            if source_stamp(p) != stamp:
+                raise ValueError(f"Output changed during decode: {p}")
+        if (a.dtype != np.float64 or a.shape != (f['header']['frames'],) or not len(a)
+                or not np.isfinite(a).all() or np.any(np.diff(a) <= 0)):
+            raise ValueError(f"Decoded count / actual PTS invalid: {p}")
+        axis_paths[f['path']] = str(q.relative_to(output))
+        reports.append(dict(record, frames=len(a), pts_path=str(q.relative_to(output))))
+    @lru_cache(maxsize=16)
+    def output_axis(file):
+        path = axis_paths[file]
+        return np.load(output / path, mmap_mode="r", allow_pickle=False), path
+
     for ep,cameras in media['episodes'].items():
         for cam,m in cameras.items():
-            a,path=cache[m['file']];first=m['video_frame_offset'];end=first+m['length']
+            a,path=output_axis(m['file']);first=m['video_frame_offset'];end=first+m['length']
             if end>len(a):raise ValueError('Episode beyond decoded video boundary')
             step=(a[-1]-a[-2]) if len(a)>1 else 1/float(next(f['header']['fps'] for f in media['files'] if f['path']==m['file']))
             m.update(from_timestamp=float(a[first]),to_timestamp=float(a[end]) if end<len(a) else float(a[-1]+step),pts_path=path)
-    return cache,reports
+    return output_axis,reports

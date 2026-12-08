@@ -28,13 +28,15 @@ def build(manifest, dataset, unit, ledger=None, work=None):
     with tempfile.TemporaryDirectory(prefix=".build-", dir=parent) as tmp:
         out = Path(tmp)/unit
         if work is None:
-            convert(manifest, out)
+            built = convert(manifest, out)
         else:
             from release import staged
             document = staged.manifest(work.resolve(), manifest, Path(tmp))
-            convert(document, out, prepared=True)
+            from video_evidence import staged_evidence
+            evidence = staged_evidence(work)
+            built = convert(document, out, prepared=True, evidence=evidence)
             staged.handoff(work.resolve(), out, dest)
-        result = inspect_unit(out, deep=True, layout=False)
+        result = inspect_unit(out, deep=True, layout=False, verified_native=built["verified_native"])
         if not result["passed"]:
             raise ValueError(json.dumps(result["issues"], ensure_ascii=False))
         if ledger is not None or work is not None:
@@ -51,6 +53,7 @@ def build(manifest, dataset, unit, ledger=None, work=None):
                         raise ValueError("QC lerobot_path must match the final registered path")
         receipt = out/"SUCCESS.json"
         record = json.loads(receipt.read_bytes())
+        record["media_verification"] = result["readback"]["media_verification"]
         record.update(pipeline_revision=revision(), full_decode=True, training_ledger_checked=ledger is not None or work is not None)
         if work is not None:
             record["stage_pipeline"] = json.loads((work/"PROCESS_COMPLETE.json").read_bytes()).get("pipeline")
