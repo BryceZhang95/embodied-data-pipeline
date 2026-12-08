@@ -1,6 +1,6 @@
 {
   "dataset_id": "ABC-130k",
-  "profile_id": "abc-real-parity",
+  "profile_id": "abc-130k-dual-arm-v1",
   "data_kind": "robot",
   "robot_type": "xdof_abc_dual_arm",
   "split": "train",

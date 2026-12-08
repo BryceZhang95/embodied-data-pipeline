@@ -1,0 +1,2157 @@
+{
+  "date": "2026-12-08",
+  "method": {
+    "scalar_comparison": "all physical rows, zero absolute and relative tolerance; 55 state/action and 55 state/action mask slots plus shared source passthrough",
+    "camera": "decode RGB24 in display order from each role-specific frame offset. SHA-256 over pixel bytes and over the sequence of exact PTS relative to the first frame.",
+    "annotations": "ABC publisher MCAP change-time to physical capture grid; YAM fixed upstream task evidence. Compare segment text, boundaries and decoded per-frame labels.",
+    "coverage": "separate from the selected five episode comparisons; complete selected checkpoints, not dataset-wide"
+  },
+  "from_raw_vs_legacy": {
+    "abc": [
+      {
+        "source": {
+          "manifest": "/mnt/sfs/public/datasets/abc-130k/standard55-work/d4c79f5aecb902f3157e6139661cb1b0b2a36689/units/train--build_the_wood_block_tower--0006--native640-0",
+          "rel": "data/train/build_the_wood_block_tower/episode_3be4f09b-685a-4c59-8af8-8d51ab184e7e/episode.mcap",
+          "eid": 0,
+          "old": "/mnt/sfs/public/datasets/abc-130k/processing-v3/train--build_the_wood_block_tower--0006--native640-0",
+          "length": 540
+        },
+        "comparison_reached": "staged; strict release rejected gripper range",
+        "frames": 540,
+        "window": [
+          0,
+          540
+        ],
+        "anchors": 539,
+        "trainable": false,
+        "excluded": [
+          "camera_semantics_pending_review"
+        ],
+        "subtasks": [],
+        "labelled_frames": 0,
+        "annotation_status": "missing",
+        "action_kind": "publisher_native",
+        "checks": {
+          "actions_masks_source": true,
+          "camera": true,
+          "window": true,
+          "decision": true,
+          "segments": true,
+          "task_text": true,
+          "language_mask": true
+        },
+        "differences": {
+          "state_unified": 0,
+          "action_unified": 0,
+          "mask_state": 0,
+          "mask_action": 0,
+          "frame_index": 0,
+          "source.state_unified": 0,
+          "source.action_unified": 0,
+          "source.mask_state": 0,
+          "source.mask_action": 0,
+          "source.head_frame": 0,
+          "source.head_timestamp_ns": 0,
+          "source.left_wrist_frame": 0,
+          "source.left_wrist_timestamp_ns": 0,
+          "source.right_wrist_frame": 0,
+          "source.right_wrist_timestamp_ns": 0,
+          "source.left_arm_state_timestamp_ns": 0,
+          "source.left_ee_state_timestamp_ns": 0,
+          "source.left_arm_action_timestamp_ns": 0,
+          "source.left_ee_action_timestamp_ns": 0,
+          "source.right_arm_state_timestamp_ns": 0,
+          "source.right_ee_state_timestamp_ns": 0,
+          "source.right_arm_action_timestamp_ns": 0,
+          "source.right_ee_action_timestamp_ns": 0,
+          "source.timestamp_ns": 0
+        },
+        "cameras": {
+          "head": {
+            "equal": true,
+            "old": {
+              "sha256": "6f9b5ae6e67f7aad17766c6814d06248e165e0ca226ebffc762a46770d13ba91",
+              "pts": "2e803f52c86c95a1a8d694974e548c4d73cf6b8897e8023b2147c7bac62218b4",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 540
+            },
+            "new": {
+              "sha256": "6f9b5ae6e67f7aad17766c6814d06248e165e0ca226ebffc762a46770d13ba91",
+              "pts": "2e803f52c86c95a1a8d694974e548c4d73cf6b8897e8023b2147c7bac62218b4",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 540
+            },
+            "offset": [
+              3,
+              3
+            ]
+          },
+          "left_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "c0fb585085efb6898128208fb98c6231261bb35a3e7f90f519b8c1b34c8a0c38",
+              "pts": "2e803f52c86c95a1a8d694974e548c4d73cf6b8897e8023b2147c7bac62218b4",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 540
+            },
+            "new": {
+              "sha256": "c0fb585085efb6898128208fb98c6231261bb35a3e7f90f519b8c1b34c8a0c38",
+              "pts": "2e803f52c86c95a1a8d694974e548c4d73cf6b8897e8023b2147c7bac62218b4",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 540
+            },
+            "offset": [
+              3,
+              3
+            ]
+          },
+          "right_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "fdecf524596929d22a2039adaba2295dadf1fe356694461c725aee71952779ad",
+              "pts": "2e803f52c86c95a1a8d694974e548c4d73cf6b8897e8023b2147c7bac62218b4",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 540
+            },
+            "new": {
+              "sha256": "fdecf524596929d22a2039adaba2295dadf1fe356694461c725aee71952779ad",
+              "pts": "2e803f52c86c95a1a8d694974e548c4d73cf6b8897e8023b2147c7bac62218b4",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 540
+            },
+            "offset": [
+              3,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "source": {
+          "manifest": "/mnt/sfs/public/datasets/abc-130k/standard55-work/d4c79f5aecb902f3157e6139661cb1b0b2a36689/units/train--clip_the_socks_to_the_hanger--0000--0",
+          "rel": "data/train/clip_the_socks_to_the_hanger/episode_09c5271a-76b2-4c7e-9314-3f5d9929cc9d/episode.mcap",
+          "eid": 11,
+          "old": "/mnt/sfs/public/datasets/abc-130k/processing-v3/train--clip_the_socks_to_the_hanger--0000--0",
+          "length": 1227
+        },
+        "comparison_reached": "published",
+        "frames": 1227,
+        "window": [
+          0,
+          1227
+        ],
+        "anchors": 1226,
+        "trainable": false,
+        "excluded": [
+          "camera_semantics_pending_review",
+          "incomplete_dual_pose"
+        ],
+        "subtasks": [
+          [
+            0,
+            225,
+            "Open the clamp at the hanger."
+          ],
+          [
+            225,
+            335,
+            "adjust"
+          ],
+          [
+            335,
+            411,
+            "Pick up the sock from the bin."
+          ],
+          [
+            411,
+            501,
+            "Clamp the sock onto the hanger."
+          ],
+          [
+            501,
+            654,
+            "Rotate the hanger at the clothesline."
+          ],
+          [
+            654,
+            843,
+            "Open the clamp at the hanger."
+          ],
+          [
+            843,
+            950,
+            "Pick up the sock from the bin."
+          ],
+          [
+            950,
+            978,
+            "Place the sock in the bin."
+          ],
+          [
+            978,
+            1027,
+            "Pick up the sock from the bin."
+          ],
+          [
+            1027,
+            1168,
+            "Clamp the sock onto the hanger."
+          ],
+          [
+            1168,
+            1227,
+            "reset both arms"
+          ]
+        ],
+        "labelled_frames": 1227,
+        "annotation_status": "checked",
+        "action_kind": "publisher_native",
+        "checks": {
+          "actions_masks_source": true,
+          "camera": true,
+          "window": true,
+          "decision": true,
+          "segments": true,
+          "task_text": true,
+          "language_mask": true
+        },
+        "differences": {
+          "state_unified": 0,
+          "action_unified": 0,
+          "mask_state": 0,
+          "mask_action": 0,
+          "frame_index": 0,
+          "source.state_unified": 0,
+          "source.action_unified": 0,
+          "source.mask_state": 0,
+          "source.mask_action": 0,
+          "source.head_frame": 0,
+          "source.head_timestamp_ns": 0,
+          "source.left_wrist_frame": 0,
+          "source.left_wrist_timestamp_ns": 0,
+          "source.right_wrist_frame": 0,
+          "source.right_wrist_timestamp_ns": 0,
+          "source.left_arm_state_timestamp_ns": 0,
+          "source.left_ee_state_timestamp_ns": 0,
+          "source.left_arm_action_timestamp_ns": 0,
+          "source.left_ee_action_timestamp_ns": 0,
+          "source.right_arm_state_timestamp_ns": 0,
+          "source.right_ee_state_timestamp_ns": 0,
+          "source.right_arm_action_timestamp_ns": 0,
+          "source.right_ee_action_timestamp_ns": 0,
+          "source.timestamp_ns": 0
+        },
+        "cameras": {
+          "head": {
+            "equal": true,
+            "old": {
+              "sha256": "b5baeb65269843d0c7b5e354e12ff917b83de5d9b4679ce65910e8151ba394e2",
+              "pts": "6987f5f4583460fbc5ace093a9f52600a56c1a97b451433856ba46d4243ecafb",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1227
+            },
+            "new": {
+              "sha256": "b5baeb65269843d0c7b5e354e12ff917b83de5d9b4679ce65910e8151ba394e2",
+              "pts": "6987f5f4583460fbc5ace093a9f52600a56c1a97b451433856ba46d4243ecafb",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1227
+            },
+            "offset": [
+              4,
+              4
+            ]
+          },
+          "left_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "d09b156b0ef7b6aebac0c40a6b5837c28fa1149a73574be472a746cb567d1ab5",
+              "pts": "6987f5f4583460fbc5ace093a9f52600a56c1a97b451433856ba46d4243ecafb",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1227
+            },
+            "new": {
+              "sha256": "d09b156b0ef7b6aebac0c40a6b5837c28fa1149a73574be472a746cb567d1ab5",
+              "pts": "6987f5f4583460fbc5ace093a9f52600a56c1a97b451433856ba46d4243ecafb",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1227
+            },
+            "offset": [
+              4,
+              4
+            ]
+          },
+          "right_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "7388bed671ecfb371e994cbe5b01c723f15f2a649aeff49c7e0c0e1858811924",
+              "pts": "6987f5f4583460fbc5ace093a9f52600a56c1a97b451433856ba46d4243ecafb",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1227
+            },
+            "new": {
+              "sha256": "7388bed671ecfb371e994cbe5b01c723f15f2a649aeff49c7e0c0e1858811924",
+              "pts": "6987f5f4583460fbc5ace093a9f52600a56c1a97b451433856ba46d4243ecafb",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1227
+            },
+            "offset": [
+              4,
+              4
+            ]
+          }
+        }
+      },
+      {
+        "source": {
+          "manifest": "/mnt/sfs/public/datasets/abc-130k/standard55-work/d4c79f5aecb902f3157e6139661cb1b0b2a36689/units/train--build_the_wood_block_tower--0006--native640-0",
+          "rel": "data/train/build_the_wood_block_tower/episode_3e3b9c81-bdf7-4562-b56f-7f26e0bcf799/episode.mcap",
+          "eid": 2,
+          "old": "/mnt/sfs/public/datasets/abc-130k/processing-v3/train--build_the_wood_block_tower--0006--native640-0",
+          "length": 1716
+        },
+        "comparison_reached": "published",
+        "frames": 1716,
+        "window": [
+          0,
+          1716
+        ],
+        "anchors": 1715,
+        "trainable": false,
+        "excluded": [
+          "camera_semantics_pending_review"
+        ],
+        "subtasks": [],
+        "labelled_frames": 0,
+        "annotation_status": "missing",
+        "action_kind": "publisher_native",
+        "checks": {
+          "actions_masks_source": true,
+          "camera": true,
+          "window": true,
+          "decision": true,
+          "segments": true,
+          "task_text": true,
+          "language_mask": true
+        },
+        "differences": {
+          "state_unified": 0,
+          "action_unified": 0,
+          "mask_state": 0,
+          "mask_action": 0,
+          "frame_index": 0,
+          "source.state_unified": 0,
+          "source.action_unified": 0,
+          "source.mask_state": 0,
+          "source.mask_action": 0,
+          "source.head_frame": 0,
+          "source.head_timestamp_ns": 0,
+          "source.left_wrist_frame": 0,
+          "source.left_wrist_timestamp_ns": 0,
+          "source.right_wrist_frame": 0,
+          "source.right_wrist_timestamp_ns": 0,
+          "source.left_arm_state_timestamp_ns": 0,
+          "source.left_ee_state_timestamp_ns": 0,
+          "source.left_arm_action_timestamp_ns": 0,
+          "source.left_ee_action_timestamp_ns": 0,
+          "source.right_arm_state_timestamp_ns": 0,
+          "source.right_ee_state_timestamp_ns": 0,
+          "source.right_arm_action_timestamp_ns": 0,
+          "source.right_ee_action_timestamp_ns": 0,
+          "source.timestamp_ns": 0
+        },
+        "cameras": {
+          "head": {
+            "equal": true,
+            "old": {
+              "sha256": "f4785ed2c938ffc63b297873d3e31f55aa945f194699771d5e494af39364a9a7",
+              "pts": "54c282e8daf162af825b6669ee7c787bd8b96a633c9e5959abdfe5b2c78f5810",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1716
+            },
+            "new": {
+              "sha256": "f4785ed2c938ffc63b297873d3e31f55aa945f194699771d5e494af39364a9a7",
+              "pts": "54c282e8daf162af825b6669ee7c787bd8b96a633c9e5959abdfe5b2c78f5810",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1716
+            },
+            "offset": [
+              3,
+              3
+            ]
+          },
+          "left_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "8a81365ee3941f07c33bc3329445e3492722e81f6720cd612d525b926bef9f6c",
+              "pts": "54c282e8daf162af825b6669ee7c787bd8b96a633c9e5959abdfe5b2c78f5810",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1716
+            },
+            "new": {
+              "sha256": "8a81365ee3941f07c33bc3329445e3492722e81f6720cd612d525b926bef9f6c",
+              "pts": "54c282e8daf162af825b6669ee7c787bd8b96a633c9e5959abdfe5b2c78f5810",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1716
+            },
+            "offset": [
+              3,
+              3
+            ]
+          },
+          "right_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "86ec21f7aff80e1f118f60bd02e3a2ffe9c4576c1fc0acfbba6b81bbd9e2cc19",
+              "pts": "54c282e8daf162af825b6669ee7c787bd8b96a633c9e5959abdfe5b2c78f5810",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1716
+            },
+            "new": {
+              "sha256": "86ec21f7aff80e1f118f60bd02e3a2ffe9c4576c1fc0acfbba6b81bbd9e2cc19",
+              "pts": "54c282e8daf162af825b6669ee7c787bd8b96a633c9e5959abdfe5b2c78f5810",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1716
+            },
+            "offset": [
+              3,
+              3
+            ]
+          }
+        }
+      }
+    ],
+    "yam": [
+      {
+        "source": {
+          "old": "/localfolder/public/datasets/yam/.yam-parts/000",
+          "episode_index": 323,
+          "tasks": [
+            "spell out RSS"
+          ],
+          "length": 1098,
+          "data/chunk_index": 0,
+          "data/file_index": 1
+        },
+        "comparison_reached": "published",
+        "frames": 1098,
+        "window": [
+          0,
+          1098
+        ],
+        "anchors": 1097,
+        "trainable": true,
+        "excluded": [],
+        "subtasks": [],
+        "labelled_frames": 0,
+        "annotation_status": "task_text_verified",
+        "action_kind": "publisher_absolute_joint_target",
+        "checks": {
+          "actions_masks_source": true,
+          "camera": true,
+          "window": true,
+          "decision": true,
+          "segments": true,
+          "task_text": true,
+          "language_mask": true,
+          "source_views": true
+        },
+        "differences": {
+          "state_unified": 0,
+          "action_unified": 0,
+          "mask_state": 0,
+          "mask_action": 0,
+          "frame_index": 0,
+          "source.state_unified": 0,
+          "source.action_unified": 0,
+          "source.mask_state": 0,
+          "source.mask_action": 0,
+          "source.task_index": 0
+        },
+        "cameras": {
+          "head": {
+            "equal": true,
+            "old": {
+              "sha256": "2d550dc9812dfd354149829b8d24ae4ae31bd55203d75e010d75e305a7669c44",
+              "pts": "c55368209a245b98f70ef0f9464becb1d5ce46d4d314a5c8fe77dae03cdb6449",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 1098
+            },
+            "new": {
+              "sha256": "2d550dc9812dfd354149829b8d24ae4ae31bd55203d75e010d75e305a7669c44",
+              "pts": "c55368209a245b98f70ef0f9464becb1d5ce46d4d314a5c8fe77dae03cdb6449",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 1098
+            },
+            "offset": [
+              31939,
+              31939
+            ]
+          },
+          "left_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "cbe7adc740d995eab0893b9b6d0238d86458565fc46bbe7fcc11ab2497ecaf54",
+              "pts": "c55368209a245b98f70ef0f9464becb1d5ce46d4d314a5c8fe77dae03cdb6449",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 1098
+            },
+            "new": {
+              "sha256": "cbe7adc740d995eab0893b9b6d0238d86458565fc46bbe7fcc11ab2497ecaf54",
+              "pts": "c55368209a245b98f70ef0f9464becb1d5ce46d4d314a5c8fe77dae03cdb6449",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 1098
+            },
+            "offset": [
+              31939,
+              31939
+            ]
+          },
+          "right_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "c7c06a8fa7e4c3089154e545a2e376e937dde349ff65c9630dfe838321d4c710",
+              "pts": "c55368209a245b98f70ef0f9464becb1d5ce46d4d314a5c8fe77dae03cdb6449",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 1098
+            },
+            "new": {
+              "sha256": "c7c06a8fa7e4c3089154e545a2e376e937dde349ff65c9630dfe838321d4c710",
+              "pts": "c55368209a245b98f70ef0f9464becb1d5ce46d4d314a5c8fe77dae03cdb6449",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 1098
+            },
+            "offset": [
+              31939,
+              31939
+            ]
+          }
+        }
+      },
+      {
+        "source": {
+          "old": "/localfolder/public/datasets/yam/.yam-parts/001",
+          "episode_index": 344,
+          "tasks": [
+            "spell out RSS"
+          ],
+          "length": 885,
+          "data/chunk_index": 0,
+          "data/file_index": 0
+        },
+        "comparison_reached": "published",
+        "frames": 885,
+        "window": [
+          29,
+          852
+        ],
+        "anchors": 822,
+        "trainable": true,
+        "excluded": [],
+        "subtasks": [],
+        "labelled_frames": 0,
+        "annotation_status": "task_text_verified",
+        "action_kind": "publisher_absolute_joint_target",
+        "checks": {
+          "actions_masks_source": true,
+          "camera": true,
+          "window": true,
+          "decision": true,
+          "segments": true,
+          "task_text": true,
+          "language_mask": true,
+          "source_views": true
+        },
+        "differences": {
+          "state_unified": 0,
+          "action_unified": 0,
+          "mask_state": 0,
+          "mask_action": 0,
+          "frame_index": 0,
+          "source.state_unified": 0,
+          "source.action_unified": 0,
+          "source.mask_state": 0,
+          "source.mask_action": 0,
+          "source.task_index": 0
+        },
+        "cameras": {
+          "head": {
+            "equal": true,
+            "old": {
+              "sha256": "37570ba205f4342b5701bf8593e85b5069adb150f09a1fcab75037b5d51434e0",
+              "pts": "aa40432c58f6ba9b55fdc9c88b17fb4e718d83fe8a58af7e410f9f257f62b3c5",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 885
+            },
+            "new": {
+              "sha256": "37570ba205f4342b5701bf8593e85b5069adb150f09a1fcab75037b5d51434e0",
+              "pts": "aa40432c58f6ba9b55fdc9c88b17fb4e718d83fe8a58af7e410f9f257f62b3c5",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 885
+            },
+            "offset": [
+              30769,
+              30769
+            ]
+          },
+          "left_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "bb7016a202fa5d5c72c97890a02152775bc9995d93c94546e7ada2202344aa9a",
+              "pts": "aa40432c58f6ba9b55fdc9c88b17fb4e718d83fe8a58af7e410f9f257f62b3c5",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 885
+            },
+            "new": {
+              "sha256": "bb7016a202fa5d5c72c97890a02152775bc9995d93c94546e7ada2202344aa9a",
+              "pts": "aa40432c58f6ba9b55fdc9c88b17fb4e718d83fe8a58af7e410f9f257f62b3c5",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 885
+            },
+            "offset": [
+              28223,
+              28223
+            ]
+          },
+          "right_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "57cd1f2bfd5070099e010b9bbf0cc43436621e7027aa2f593747057800f8018b",
+              "pts": "aa40432c58f6ba9b55fdc9c88b17fb4e718d83fe8a58af7e410f9f257f62b3c5",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 885
+            },
+            "new": {
+              "sha256": "57cd1f2bfd5070099e010b9bbf0cc43436621e7027aa2f593747057800f8018b",
+              "pts": "aa40432c58f6ba9b55fdc9c88b17fb4e718d83fe8a58af7e410f9f257f62b3c5",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 885
+            },
+            "offset": [
+              11920,
+              11920
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "from_checkpoints_vs_legacy": {
+    "abc": [
+      {
+        "source": {
+          "manifest": "/mnt/sfs/public/datasets/abc-130k/standard55-work/d4c79f5aecb902f3157e6139661cb1b0b2a36689/units/train--build_the_wood_block_tower--0006--native640-0",
+          "rel": "data/train/build_the_wood_block_tower/episode_3be4f09b-685a-4c59-8af8-8d51ab184e7e/episode.mcap",
+          "eid": 0,
+          "old": "/mnt/sfs/public/datasets/abc-130k/processing-v3/train--build_the_wood_block_tower--0006--native640-0",
+          "length": 540
+        },
+        "comparison_reached": "staged; strict release rejected gripper range",
+        "frames": 540,
+        "window": [
+          0,
+          540
+        ],
+        "anchors": 539,
+        "trainable": false,
+        "excluded": [
+          "camera_semantics_pending_review"
+        ],
+        "subtasks": [],
+        "labelled_frames": 0,
+        "annotation_status": "missing",
+        "action_kind": "publisher_native",
+        "checks": {
+          "actions_masks_source": true,
+          "camera": true,
+          "window": true,
+          "decision": true,
+          "segments": true,
+          "task_text": true,
+          "language_mask": true
+        },
+        "differences": {
+          "state_unified": 0,
+          "action_unified": 0,
+          "mask_state": 0,
+          "mask_action": 0,
+          "frame_index": 0,
+          "source.state_unified": 0,
+          "source.action_unified": 0,
+          "source.mask_state": 0,
+          "source.mask_action": 0,
+          "source.head_frame": 0,
+          "source.head_timestamp_ns": 0,
+          "source.left_wrist_frame": 0,
+          "source.left_wrist_timestamp_ns": 0,
+          "source.right_wrist_frame": 0,
+          "source.right_wrist_timestamp_ns": 0,
+          "source.left_arm_state_timestamp_ns": 0,
+          "source.left_ee_state_timestamp_ns": 0,
+          "source.left_arm_action_timestamp_ns": 0,
+          "source.left_ee_action_timestamp_ns": 0,
+          "source.right_arm_state_timestamp_ns": 0,
+          "source.right_ee_state_timestamp_ns": 0,
+          "source.right_arm_action_timestamp_ns": 0,
+          "source.right_ee_action_timestamp_ns": 0,
+          "source.timestamp_ns": 0
+        },
+        "cameras": {
+          "head": {
+            "equal": true,
+            "old": {
+              "sha256": "6f9b5ae6e67f7aad17766c6814d06248e165e0ca226ebffc762a46770d13ba91",
+              "pts": "2e803f52c86c95a1a8d694974e548c4d73cf6b8897e8023b2147c7bac62218b4",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 540
+            },
+            "new": {
+              "sha256": "6f9b5ae6e67f7aad17766c6814d06248e165e0ca226ebffc762a46770d13ba91",
+              "pts": "2e803f52c86c95a1a8d694974e548c4d73cf6b8897e8023b2147c7bac62218b4",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 540
+            },
+            "offset": [
+              3,
+              3
+            ]
+          },
+          "left_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "c0fb585085efb6898128208fb98c6231261bb35a3e7f90f519b8c1b34c8a0c38",
+              "pts": "2e803f52c86c95a1a8d694974e548c4d73cf6b8897e8023b2147c7bac62218b4",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 540
+            },
+            "new": {
+              "sha256": "c0fb585085efb6898128208fb98c6231261bb35a3e7f90f519b8c1b34c8a0c38",
+              "pts": "2e803f52c86c95a1a8d694974e548c4d73cf6b8897e8023b2147c7bac62218b4",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 540
+            },
+            "offset": [
+              3,
+              3
+            ]
+          },
+          "right_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "fdecf524596929d22a2039adaba2295dadf1fe356694461c725aee71952779ad",
+              "pts": "2e803f52c86c95a1a8d694974e548c4d73cf6b8897e8023b2147c7bac62218b4",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 540
+            },
+            "new": {
+              "sha256": "fdecf524596929d22a2039adaba2295dadf1fe356694461c725aee71952779ad",
+              "pts": "2e803f52c86c95a1a8d694974e548c4d73cf6b8897e8023b2147c7bac62218b4",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 540
+            },
+            "offset": [
+              3,
+              3
+            ]
+          }
+        }
+      },
+      {
+        "source": {
+          "manifest": "/mnt/sfs/public/datasets/abc-130k/standard55-work/d4c79f5aecb902f3157e6139661cb1b0b2a36689/units/train--clip_the_socks_to_the_hanger--0000--0",
+          "rel": "data/train/clip_the_socks_to_the_hanger/episode_09c5271a-76b2-4c7e-9314-3f5d9929cc9d/episode.mcap",
+          "eid": 11,
+          "old": "/mnt/sfs/public/datasets/abc-130k/processing-v3/train--clip_the_socks_to_the_hanger--0000--0",
+          "length": 1227
+        },
+        "comparison_reached": "published",
+        "frames": 1227,
+        "window": [
+          0,
+          1227
+        ],
+        "anchors": 1226,
+        "trainable": false,
+        "excluded": [
+          "camera_semantics_pending_review",
+          "incomplete_dual_pose"
+        ],
+        "subtasks": [
+          [
+            0,
+            225,
+            "Open the clamp at the hanger."
+          ],
+          [
+            225,
+            335,
+            "adjust"
+          ],
+          [
+            335,
+            411,
+            "Pick up the sock from the bin."
+          ],
+          [
+            411,
+            501,
+            "Clamp the sock onto the hanger."
+          ],
+          [
+            501,
+            654,
+            "Rotate the hanger at the clothesline."
+          ],
+          [
+            654,
+            843,
+            "Open the clamp at the hanger."
+          ],
+          [
+            843,
+            950,
+            "Pick up the sock from the bin."
+          ],
+          [
+            950,
+            978,
+            "Place the sock in the bin."
+          ],
+          [
+            978,
+            1027,
+            "Pick up the sock from the bin."
+          ],
+          [
+            1027,
+            1168,
+            "Clamp the sock onto the hanger."
+          ],
+          [
+            1168,
+            1227,
+            "reset both arms"
+          ]
+        ],
+        "labelled_frames": 1227,
+        "annotation_status": "checked",
+        "action_kind": "publisher_native",
+        "checks": {
+          "actions_masks_source": true,
+          "camera": true,
+          "window": true,
+          "decision": true,
+          "segments": true,
+          "task_text": true,
+          "language_mask": true,
+          "split_group_identity": true,
+          "source_identity": true
+        },
+        "differences": {
+          "state_unified": 0,
+          "action_unified": 0,
+          "mask_state": 0,
+          "mask_action": 0,
+          "frame_index": 0,
+          "source.state_unified": 0,
+          "source.action_unified": 0,
+          "source.mask_state": 0,
+          "source.mask_action": 0,
+          "source.head_frame": 0,
+          "source.head_timestamp_ns": 0,
+          "source.left_wrist_frame": 0,
+          "source.left_wrist_timestamp_ns": 0,
+          "source.right_wrist_frame": 0,
+          "source.right_wrist_timestamp_ns": 0,
+          "source.left_arm_state_timestamp_ns": 0,
+          "source.left_ee_state_timestamp_ns": 0,
+          "source.left_arm_action_timestamp_ns": 0,
+          "source.left_ee_action_timestamp_ns": 0,
+          "source.right_arm_state_timestamp_ns": 0,
+          "source.right_ee_state_timestamp_ns": 0,
+          "source.right_arm_action_timestamp_ns": 0,
+          "source.right_ee_action_timestamp_ns": 0,
+          "source.timestamp_ns": 0
+        },
+        "cameras": {
+          "head": {
+            "equal": true,
+            "old": {
+              "sha256": "b5baeb65269843d0c7b5e354e12ff917b83de5d9b4679ce65910e8151ba394e2",
+              "pts": "6987f5f4583460fbc5ace093a9f52600a56c1a97b451433856ba46d4243ecafb",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1227
+            },
+            "new": {
+              "sha256": "b5baeb65269843d0c7b5e354e12ff917b83de5d9b4679ce65910e8151ba394e2",
+              "pts": "6987f5f4583460fbc5ace093a9f52600a56c1a97b451433856ba46d4243ecafb",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1227
+            },
+            "offset": [
+              4,
+              4
+            ]
+          },
+          "left_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "d09b156b0ef7b6aebac0c40a6b5837c28fa1149a73574be472a746cb567d1ab5",
+              "pts": "6987f5f4583460fbc5ace093a9f52600a56c1a97b451433856ba46d4243ecafb",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1227
+            },
+            "new": {
+              "sha256": "d09b156b0ef7b6aebac0c40a6b5837c28fa1149a73574be472a746cb567d1ab5",
+              "pts": "6987f5f4583460fbc5ace093a9f52600a56c1a97b451433856ba46d4243ecafb",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1227
+            },
+            "offset": [
+              4,
+              4
+            ]
+          },
+          "right_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "7388bed671ecfb371e994cbe5b01c723f15f2a649aeff49c7e0c0e1858811924",
+              "pts": "6987f5f4583460fbc5ace093a9f52600a56c1a97b451433856ba46d4243ecafb",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1227
+            },
+            "new": {
+              "sha256": "7388bed671ecfb371e994cbe5b01c723f15f2a649aeff49c7e0c0e1858811924",
+              "pts": "6987f5f4583460fbc5ace093a9f52600a56c1a97b451433856ba46d4243ecafb",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1227
+            },
+            "offset": [
+              4,
+              4
+            ]
+          }
+        }
+      },
+      {
+        "source": {
+          "manifest": "/mnt/sfs/public/datasets/abc-130k/standard55-work/d4c79f5aecb902f3157e6139661cb1b0b2a36689/units/train--build_the_wood_block_tower--0006--native640-0",
+          "rel": "data/train/build_the_wood_block_tower/episode_3e3b9c81-bdf7-4562-b56f-7f26e0bcf799/episode.mcap",
+          "eid": 2,
+          "old": "/mnt/sfs/public/datasets/abc-130k/processing-v3/train--build_the_wood_block_tower--0006--native640-0",
+          "length": 1716
+        },
+        "comparison_reached": "published",
+        "frames": 1716,
+        "window": [
+          0,
+          1716
+        ],
+        "anchors": 1715,
+        "trainable": false,
+        "excluded": [
+          "camera_semantics_pending_review"
+        ],
+        "subtasks": [],
+        "labelled_frames": 0,
+        "annotation_status": "missing",
+        "action_kind": "publisher_native",
+        "checks": {
+          "actions_masks_source": true,
+          "camera": true,
+          "window": true,
+          "decision": true,
+          "segments": true,
+          "task_text": true,
+          "language_mask": true,
+          "split_group_identity": true,
+          "source_identity": true
+        },
+        "differences": {
+          "state_unified": 0,
+          "action_unified": 0,
+          "mask_state": 0,
+          "mask_action": 0,
+          "frame_index": 0,
+          "source.state_unified": 0,
+          "source.action_unified": 0,
+          "source.mask_state": 0,
+          "source.mask_action": 0,
+          "source.head_frame": 0,
+          "source.head_timestamp_ns": 0,
+          "source.left_wrist_frame": 0,
+          "source.left_wrist_timestamp_ns": 0,
+          "source.right_wrist_frame": 0,
+          "source.right_wrist_timestamp_ns": 0,
+          "source.left_arm_state_timestamp_ns": 0,
+          "source.left_ee_state_timestamp_ns": 0,
+          "source.left_arm_action_timestamp_ns": 0,
+          "source.left_ee_action_timestamp_ns": 0,
+          "source.right_arm_state_timestamp_ns": 0,
+          "source.right_ee_state_timestamp_ns": 0,
+          "source.right_arm_action_timestamp_ns": 0,
+          "source.right_ee_action_timestamp_ns": 0,
+          "source.timestamp_ns": 0
+        },
+        "cameras": {
+          "head": {
+            "equal": true,
+            "old": {
+              "sha256": "f4785ed2c938ffc63b297873d3e31f55aa945f194699771d5e494af39364a9a7",
+              "pts": "54c282e8daf162af825b6669ee7c787bd8b96a633c9e5959abdfe5b2c78f5810",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1716
+            },
+            "new": {
+              "sha256": "f4785ed2c938ffc63b297873d3e31f55aa945f194699771d5e494af39364a9a7",
+              "pts": "54c282e8daf162af825b6669ee7c787bd8b96a633c9e5959abdfe5b2c78f5810",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1716
+            },
+            "offset": [
+              3,
+              3
+            ]
+          },
+          "left_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "8a81365ee3941f07c33bc3329445e3492722e81f6720cd612d525b926bef9f6c",
+              "pts": "54c282e8daf162af825b6669ee7c787bd8b96a633c9e5959abdfe5b2c78f5810",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1716
+            },
+            "new": {
+              "sha256": "8a81365ee3941f07c33bc3329445e3492722e81f6720cd612d525b926bef9f6c",
+              "pts": "54c282e8daf162af825b6669ee7c787bd8b96a633c9e5959abdfe5b2c78f5810",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1716
+            },
+            "offset": [
+              3,
+              3
+            ]
+          },
+          "right_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "86ec21f7aff80e1f118f60bd02e3a2ffe9c4576c1fc0acfbba6b81bbd9e2cc19",
+              "pts": "54c282e8daf162af825b6669ee7c787bd8b96a633c9e5959abdfe5b2c78f5810",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1716
+            },
+            "new": {
+              "sha256": "86ec21f7aff80e1f118f60bd02e3a2ffe9c4576c1fc0acfbba6b81bbd9e2cc19",
+              "pts": "54c282e8daf162af825b6669ee7c787bd8b96a633c9e5959abdfe5b2c78f5810",
+              "size": [
+                640,
+                480
+              ],
+              "frames": 1716
+            },
+            "offset": [
+              3,
+              3
+            ]
+          }
+        }
+      }
+    ],
+    "yam": [
+      {
+        "source": {
+          "old": "/localfolder/public/datasets/yam/.yam-parts/000",
+          "episode_index": 323,
+          "tasks": [
+            "spell out RSS"
+          ],
+          "length": 1098,
+          "data/chunk_index": 0,
+          "data/file_index": 1
+        },
+        "comparison_reached": "published",
+        "frames": 1098,
+        "window": [
+          0,
+          1098
+        ],
+        "anchors": 1097,
+        "trainable": true,
+        "excluded": [],
+        "subtasks": [],
+        "labelled_frames": 0,
+        "annotation_status": "task_text_verified",
+        "action_kind": "publisher_absolute_joint_target",
+        "checks": {
+          "actions_masks_source": true,
+          "camera": true,
+          "window": true,
+          "decision": true,
+          "segments": true,
+          "task_text": true,
+          "language_mask": true,
+          "source_views": true,
+          "split_group_identity": true,
+          "source_identity": true
+        },
+        "differences": {
+          "state_unified": 0,
+          "action_unified": 0,
+          "mask_state": 0,
+          "mask_action": 0,
+          "frame_index": 0,
+          "source.state_unified": 0,
+          "source.action_unified": 0,
+          "source.mask_state": 0,
+          "source.mask_action": 0,
+          "source.task_index": 0
+        },
+        "cameras": {
+          "head": {
+            "equal": true,
+            "old": {
+              "sha256": "2d550dc9812dfd354149829b8d24ae4ae31bd55203d75e010d75e305a7669c44",
+              "pts": "c55368209a245b98f70ef0f9464becb1d5ce46d4d314a5c8fe77dae03cdb6449",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 1098
+            },
+            "new": {
+              "sha256": "2d550dc9812dfd354149829b8d24ae4ae31bd55203d75e010d75e305a7669c44",
+              "pts": "c55368209a245b98f70ef0f9464becb1d5ce46d4d314a5c8fe77dae03cdb6449",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 1098
+            },
+            "offset": [
+              31939,
+              31939
+            ]
+          },
+          "left_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "cbe7adc740d995eab0893b9b6d0238d86458565fc46bbe7fcc11ab2497ecaf54",
+              "pts": "c55368209a245b98f70ef0f9464becb1d5ce46d4d314a5c8fe77dae03cdb6449",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 1098
+            },
+            "new": {
+              "sha256": "cbe7adc740d995eab0893b9b6d0238d86458565fc46bbe7fcc11ab2497ecaf54",
+              "pts": "c55368209a245b98f70ef0f9464becb1d5ce46d4d314a5c8fe77dae03cdb6449",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 1098
+            },
+            "offset": [
+              31939,
+              31939
+            ]
+          },
+          "right_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "c7c06a8fa7e4c3089154e545a2e376e937dde349ff65c9630dfe838321d4c710",
+              "pts": "c55368209a245b98f70ef0f9464becb1d5ce46d4d314a5c8fe77dae03cdb6449",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 1098
+            },
+            "new": {
+              "sha256": "c7c06a8fa7e4c3089154e545a2e376e937dde349ff65c9630dfe838321d4c710",
+              "pts": "c55368209a245b98f70ef0f9464becb1d5ce46d4d314a5c8fe77dae03cdb6449",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 1098
+            },
+            "offset": [
+              31939,
+              31939
+            ]
+          }
+        }
+      },
+      {
+        "source": {
+          "old": "/localfolder/public/datasets/yam/.yam-parts/001",
+          "episode_index": 344,
+          "tasks": [
+            "spell out RSS"
+          ],
+          "length": 885,
+          "data/chunk_index": 0,
+          "data/file_index": 0
+        },
+        "comparison_reached": "published",
+        "frames": 885,
+        "window": [
+          29,
+          852
+        ],
+        "anchors": 822,
+        "trainable": true,
+        "excluded": [],
+        "subtasks": [],
+        "labelled_frames": 0,
+        "annotation_status": "task_text_verified",
+        "action_kind": "publisher_absolute_joint_target",
+        "checks": {
+          "actions_masks_source": true,
+          "camera": true,
+          "window": true,
+          "decision": true,
+          "segments": true,
+          "task_text": true,
+          "language_mask": true,
+          "source_views": true,
+          "split_group_identity": true,
+          "source_identity": true
+        },
+        "differences": {
+          "state_unified": 0,
+          "action_unified": 0,
+          "mask_state": 0,
+          "mask_action": 0,
+          "frame_index": 0,
+          "source.state_unified": 0,
+          "source.action_unified": 0,
+          "source.mask_state": 0,
+          "source.mask_action": 0,
+          "source.task_index": 0
+        },
+        "cameras": {
+          "head": {
+            "equal": true,
+            "old": {
+              "sha256": "37570ba205f4342b5701bf8593e85b5069adb150f09a1fcab75037b5d51434e0",
+              "pts": "aa40432c58f6ba9b55fdc9c88b17fb4e718d83fe8a58af7e410f9f257f62b3c5",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 885
+            },
+            "new": {
+              "sha256": "37570ba205f4342b5701bf8593e85b5069adb150f09a1fcab75037b5d51434e0",
+              "pts": "aa40432c58f6ba9b55fdc9c88b17fb4e718d83fe8a58af7e410f9f257f62b3c5",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 885
+            },
+            "offset": [
+              30769,
+              30769
+            ]
+          },
+          "left_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "bb7016a202fa5d5c72c97890a02152775bc9995d93c94546e7ada2202344aa9a",
+              "pts": "aa40432c58f6ba9b55fdc9c88b17fb4e718d83fe8a58af7e410f9f257f62b3c5",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 885
+            },
+            "new": {
+              "sha256": "bb7016a202fa5d5c72c97890a02152775bc9995d93c94546e7ada2202344aa9a",
+              "pts": "aa40432c58f6ba9b55fdc9c88b17fb4e718d83fe8a58af7e410f9f257f62b3c5",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 885
+            },
+            "offset": [
+              28223,
+              28223
+            ]
+          },
+          "right_wrist": {
+            "equal": true,
+            "old": {
+              "sha256": "57cd1f2bfd5070099e010b9bbf0cc43436621e7027aa2f593747057800f8018b",
+              "pts": "aa40432c58f6ba9b55fdc9c88b17fb4e718d83fe8a58af7e410f9f257f62b3c5",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 885
+            },
+            "new": {
+              "sha256": "57cd1f2bfd5070099e010b9bbf0cc43436621e7027aa2f593747057800f8018b",
+              "pts": "aa40432c58f6ba9b55fdc9c88b17fb4e718d83fe8a58af7e410f9f257f62b3c5",
+              "size": [
+                640,
+                360
+              ],
+              "frames": 885
+            },
+            "offset": [
+              11920,
+              11920
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "gripper_range": {
+    "abc": {
+      "selected_units": [
+        {
+          "part": "train--build_the_wood_block_tower--0006--native640-0",
+          "total": 14,
+          "grip_violations": {
+            "0": [
+              [
+                "state",
+                1,
+                1.0001811981201172,
+                1.0001811981201172
+              ]
+            ],
+            "1": [
+              [
+                "state",
+                3,
+                1.000022292137146,
+                1.0001811981201172
+              ]
+            ],
+            "4": [
+              [
+                "state",
+                310,
+                -7.947406993480399e-05,
+                1.0009759664535522
+              ]
+            ],
+            "5": [
+              [
+                "state",
+                1482,
+                1.000022292137146,
+                1.0006580352783203
+              ]
+            ],
+            "8": [
+              [
+                "state",
+                3,
+                1.0008169412612915,
+                1.0011348724365234
+              ]
+            ],
+            "9": [
+              [
+                "state",
+                18,
+                1.000022292137146,
+                1.0001811981201172
+              ]
+            ],
+            "11": [
+              [
+                "state",
+                1,
+                1.0001811981201172,
+                1.0001811981201172
+              ]
+            ]
+          },
+          "mask_qc_fail": 3
+        },
+        {
+          "part": "train--clip_the_socks_to_the_hanger--0000--0",
+          "total": 17,
+          "grip_violations": {},
+          "mask_qc_fail": 3
+        }
+      ],
+      "snapshot_annotations": {
+        "data/train/build_the_wood_block_tower/episode_3be4f09b-685a-4c59-8af8-8d51ab184e7e/annotation.mcap": false,
+        "data/train/build_the_wood_block_tower/episode_3e3b9c81-bdf7-4562-b56f-7f26e0bcf799/annotation.mcap": false,
+        "data/train/clip_the_socks_to_the_hanger/episode_09c5271a-76b2-4c7e-9314-3f5d9929cc9d/annotation.mcap": true
+      },
+      "manifest_sha256": "97a615105a83bfc18f2143009d36e565630e32b0eee573b22ba0604604c581f1",
+      "violation": {
+        "frame": 14,
+        "timestamp_ns": 1744755570172449024,
+        "value": 1.0001811981201172,
+        "native_message": "timestamp {\n  seconds: 1744755570\n  nanos: 172449024\n}\nposition: 1.0001812008850235\n"
+      }
+    },
+    "yam": {
+      "selected_units": [
+        {
+          "part": "000",
+          "total": 335,
+          "grip_violations": {},
+          "mask_qc_fail": 0
+        },
+        {
+          "part": "001",
+          "total": 270,
+          "grip_violations": {},
+          "mask_qc_fail": 0
+        }
+      ]
+    }
+  },
+  "complete_checkpoint_recovery": {
+    "abc": [
+      {
+        "parts": [
+          "train--build_the_wood_block_tower--0006--native640-0"
+        ],
+        "episodes": 14,
+        "frames": 32254,
+        "trainable": 0,
+        "action_kinds": {
+          "publisher_native": 14
+        },
+        "subtask_segments": 0
+      },
+      {
+        "parts": [
+          "train--clip_the_socks_to_the_hanger--0000--0"
+        ],
+        "episodes": 17,
+        "frames": 52409,
+        "trainable": 0,
+        "action_kinds": {
+          "publisher_native": 17
+        },
+        "subtask_segments": 287
+      }
+    ],
+    "yam": [
+      {
+        "parts": [
+          "000",
+          "001"
+        ],
+        "episodes": 605,
+        "frames": 1279787,
+        "trainable": 605,
+        "action_kinds": {
+          "publisher_absolute_joint_target": 605
+        },
+        "subtask_segments": 0
+      }
+    ]
+  },
+  "matched_runtime_code": {
+    "git": "b6f6741cb7c926002bcc34f2f5a70165777a6392",
+    "files": {
+      "pipeline.py": "75225a8016b12734960d80b085d89e7dcff5650fbb706970cdae9b6dd36bbe5c",
+      "release/staged.py": "0f18512ef3f08d044726ef66c8ace16286b4041c171239f4c48ddc0613d05357",
+      "standard55_pipeline/adapters/yam.py": "c5078cc05a2b520c68335cbfbc7fade95b3f2732cc762bce3cac44ff51be773c",
+      "standard55_pipeline/adapters/abc_mcap.py": "9fd3a02d5ed270fe9ae49eb60ab5bc50d64b13a54054815970abad37ab3aef9d",
+      "scripts/recover_checkpoint.py": "e6cade1978b91d745067a5774aee64e5408076c0f4d5b1e16ec3d9bb2b4827d5",
+      "scripts/compare_checkpoint.py": "4a3541b60687fde389b2593156a10e8ae487f888cb371178eeb0307004418160",
+      "scripts/check_gripper_range.py": "c5f975c5a5f9bb54cc77651599b7e09a62c019db3baef4ff025f9873af89dce4",
+      "format/tools/convert.py": "566c8e3f3aceab33b24d881fe4fb637a06d377290547fc0fc0cf9ab70d6245d0",
+      "format/tools/validate.py": "b6507ef8e3c0f9be159764adbe35084811ae01c0949ee46bbc10aecee0b634d3",
+      "format/tools/media.py": "8227f37501adef298023b7dd44df4e0e516ee7b80351155278595840fe34ddd3",
+      "standard55_pipeline/engine.py": "90aa405ad17e73f969dd79e178401731fa2501b6d7249194ca90e5a0dec0892a"
+    }
+  },
+  "yam_complete_task_final_comparison": {
+    "per_episode_checks": 30,
+    "frames": 49522,
+    "byte_identical_cameras": {
+      "videos/observation.images.head/chunk-000/file-000.mp4": "24eeca79f36c55d361d8d0b7db3f6df05a1988f8d2971257ce632563a179e199",
+      "videos/observation.images.left_wrist/chunk-000/file-000.mp4": "d6466a1f557c002c93eef5a4f89c278e5fa91e1ae4732af2537d0bdf441c7519",
+      "videos/observation.images.right_wrist/chunk-000/file-000.mp4": "b65e452491a435b8fa8784a57ba0377f9a33369a3104dfac07f95a11806edb81",
+      "videos/observation.images.head/chunk-000/file-001.mp4": "9445481c5bab1256c5d2b3ecb4730dc79ef3cdbb4e4e2d31877e32311e4a7713",
+      "videos/observation.images.left_wrist/chunk-000/file-001.mp4": "9e5d019037078301b3dbc38b4deec2201c4de52a20aa7502810b9b21c59d6fdf",
+      "videos/observation.images.right_wrist/chunk-000/file-001.mp4": "b034fce280bb0190b0a49b5793cd85d599edd4ab09236575c3ce1376004697b4"
+    },
+    "boundary": [
+      {
+        "global_row": 30573,
+        "source_id": 419,
+        "local_frame": 1469,
+        "views": [
+          "observation.images.head",
+          "observation.images.left_wrist",
+          "observation.images.right_wrist"
+        ]
+      },
+      {
+        "global_row": 30574,
+        "source_id": 800,
+        "local_frame": 0,
+        "views": [
+          "observation.images.head",
+          "observation.images.left_wrist",
+          "observation.images.right_wrist"
+        ]
+      }
+    ]
+  },
+  "yam_complete_two_shard_task": {
+    "task": "spell out CVPR",
+    "parts": [
+      "001",
+      "003"
+    ],
+    "episodes": 30,
+    "frames": 49522,
+    "eligible": 30,
+    "rows": [
+      {
+        "eid": 400,
+        "shard": "001",
+        "frames": 1406,
+        "window": [
+          0,
+          1385
+        ],
+        "anchors": 1384,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 401,
+        "shard": "001",
+        "frames": 1571,
+        "window": [
+          34,
+          1518
+        ],
+        "anchors": 1483,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 402,
+        "shard": "001",
+        "frames": 1373,
+        "window": [
+          28,
+          1346
+        ],
+        "anchors": 1317,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 403,
+        "shard": "001",
+        "frames": 1458,
+        "window": [
+          0,
+          1458
+        ],
+        "anchors": 1457,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 404,
+        "shard": "001",
+        "frames": 1640,
+        "window": [
+          43,
+          1545
+        ],
+        "anchors": 1501,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 405,
+        "shard": "001",
+        "frames": 1376,
+        "window": [
+          50,
+          1327
+        ],
+        "anchors": 1276,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 406,
+        "shard": "001",
+        "frames": 882,
+        "window": [
+          23,
+          841
+        ],
+        "anchors": 817,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 407,
+        "shard": "001",
+        "frames": 1778,
+        "window": [
+          0,
+          1635
+        ],
+        "anchors": 1634,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 408,
+        "shard": "001",
+        "frames": 1564,
+        "window": [
+          22,
+          1496
+        ],
+        "anchors": 1473,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 409,
+        "shard": "001",
+        "frames": 1372,
+        "window": [
+          22,
+          1327
+        ],
+        "anchors": 1304,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 410,
+        "shard": "001",
+        "frames": 1375,
+        "window": [
+          26,
+          1375
+        ],
+        "anchors": 1348,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 411,
+        "shard": "001",
+        "frames": 1720,
+        "window": [
+          44,
+          1679
+        ],
+        "anchors": 1634,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 412,
+        "shard": "001",
+        "frames": 1917,
+        "window": [
+          0,
+          1835
+        ],
+        "anchors": 1834,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 413,
+        "shard": "001",
+        "frames": 1411,
+        "window": [
+          40,
+          1349
+        ],
+        "anchors": 1308,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 414,
+        "shard": "001",
+        "frames": 1717,
+        "window": [
+          32,
+          1651
+        ],
+        "anchors": 1618,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 415,
+        "shard": "001",
+        "frames": 2764,
+        "window": [
+          29,
+          2724
+        ],
+        "anchors": 2694,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 416,
+        "shard": "001",
+        "frames": 1294,
+        "window": [
+          39,
+          1254
+        ],
+        "anchors": 1214,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 417,
+        "shard": "001",
+        "frames": 1631,
+        "window": [
+          27,
+          1471
+        ],
+        "anchors": 1443,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 418,
+        "shard": "001",
+        "frames": 855,
+        "window": [
+          39,
+          816
+        ],
+        "anchors": 776,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 419,
+        "shard": "001",
+        "frames": 1470,
+        "window": [
+          22,
+          1434
+        ],
+        "anchors": 1411,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 800,
+        "shard": "003",
+        "frames": 2369,
+        "window": [
+          0,
+          2182
+        ],
+        "anchors": 2181,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 801,
+        "shard": "003",
+        "frames": 2201,
+        "window": [
+          61,
+          2162
+        ],
+        "anchors": 2100,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 802,
+        "shard": "003",
+        "frames": 1688,
+        "window": [
+          28,
+          1591
+        ],
+        "anchors": 1562,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 803,
+        "shard": "003",
+        "frames": 1951,
+        "window": [
+          26,
+          1828
+        ],
+        "anchors": 1801,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 804,
+        "shard": "003",
+        "frames": 2609,
+        "window": [
+          35,
+          2564
+        ],
+        "anchors": 2528,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 805,
+        "shard": "003",
+        "frames": 1549,
+        "window": [
+          25,
+          1468
+        ],
+        "anchors": 1442,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 806,
+        "shard": "003",
+        "frames": 1362,
+        "window": [
+          89,
+          1313
+        ],
+        "anchors": 1223,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 807,
+        "shard": "003",
+        "frames": 1801,
+        "window": [
+          29,
+          1769
+        ],
+        "anchors": 1739,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 808,
+        "shard": "003",
+        "frames": 1657,
+        "window": [
+          38,
+          1548
+        ],
+        "anchors": 1509,
+        "eligible": true,
+        "reason": []
+      },
+      {
+        "eid": 809,
+        "shard": "003",
+        "frames": 1761,
+        "window": [
+          52,
+          1697
+        ],
+        "anchors": 1644,
+        "eligible": true,
+        "reason": []
+      }
+    ]
+  },
+  "yam_complete_task_receipt": {
+    "status": "passed",
+    "standard_format_version": "2.0",
+    "frames": 49522,
+    "episodes": 30,
+    "manifest_sha256": "b48cf7ade9ee494d09159f1e983924321f3778939d58bed2028d047979df64f2",
+    "qc": "qc_report.json",
+    "pipeline_revision": "unversioned",
+    "full_decode": true,
+    "training_ledger_checked": true,
+    "stage_pipeline": {
+      "revision": "unversioned",
+      "method": "checkpoint_recovery",
+      "parts": [
+        "/localfolder/public/datasets/yam/.yam-parts/001",
+        "/localfolder/public/datasets/yam/.yam-parts/003"
+      ]
+    }
+  },
+  "yam_boundary_reads": {
+    "source_shards": [
+      {
+        "episode_index": 323,
+        "data/chunk_index": 0,
+        "data/file_index": 0
+      },
+      {
+        "episode_index": 344,
+        "data/chunk_index": 0,
+        "data/file_index": 1
+      }
+    ],
+    "reads": [
+      {
+        "global_frame": 1097,
+        "episode": 0,
+        "local": 1097,
+        "source": 323,
+        "view_shapes": {
+          "observation.images.head": [
+            360,
+            640,
+            3
+          ],
+          "observation.images.left_wrist": [
+            360,
+            640,
+            3
+          ],
+          "observation.images.right_wrist": [
+            360,
+            640,
+            3
+          ]
+        }
+      },
+      {
+        "global_frame": 1098,
+        "episode": 1,
+        "local": 0,
+        "source": 344,
+        "view_shapes": {
+          "observation.images.head": [
+            360,
+            640,
+            3
+          ],
+          "observation.images.left_wrist": [
+            360,
+            640,
+            3
+          ],
+          "observation.images.right_wrist": [
+            360,
+            640,
+            3
+          ]
+        }
+      },
+      {
+        "global_frame": 1127,
+        "episode": 1,
+        "local": 29,
+        "source": 344,
+        "view_shapes": {
+          "observation.images.head": [
+            360,
+            640,
+            3
+          ],
+          "observation.images.left_wrist": [
+            360,
+            640,
+            3
+          ],
+          "observation.images.right_wrist": [
+            360,
+            640,
+            3
+          ]
+        }
+      },
+      {
+        "global_frame": 1949,
+        "episode": 1,
+        "local": 851,
+        "source": 344,
+        "view_shapes": {
+          "observation.images.head": [
+            360,
+            640,
+            3
+          ],
+          "observation.images.left_wrist": [
+            360,
+            640,
+            3
+          ],
+          "observation.images.right_wrist": [
+            360,
+            640,
+            3
+          ]
+        }
+      }
+    ]
+  },
+  "yam_task_population": {
+    "task": "spell out RSS",
+    "episodes_total": 76,
+    "shards_total": 3,
+    "in_000": 25,
+    "in_001": 25
+  }
+}

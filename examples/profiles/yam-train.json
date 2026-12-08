@@ -1,6 +1,6 @@
 {
   "dataset_id": "YAM",
-  "profile_id": "yam-real-parity",
+  "profile_id": "yam-v0-bi-follower-v1",
   "data_kind": "robot",
   "robot_type": "bi_yam_follower",
   "split": "train",
