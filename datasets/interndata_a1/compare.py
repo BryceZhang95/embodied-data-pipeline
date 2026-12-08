@@ -21,7 +21,6 @@ def run(version):
         start = time.monotonic()
         parity = verify(src, old)
         profile_time = (work / "profile.json").stat().st_mtime
-        begin = (work / "standard_v3").stat().st_ctime
         end = (old / "SUCCESS.json").stat().st_mtime
         # Directories may be updated later. The benchmark base directory birth is recorded by statx.
         begin = float(subprocess.check_output(["stat","-c","%W",str(base)],text=True))
@@ -47,7 +46,14 @@ def compare():
     a,b = [AREA / v / "standard_v3" / UNIT for v in ("0.1.2","0.1.3")]
     for key in ("meta/unified_train_index.jsonl", "meta/episodes.jsonl","episode-qc.jsonl"):
         x,y = lines(a/key),lines(b/key)
-        for row in x+y: row.pop("lerobot_path", None)
+        for items, root in ((x,a),(y,b)):
+            for row in items:
+                if "lerobot_path" in row:
+                    assert Path(row.pop("lerobot_path")).resolve() == root.resolve()
+                for ref in row.get("source_data", []):
+                    source=Path(ref["path"])
+                    assert source.is_file()
+                    ref["path"]=str(source.relative_to((root.parents[1]/"stage"/UNIT).resolve()))
         assert x==y, key
     af, bf = [sorted(p.relative_to(v) for p in (v/'data').rglob('*.parquet')) for v in (a,b)]
     assert af==bf

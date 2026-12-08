@@ -55,6 +55,8 @@ def dispatch():
                     queue.append((src,unit,obj['archive']))
             # Small real units expose schema issues before long tasks fill the pool.
             queue.sort(key=lambda q: (0 if 'close_the_washingmachine' in q[1] else 1, (q[0]/'meta/info.json').stat().st_size, q[1]))
+            if os.getenv('INTERN_QUEUE_ORDER') == 'reverse':
+                queue.reverse()
             for src,unit,key in queue:
                 if len(running)>=6:break
                 seen.add(unit)
