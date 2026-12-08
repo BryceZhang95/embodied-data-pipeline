@@ -1,0 +1,360 @@
+{
+  "dataset_id": "YAM",
+  "profile_id": "yam-real-parity",
+  "data_kind": "robot",
+  "robot_type": "bi_yam_follower",
+  "split": "train",
+  "fps": 30,
+  "media": {
+    "policy": "native"
+  },
+  "source": {
+    "id": "yam",
+    "revision": "v0"
+  },
+  "frames": {
+    "left_base_link": {
+      "kind": "source_frame",
+      "origin": "left URDF base_link origin",
+      "axes": "URDF base_link coordinate axes"
+    },
+    "right_base_link": {
+      "kind": "source_frame",
+      "origin": "right URDF base_link origin",
+      "axes": "URDF base_link coordinate axes"
+    }
+  },
+  "time": {
+    "kind": "published",
+    "column": "timestamp",
+    "unit": "s"
+  },
+  "state_fields": [
+    {
+      "source": "state_unified",
+      "slot": "left_arm_joint",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "components": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "owner": "bi_yam_follower",
+      "quantity": "joint_position",
+      "unit": "rad",
+      "provenance": "measured",
+      "component_names": [
+        "left_source_joint_0",
+        "left_source_joint_1",
+        "left_source_joint_2",
+        "left_source_joint_3",
+        "left_source_joint_4",
+        "left_source_joint_5"
+      ]
+    },
+    {
+      "source": "state_unified",
+      "slot": "left_eef",
+      "indices": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "components": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "owner": "bi_yam_follower",
+      "quantity": "absolute_ee_pose",
+      "unit": "m",
+      "provenance": "derived",
+      "method": "Upstream EEF state checked against same-side joint FK using the SHA-pinned YAM URDF.",
+      "frame": "left_base_link",
+      "reference_point": "link_6",
+      "quaternion_order": "xyzw"
+    },
+    {
+      "source": "state_unified",
+      "slot": "left_gripper",
+      "indices": [
+        28
+      ],
+      "components": [
+        0
+      ],
+      "owner": "bi_yam_follower",
+      "quantity": "gripper_opening_fraction",
+      "unit": "1",
+      "provenance": "measured",
+      "gripper": {
+        "mode": "open_01"
+      }
+    },
+    {
+      "source": "state_unified",
+      "slot": "right_arm_joint",
+      "indices": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "components": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "owner": "bi_yam_follower",
+      "quantity": "joint_position",
+      "unit": "rad",
+      "provenance": "measured",
+      "component_names": [
+        "right_source_joint_0",
+        "right_source_joint_1",
+        "right_source_joint_2",
+        "right_source_joint_3",
+        "right_source_joint_4",
+        "right_source_joint_5"
+      ]
+    },
+    {
+      "source": "state_unified",
+      "slot": "right_eef",
+      "indices": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "components": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "owner": "bi_yam_follower",
+      "quantity": "absolute_ee_pose",
+      "unit": "m",
+      "provenance": "derived",
+      "method": "Upstream EEF state checked against same-side joint FK using the SHA-pinned YAM URDF.",
+      "frame": "right_base_link",
+      "reference_point": "link_6",
+      "quaternion_order": "xyzw"
+    },
+    {
+      "source": "state_unified",
+      "slot": "right_gripper",
+      "indices": [
+        29
+      ],
+      "components": [
+        0
+      ],
+      "owner": "bi_yam_follower",
+      "quantity": "gripper_opening_fraction",
+      "unit": "1",
+      "provenance": "measured",
+      "gripper": {
+        "mode": "open_01"
+      }
+    }
+  ],
+  "action": {
+    "mode": "source",
+    "terminal": "keep",
+    "fields": [
+      {
+        "source": "action_unified",
+        "slot": "left_arm_joint",
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "owner": "bi_yam_follower",
+        "quantity": "joint_position",
+        "unit": "rad",
+        "provenance": "derived",
+        "method": "Prepared absolute target. See the per-episode qc_results.action_target and successor-slot evidence for its origin.",
+        "component_names": [
+          "left_source_joint_0",
+          "left_source_joint_1",
+          "left_source_joint_2",
+          "left_source_joint_3",
+          "left_source_joint_4",
+          "left_source_joint_5"
+        ]
+      },
+      {
+        "source": "action_unified",
+        "slot": "left_eef",
+        "indices": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "owner": "bi_yam_follower",
+        "quantity": "absolute_ee_pose",
+        "unit": "m",
+        "provenance": "derived",
+        "method": "Prepared absolute target. See the per-episode qc_results.action_target and successor-slot evidence for its origin.",
+        "frame": "left_base_link",
+        "reference_point": "link_6",
+        "quaternion_order": "xyzw"
+      },
+      {
+        "source": "action_unified",
+        "slot": "left_gripper",
+        "indices": [
+          28
+        ],
+        "components": [
+          0
+        ],
+        "owner": "bi_yam_follower",
+        "quantity": "gripper_opening_fraction",
+        "unit": "1",
+        "provenance": "derived",
+        "method": "Prepared absolute target. See the per-episode qc_results.action_target and successor-slot evidence for its origin.",
+        "gripper": {
+          "mode": "open_01"
+        }
+      },
+      {
+        "source": "action_unified",
+        "slot": "right_arm_joint",
+        "indices": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "owner": "bi_yam_follower",
+        "quantity": "joint_position",
+        "unit": "rad",
+        "provenance": "derived",
+        "method": "Prepared absolute target. See the per-episode qc_results.action_target and successor-slot evidence for its origin.",
+        "component_names": [
+          "right_source_joint_0",
+          "right_source_joint_1",
+          "right_source_joint_2",
+          "right_source_joint_3",
+          "right_source_joint_4",
+          "right_source_joint_5"
+        ]
+      },
+      {
+        "source": "action_unified",
+        "slot": "right_eef",
+        "indices": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "owner": "bi_yam_follower",
+        "quantity": "absolute_ee_pose",
+        "unit": "m",
+        "provenance": "derived",
+        "method": "Prepared absolute target. See the per-episode qc_results.action_target and successor-slot evidence for its origin.",
+        "frame": "right_base_link",
+        "reference_point": "link_6",
+        "quaternion_order": "xyzw"
+      },
+      {
+        "source": "action_unified",
+        "slot": "right_gripper",
+        "indices": [
+          29
+        ],
+        "components": [
+          0
+        ],
+        "owner": "bi_yam_follower",
+        "quantity": "gripper_opening_fraction",
+        "unit": "1",
+        "provenance": "derived",
+        "method": "Prepared absolute target. See the per-episode qc_results.action_target and successor-slot evidence for its origin.",
+        "gripper": {
+          "mode": "open_01"
+        }
+      }
+    ]
+  }
+}

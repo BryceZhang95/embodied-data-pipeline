@@ -38,6 +38,7 @@ def manifest(work, profile, tmp):
         raise ValueError("semantic profile must describe the staged embodiment")
     if len(cfg["episodes"]) != receipt["episodes"]:
         raise ValueError("partial source split; finalize separate units explicitly")
+    identities = set()
     for eid,ep in enumerate(cfg["episodes"]):
         if ep["source_episode_id"] != eid:
             raise ValueError("non-contiguous staged episode IDs require an explicit ID map")
@@ -46,9 +47,13 @@ def manifest(work, profile, tmp):
             raise ValueError(f"episode {eid}: distinguish missing annotation recovery from an empty track")
         if "source_split" in side and side["source_split"] != cfg["split"]:
             raise ValueError(f"episode {eid}: original split differs from profile")
-        if "source_episode_uuid" in side:
-            ep["source_episode_id"] = side["source_episode_uuid"]
-            ep["split_group_uid"] = side.get("split_group_uid",cfg["source"]["id"] + ":" + side["source_episode_uuid"])
+        identity = side.get("source_episode_uuid", side.get("source_episode_id", eid))
+        if type(identity) not in (str, int) or identity == "" or identity in identities:
+            raise ValueError(f"episode {eid}: invalid or duplicate source identity {identity!r}")
+        identities.add(identity)
+        ep["source_episode_id"] = identity
+        if "split_group_uid" not in side and identity != eid:
+            ep["split_group_uid"] = f"{cfg['source']['id']}:{identity}"
     from release.audit import SCALARS, VECTORS
     cfg["passthrough_columns"] = [k for k,v in info["features"].items()
                                   if v["dtype"]!="video" and k not in SCALARS+VECTORS]
@@ -61,6 +66,7 @@ def handoff(work, out, destination):
     src = work/"standard_v3"
     indexes = records(src/"meta/unified_train_index.jsonl")
     ledger = records(work/"episode-qc.jsonl")
+    published = records(out/"meta/episodes.jsonl")
     if ledger.keys() != indexes.keys():
         raise ValueError("stage index/QC membership mismatch")
     def words(root):
@@ -106,7 +112,7 @@ def handoff(work, out, destination):
                             frames=len(np.load(out/axis["pts_path"],mmap_mode="r",allow_pickle=False)))
                 if role in integrity.get("views", {}):
                     integrity["views"][role] = {**integrity["views"][role], **view}
-            old.update(data_path=rel,row_group=group)
+            old.update(data_path=rel,row_group=group,source_episode_id=published[eid]["source_episode_id"])
             record["lerobot_path"] = str(destination)
             q.write(json.dumps(record,ensure_ascii=False)+"\n")
             ix.write(json.dumps(old,ensure_ascii=False)+"\n")

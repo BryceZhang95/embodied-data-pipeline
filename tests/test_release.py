@@ -24,10 +24,18 @@ class ReleaseTests(unittest.TestCase):
                      "--source",str(src.parent),"--output",str(base/"work"),"--task","u","--jobs","1"]
             subprocess.run(stage,cwd=REPO,check=True)
             subprocess.run(stage,cwd=REPO,check=True)
+            # Subset releases use compact local IDs; references must retain the original IDs.
+            side = base/"work/u/standard_v3/meta/episodes.jsonl"
+            mapped = [dict(json.loads(x), source_episode_id=source)
+                      for x,source in zip(side.read_text().splitlines(), (323,344), strict=True)]
+            side.write_text("".join(json.dumps(r)+"\n" for r in mapped))
             root = build(REPO/"examples/npz-profile.json",base/"release","u",work=base/"work/u")
             out = subprocess.check_output([sys.executable,"pipeline.py","audit","--deep","--training",str(root)],cwd=REPO)
             result = json.loads(out)["results"][0]
             self.assertTrue(result["passed"],result)
+            for name in ("episodes.jsonl","unified_train_index.jsonl"):
+                actual = [json.loads(l)["source_episode_id"] for l in (root/"meta"/name).read_text().splitlines()]
+                self.assertEqual(actual,[323,344])
             self.assertEqual(result["readback"]["frames"],90)
             self.assertEqual(result["training"]["episodes"],2)
             records = [json.loads(l) for l in (root/"episode-qc.jsonl").read_text().splitlines()]

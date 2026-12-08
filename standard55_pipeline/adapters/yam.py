@@ -156,6 +156,17 @@ def convert(table, row, views, vocabulary, fps):
 
 
 def open_task(src, subset=None):
+    # The shared scheduler accepts either the complete v0 source or one job
+    # file per upstream data shard. IDs remain global until release packaging.
+    shard = None
+    if src.is_file():
+        spec = json.loads(src.read_text())
+        if spec.get("kind") != "yam_v0_data_shard":
+            raise ValueError(f"{src}: expected a YAM v0 data-shard job")
+        shard = (spec["data_chunk_index"], spec["data_file_index"])
+        if any(type(value) is not int or value < 0 for value in shard):
+            raise ValueError(f"{src}: invalid upstream shard indices")
+        src = (src.parent / spec["source"]).resolve()
     if hashlib.sha256(MODEL.read_bytes()).hexdigest() != MODEL_SHA or hashlib.sha256(UPSTREAM.read_bytes()).hexdigest() != UPSTREAM_SHA:
         raise ValueError("YAM reference artifact digest mismatch")
     receipts = src.parent.parent / "receipts"
@@ -182,7 +193,11 @@ def open_task(src, subset=None):
     vocab = {r["task"]:r["task_index"] for r in tasks.to_pylist()}
     assert len(vocab) == len(tasks) == len(set(vocab.values()))
     assert set(vocab) == {r["tasks"][0] for r in rows}
+    if shard is not None:
+        rows = [r for r in rows if (r["data/chunk_index"], r["data/file_index"]) == shard]
     rows = sorted((r for r in rows if subset is None or r["episode_index"] in subset), key=lambda r:r["dataset_from_index"])
+    if not rows or (subset is not None and {r["episode_index"] for r in rows} != set(subset)):
+        raise ValueError("requested YAM source shard or episode selection is incomplete")
     data = {}
     views = {}
     for row in rows:
@@ -202,7 +217,7 @@ def open_task(src, subset=None):
               ("eef","absolute_ee_pose","m"),("gripper","gripper_openness","fraction")]]
     info["custom"] = dict(state_fields=fields, action=dict(fields=fields), eef_link="link_6", quaternion="xyzw")
     lengths = {r["episode_index"]:r["length"] for r in rows}
-    if subset is not None:
+    if subset is not None or shard is not None:
         info.update(total_episodes=len(lengths), total_frames=sum(lengths.values()))
     def episodes():
         for eid, table in read_episodes(data, ready):

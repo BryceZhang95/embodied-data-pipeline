@@ -1,0 +1,352 @@
+{
+  "dataset_id": "ABC-130k",
+  "profile_id": "abc-real-parity",
+  "data_kind": "robot",
+  "robot_type": "xdof_abc_dual_arm",
+  "split": "train",
+  "fps": 30,
+  "media": {
+    "policy": "native"
+  },
+  "source": {
+    "id": "XDOF/ABC-130k",
+    "revision": "d4c79f5aecb902f3157e6139661cb1b0b2a36689"
+  },
+  "frames": {
+    "station_world": {
+      "kind": "source_frame",
+      "origin": "publisher station frame; calibration origin unspecified",
+      "axes": "as published; physical world directions unspecified"
+    }
+  },
+  "time": {
+    "kind": "nominal",
+    "fps": 30
+  },
+  "state_fields": [
+    {
+      "source": "state_unified",
+      "slot": "left_arm_joint",
+      "indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "components": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "owner": "xdof_abc_dual_arm",
+      "quantity": "joint_position",
+      "unit": "rad",
+      "provenance": "measured",
+      "component_names": [
+        "left_source_joint_0",
+        "left_source_joint_1",
+        "left_source_joint_2",
+        "left_source_joint_3",
+        "left_source_joint_4",
+        "left_source_joint_5"
+      ]
+    },
+    {
+      "source": "state_unified",
+      "slot": "left_eef",
+      "indices": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "components": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "owner": "xdof_abc_dual_arm",
+      "quantity": "absolute_ee_pose",
+      "unit": "m",
+      "provenance": "measured",
+      "frame": "station_world",
+      "reference_point": "publisher arm pose reference; tool offset unspecified",
+      "quaternion_order": "xyzw"
+    },
+    {
+      "source": "state_unified",
+      "slot": "left_gripper",
+      "indices": [
+        28
+      ],
+      "components": [
+        0
+      ],
+      "owner": "xdof_abc_dual_arm",
+      "quantity": "gripper_opening_fraction",
+      "unit": "1",
+      "provenance": "measured",
+      "gripper": {
+        "mode": "open_01"
+      }
+    },
+    {
+      "source": "state_unified",
+      "slot": "right_arm_joint",
+      "indices": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "components": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "owner": "xdof_abc_dual_arm",
+      "quantity": "joint_position",
+      "unit": "rad",
+      "provenance": "measured",
+      "component_names": [
+        "right_source_joint_0",
+        "right_source_joint_1",
+        "right_source_joint_2",
+        "right_source_joint_3",
+        "right_source_joint_4",
+        "right_source_joint_5"
+      ]
+    },
+    {
+      "source": "state_unified",
+      "slot": "right_eef",
+      "indices": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ],
+      "components": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "owner": "xdof_abc_dual_arm",
+      "quantity": "absolute_ee_pose",
+      "unit": "m",
+      "provenance": "measured",
+      "frame": "station_world",
+      "reference_point": "publisher arm pose reference; tool offset unspecified",
+      "quaternion_order": "xyzw"
+    },
+    {
+      "source": "state_unified",
+      "slot": "right_gripper",
+      "indices": [
+        29
+      ],
+      "components": [
+        0
+      ],
+      "owner": "xdof_abc_dual_arm",
+      "quantity": "gripper_opening_fraction",
+      "unit": "1",
+      "provenance": "measured",
+      "gripper": {
+        "mode": "open_01"
+      }
+    }
+  ],
+  "action": {
+    "mode": "source",
+    "terminal": "keep",
+    "fields": [
+      {
+        "source": "action_unified",
+        "slot": "left_arm_joint",
+        "indices": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "owner": "xdof_abc_dual_arm",
+        "quantity": "joint_position",
+        "unit": "rad",
+        "provenance": "derived",
+        "method": "Prepared absolute target. See the per-episode qc_results.action_target and successor-slot evidence for its origin.",
+        "component_names": [
+          "left_source_joint_0",
+          "left_source_joint_1",
+          "left_source_joint_2",
+          "left_source_joint_3",
+          "left_source_joint_4",
+          "left_source_joint_5"
+        ]
+      },
+      {
+        "source": "action_unified",
+        "slot": "left_eef",
+        "indices": [
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "owner": "xdof_abc_dual_arm",
+        "quantity": "absolute_ee_pose",
+        "unit": "m",
+        "provenance": "derived",
+        "method": "Prepared absolute target. See the per-episode qc_results.action_target and successor-slot evidence for its origin.",
+        "frame": "station_world",
+        "reference_point": "publisher arm pose reference; tool offset unspecified",
+        "quaternion_order": "xyzw"
+      },
+      {
+        "source": "action_unified",
+        "slot": "left_gripper",
+        "indices": [
+          28
+        ],
+        "components": [
+          0
+        ],
+        "owner": "xdof_abc_dual_arm",
+        "quantity": "gripper_opening_fraction",
+        "unit": "1",
+        "provenance": "derived",
+        "method": "Prepared absolute target. See the per-episode qc_results.action_target and successor-slot evidence for its origin.",
+        "gripper": {
+          "mode": "open_01"
+        }
+      },
+      {
+        "source": "action_unified",
+        "slot": "right_arm_joint",
+        "indices": [
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "owner": "xdof_abc_dual_arm",
+        "quantity": "joint_position",
+        "unit": "rad",
+        "provenance": "derived",
+        "method": "Prepared absolute target. See the per-episode qc_results.action_target and successor-slot evidence for its origin.",
+        "component_names": [
+          "right_source_joint_0",
+          "right_source_joint_1",
+          "right_source_joint_2",
+          "right_source_joint_3",
+          "right_source_joint_4",
+          "right_source_joint_5"
+        ]
+      },
+      {
+        "source": "action_unified",
+        "slot": "right_eef",
+        "indices": [
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27
+        ],
+        "components": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "owner": "xdof_abc_dual_arm",
+        "quantity": "absolute_ee_pose",
+        "unit": "m",
+        "provenance": "derived",
+        "method": "Prepared absolute target. See the per-episode qc_results.action_target and successor-slot evidence for its origin.",
+        "frame": "station_world",
+        "reference_point": "publisher arm pose reference; tool offset unspecified",
+        "quaternion_order": "xyzw"
+      },
+      {
+        "source": "action_unified",
+        "slot": "right_gripper",
+        "indices": [
+          29
+        ],
+        "components": [
+          0
+        ],
+        "owner": "xdof_abc_dual_arm",
+        "quantity": "gripper_opening_fraction",
+        "unit": "1",
+        "provenance": "derived",
+        "method": "Prepared absolute target. See the per-episode qc_results.action_target and successor-slot evidence for its origin.",
+        "gripper": {
+          "mode": "open_01"
+        }
+      }
+    ]
+  }
+}
