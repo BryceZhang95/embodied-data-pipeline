@@ -1,0 +1,92 @@
+{
+  "dataset": "AgiBot",
+  "at": "2026-12-08 10:33:45 CST",
+  "scope": "all root directories",
+  "units": 180,
+  "episodes": 135638,
+  "passed": 0,
+  "counts": {
+    "meta/stats.json": 180,
+    "features.qc_sample_valid": 180,
+    "features.source_timestamp": 180,
+    "features.mask_source_timestamp": 180,
+    "features.source_dt": 180,
+    "features.mask_source_dt": 180,
+    "features.action_dt": 180,
+    "features.mask_action_dt": 180,
+    "custom.standard_format_version": 180,
+    "custom.data_kind": 180,
+    "custom.profile_id": 180,
+    "custom.source": 180,
+    "custom.frames": 180,
+    "custom.time_axis": 180,
+    "meta/video_timing": 180,
+    "mapping.left_arm_joint": 180,
+    "mapping.left_eef": 180,
+    "mapping.left_gripper": 180,
+    "mapping.right_arm_joint": 180,
+    "mapping.right_eef": 180,
+    "mapping.right_gripper": 180
+  },
+  "example": {
+    "path": "/mnt/sfs/public/datasets/agibot/standard_v3/task_352",
+    "scope": "metadata",
+    "issues": {
+      "meta/stats.json": "missing",
+      "features.qc_sample_valid": "missing",
+      "features.source_timestamp": "missing",
+      "features.mask_source_timestamp": "missing",
+      "features.source_dt": "missing",
+      "features.mask_source_dt": "missing",
+      "features.action_dt": "missing",
+      "features.mask_action_dt": "missing",
+      "custom.standard_format_version": "missing",
+      "custom.data_kind": "missing",
+      "custom.profile_id": "missing",
+      "custom.source": "missing",
+      "custom.frames": "missing",
+      "custom.time_axis": "missing",
+      "meta/video_timing": "missing episode-camera PTS index",
+      "mapping.left_arm_joint": [
+        "component_names",
+        "owner",
+        "provenance",
+        "source"
+      ],
+      "mapping.left_eef": [
+        "frame",
+        "owner",
+        "provenance",
+        "quaternion_order",
+        "reference_point",
+        "source"
+      ],
+      "mapping.left_gripper": [
+        "owner",
+        "provenance",
+        "source"
+      ],
+      "mapping.right_arm_joint": [
+        "component_names",
+        "owner",
+        "provenance",
+        "source"
+      ],
+      "mapping.right_eef": [
+        "frame",
+        "owner",
+        "provenance",
+        "quaternion_order",
+        "reference_point",
+        "source"
+      ],
+      "mapping.right_gripper": [
+        "owner",
+        "provenance",
+        "source"
+      ]
+    },
+    "episodes": 828,
+    "passed": false
+  }
+}

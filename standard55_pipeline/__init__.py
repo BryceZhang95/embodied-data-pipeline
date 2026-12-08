@@ -1,0 +1,63 @@
+"""Adapter contract for parallel Standard55 conversion on the download machine."""
+
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Callable, Iterable
+
+import pyarrow as pa
+
+
+@dataclass(frozen=True)
+class View:
+    """One source video interval. Times use the source shard's clock, in seconds."""
+
+    role: str
+    source: Path
+    chunk: int
+    file: int
+    start: float
+    stop: float
+
+
+@dataclass
+class Episode:
+    """Source data mapped into 55 slots, and the proposed training rows in the same units."""
+
+    metadata: dict
+    source: pa.Table
+    published: pa.Table
+    views: list[View]
+    action_kind: str
+    next_slots: tuple[int, ...] = ()
+    source_start: int = 0
+    effector_type: str = "unknown"
+    camera: dict = field(default_factory=lambda: check("pending_visual_review"))
+    effector: dict = field(default_factory=lambda: check("pending_review"))
+    annotations: dict = field(default_factory=lambda: check("not_evaluated"))
+    action_evidence: dict = field(default_factory=dict)
+    action_status: str | None = None
+    reasons: tuple[str, ...] = ()
+    split: str | None = None
+    require_dual_pose: bool = False
+    review_wrist_spikes: bool = False
+    # Optional acquisition overlap on the full source clock, half-open. Includes any
+    # successor observation used to construct the last published action.
+    source_mask_window: tuple[int, int] | None = None
+    # Native annotations normalized to the published frame clock by the adapter.
+    language_record: dict | None = None
+
+
+@dataclass
+class Task:
+    """Independent source inventory, target feature declarations and a lazy episode iterator."""
+
+    info: dict
+    tasks: Path | pa.Table
+    lengths: dict[int, int]
+    videos: Iterable[Path] | None  # None for views produced one episode at a time.
+    episodes: Iterable[Episode]
+    prepare_video: Callable[[Path], None] | None = None
+
+
+def check(status, **evidence):
+    return {"status": status, "result": evidence}

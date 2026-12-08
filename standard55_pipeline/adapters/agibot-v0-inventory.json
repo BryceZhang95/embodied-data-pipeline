@@ -1,0 +1,1982 @@
+{
+ "task_352": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 828,
+  "frames": 1159158,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_354": {
+  "holdout": [
+   141
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 515,
+  "frames": 312714,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_356": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 475,
+  "frames": 457583,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_357": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 428,
+  "frames": 1586344,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_358": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 470,
+  "frames": 570140,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_359": {
+  "holdout": [
+   609
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 638,
+  "frames": 821875,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_360": {
+  "holdout": [
+   141
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 517,
+  "frames": 615974,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_361": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 2550,
+  "frames": 4257391,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_362": {
+  "holdout": [
+   5729
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 8233,
+  "frames": 10437653,
+  "fps": 30,
+  "holdout_key": "complement of steps_data_index_train_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_363": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1053,
+  "frames": 1354755,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_365": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 503,
+  "frames": 564350,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_366": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 728,
+  "frames": 932575,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_367": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 257,
+  "frames": 254774,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_368": {
+  "holdout": [
+   548
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 582,
+  "frames": 1986683,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_369": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1127,
+  "frames": 2632646,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_372": {
+  "holdout": [
+   141
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 537,
+  "frames": 944034,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_374": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 91,
+  "frames": 57620,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_375": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 422,
+  "frames": 863510,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_376": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 402,
+  "frames": 501046,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_378": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 739,
+  "frames": 1470036,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_380": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 815,
+  "frames": 2359379,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_384": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 808,
+  "frames": 1133387,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_385": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 214,
+  "frames": 267691,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_388": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 92,
+  "frames": 151676,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_389": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 312,
+  "frames": 366910,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_390": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 750,
+  "frames": 1631230,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_392": {
+  "holdout": [
+   646
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 975,
+  "frames": 3621459,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_398": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 173,
+  "frames": 233585,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_410": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1090,
+  "frames": 971498,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_414": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 2060,
+  "frames": 4531652,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_421": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1653,
+  "frames": 2269199,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_422": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 2089,
+  "frames": 4012742,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_424": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 916,
+  "frames": 1693357,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_425": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1244,
+  "frames": 4006846,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_428": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1782,
+  "frames": 4540454,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_429": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 46,
+  "frames": 65471,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_431": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 674,
+  "frames": 1207675,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_433": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 882,
+  "frames": 2989086,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_434": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 483,
+  "frames": 694209,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_438": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 2379,
+  "frames": 3769807,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_440": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1087,
+  "frames": 2560872,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_444": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 328,
+  "frames": 1660513,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_445": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1910,
+  "frames": 3878708,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_446": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 72,
+  "frames": 121250,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_451": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 283,
+  "frames": 1404133,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_452": {
+  "holdout": [
+   141
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 521,
+  "frames": 867928,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_453": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 154,
+  "frames": 514486,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_454": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 218,
+  "frames": 653347,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_455": {
+  "holdout": [
+   141
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 533,
+  "frames": 883858,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_460": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 913,
+  "frames": 1407009,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_462": {
+  "holdout": [
+   609
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 618,
+  "frames": 1215861,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_463": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1780,
+  "frames": 1656191,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_464": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 800,
+  "frames": 1367416,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_465": {
+  "holdout": [
+   609
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 615,
+  "frames": 1852713,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_466": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 823,
+  "frames": 1458966,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_468": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1363,
+  "frames": 1747928,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_470": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 661,
+  "frames": 1726121,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_471": {
+  "holdout": [
+   548
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 550,
+  "frames": 1391610,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_474": {
+  "holdout": [
+   548
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 575,
+  "frames": 1268732,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_477": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 400,
+  "frames": 1600988,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_478": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1105,
+  "frames": 2159052,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_480": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 916,
+  "frames": 2267381,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_483": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 417,
+  "frames": 1534820,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_485": {
+  "holdout": [
+   141
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 537,
+  "frames": 966104,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_486": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 365,
+  "frames": 1349069,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_487": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 487,
+  "frames": 1958448,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_491": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 500,
+  "frames": 923938,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_492": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 960,
+  "frames": 2462037,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_494": {
+  "holdout": [
+   609
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 614,
+  "frames": 1682823,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_497": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1486,
+  "frames": 3492852,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_498": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 379,
+  "frames": 2364937,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_501": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 459,
+  "frames": 1610004,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_503": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 3110,
+  "frames": 4424884,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_504": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 2355,
+  "frames": 4581713,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_505": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1320,
+  "frames": 2022064,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_506": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 773,
+  "frames": 960008,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_507": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 822,
+  "frames": 2490573,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_508": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 2344,
+  "frames": 4564132,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_509": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 987,
+  "frames": 1020830,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_510": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1432,
+  "frames": 3152316,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_511": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 369,
+  "frames": 383444,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_512": {
+  "holdout": [
+   548
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 559,
+  "frames": 1320311,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_515": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1649,
+  "frames": 3574835,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_520": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1736,
+  "frames": 1842105,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_521": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 667,
+  "frames": 999507,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_522": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 739,
+  "frames": 1650359,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_524": {
+  "holdout": [
+   141
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 535,
+  "frames": 865773,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_525": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 2179,
+  "frames": 3845248,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_527": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1319,
+  "frames": 5299748,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_528": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 290,
+  "frames": 734334,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_529": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 325,
+  "frames": 542396,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_532": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 4367,
+  "frames": 3803636,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_533": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 853,
+  "frames": 789360,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_534": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 952,
+  "frames": 1051435,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_535": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1741,
+  "frames": 1919774,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_537": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 720,
+  "frames": 1847546,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_540": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1093,
+  "frames": 1440093,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_541": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 823,
+  "frames": 1459971,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_542": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 90,
+  "frames": 169821,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_543": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1993,
+  "frames": 2626154,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_544": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 214,
+  "frames": 738256,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_545": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 210,
+  "frames": 821828,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_550": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 811,
+  "frames": 1319634,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_551": {
+  "holdout": [
+   141
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 546,
+  "frames": 1047492,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_555": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1505,
+  "frames": 2108989,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_556": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 925,
+  "frames": 2137080,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_558": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 340,
+  "frames": 317299,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_561": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 2063,
+  "frames": 3371987,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_563": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 347,
+  "frames": 975170,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_566": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 281,
+  "frames": 391099,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_567": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 267,
+  "frames": 185546,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_568": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 179,
+  "frames": 225282,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_570": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 2150,
+  "frames": 5396205,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_573": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 119,
+  "frames": 172094,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_574": {
+  "holdout": [
+   548
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 594,
+  "frames": 1331904,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_575": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 155,
+  "frames": 124440,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_580": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 28,
+  "frames": 210459,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_582": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 222,
+  "frames": 156432,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_584": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 101,
+  "frames": 165896,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_587": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 104,
+  "frames": 132862,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_588": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 681,
+  "frames": 833452,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_589": {
+  "holdout": [
+   548
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 549,
+  "frames": 1443661,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_590": {
+  "holdout": [
+   97
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 136,
+  "frames": 168201,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_593": {
+  "holdout": [
+   97
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 131,
+  "frames": 161081,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_596": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 788,
+  "frames": 1460924,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_597": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1295,
+  "frames": 1853483,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_598": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 225,
+  "frames": 1003724,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_599": {
+  "holdout": [
+   1672
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 2621,
+  "frames": 3822003,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_600": {
+  "holdout": [
+   548
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 566,
+  "frames": 646425,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_602": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 855,
+  "frames": 1097953,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_603": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 488,
+  "frames": 1090444,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_604": {
+  "holdout": [
+   0
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 7,
+  "frames": 16009,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_607": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 152,
+  "frames": 389320,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_609": {
+  "holdout": [
+   548
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 562,
+  "frames": 728668,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_613": {
+  "holdout": [
+   548
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 569,
+  "frames": 788223,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_616": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 140,
+  "frames": 428580,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_619": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 188,
+  "frames": 139236,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_621": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 335,
+  "frames": 1715013,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_658": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 442,
+  "frames": 876806,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_664": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 392,
+  "frames": 260082,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_681": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 180,
+  "frames": 310485,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_682": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 161,
+  "frames": 496243,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_683": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 204,
+  "frames": 527548,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_688": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 321,
+  "frames": 261244,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_689": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 685,
+  "frames": 756916,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_692": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 355,
+  "frames": 653499,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_695": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1180,
+  "frames": 1334714,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_698": {
+  "holdout": [
+   973
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 1247,
+  "frames": 1425837,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_707": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 779,
+  "frames": 1690670,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_708": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 317,
+  "frames": 1287405,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_709": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 772,
+  "frames": 2250473,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_711": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 308,
+  "frames": 268041,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_712": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 416,
+  "frames": 750107,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_714": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 140,
+  "frames": 335304,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_715": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 462,
+  "frames": 637031,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_716": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 395,
+  "frames": 628290,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_717": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 20,
+  "frames": 21243,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_719": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 44,
+  "frames": 32518,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_722": {
+  "holdout": [
+   648
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 740,
+  "frames": 1753351,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_725": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 422,
+  "frames": 1044861,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_726": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 342,
+  "frames": 487860,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_729": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 88,
+  "frames": 35120,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_732": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 487,
+  "frames": 712354,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_734": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 65,
+  "frames": 38810,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_739": {
+  "holdout": [
+   141
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 521,
+  "frames": 291148,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_740": {
+  "holdout": [
+   141
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 520,
+  "frames": 440619,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_741": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 234,
+  "frames": 429502,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_744": {
+  "holdout": [
+   0
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 8,
+  "frames": 20037,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_748": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 104,
+  "frames": 303582,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_751": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 260,
+  "frames": 394674,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_761": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 46,
+  "frames": 75900,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_762": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 206,
+  "frames": 287985,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_764": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 260,
+  "frames": 343357,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_765": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 328,
+  "frames": 323595,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_773": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 258,
+  "frames": 693973,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_779": {
+  "holdout": [
+   609
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 619,
+  "frames": 339365,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_782": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 109,
+  "frames": 208887,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_783": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 283,
+  "frames": 396604,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_786": {
+  "holdout": [
+   136
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 294,
+  "frames": 527430,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ },
+ "task_787": {
+  "holdout": [
+   8
+  ],
+  "split_issues": {},
+  "effector_type": "gripper",
+  "episodes": 72,
+  "frames": 186074,
+  "fps": 30,
+  "holdout_key": "steps_data_index_test_test_ratio_0_0001_shuffle_seed_42.pkl"
+ }
+}

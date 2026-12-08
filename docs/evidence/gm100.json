@@ -1,0 +1,82 @@
+{
+  "dataset": "GM100",
+  "at": "2026-12-08 10:33:31 CST",
+  "scope": "all root directories",
+  "units": 300,
+  "episodes": 46019,
+  "passed": 0,
+  "counts": {
+    "meta/subtasks.parquet": 300,
+    "features.subtask_index": 300,
+    "features.mask_language": 300,
+    "features.qc_sample_valid": 300,
+    "features.source_timestamp": 300,
+    "features.mask_source_timestamp": 300,
+    "features.source_dt": 300,
+    "features.mask_source_dt": 300,
+    "features.action_dt": 300,
+    "features.mask_action_dt": 300,
+    "features.reliability": 300,
+    "custom.standard_format_version": 300,
+    "custom.data_kind": 300,
+    "custom.profile_id": 300,
+    "custom.source": 300,
+    "custom.action": 300,
+    "custom.frames": 300,
+    "custom.time_axis": 300,
+    "meta/video_timing": 300,
+    "mapping.left_arm_joint": 300,
+    "mapping.left_eef": 300,
+    "mapping.right_arm_joint": 300,
+    "mapping.right_eef": 300
+  },
+  "example": {
+    "path": "/mnt/sfs_turbo/public/datasets/lingbot-gm-100/standard_v3/AgiBotG1__BM-001",
+    "scope": "metadata",
+    "issues": {
+      "meta/subtasks.parquet": "missing",
+      "features.subtask_index": "missing",
+      "features.mask_language": "missing",
+      "features.qc_sample_valid": "missing",
+      "features.source_timestamp": "missing",
+      "features.mask_source_timestamp": "missing",
+      "features.source_dt": "missing",
+      "features.mask_source_dt": "missing",
+      "features.action_dt": "missing",
+      "features.mask_action_dt": "missing",
+      "features.reliability": "missing",
+      "custom.standard_format_version": "missing",
+      "custom.data_kind": "missing",
+      "custom.profile_id": "missing",
+      "custom.source": "missing",
+      "custom.action": "missing",
+      "custom.frames": "missing",
+      "custom.time_axis": "missing",
+      "meta/video_timing": "missing episode-camera PTS index",
+      "mapping.left_arm_joint": [
+        "component_names",
+        "owner",
+        "source"
+      ],
+      "mapping.left_eef": [
+        "owner",
+        "quaternion_order",
+        "reference_point",
+        "source"
+      ],
+      "mapping.right_arm_joint": [
+        "component_names",
+        "owner",
+        "source"
+      ],
+      "mapping.right_eef": [
+        "owner",
+        "quaternion_order",
+        "reference_point",
+        "source"
+      ]
+    },
+    "episodes": 141,
+    "passed": false
+  }
+}

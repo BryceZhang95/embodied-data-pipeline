@@ -1,0 +1,33 @@
+{
+  "format": 1,
+  "step_key": "qc",
+  "version_no": "example1",
+  "version_note": "Example only. Replace with the agreed admission policy and immutable revision.",
+  "columns": [
+    {
+      "name": "is_trainable",
+      "type": "boolean",
+      "note": "Admitted to the training policy recorded for this version"
+    },
+    {
+      "name": "split",
+      "type": "text",
+      "note": "Frozen WAM partition"
+    },
+    {
+      "name": "effector_type",
+      "type": "text",
+      "note": "Source representation: gripper or N-dof hand, by recorded channels"
+    },
+    {
+      "name": "exclusion_reasons",
+      "type": "jsonb",
+      "note": "Reasons excluded from the current training candidate set"
+    },
+    {
+      "name": "qc_results",
+      "type": "jsonb",
+      "note": "Eight per-episode QC results with evidence"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "pipeline_revision": "unversioned",
+  "units": 1,
+  "passed": 0,
+  "results": [
+    {
+      "path": "/mnt/sfs/public/datasets/agibot/standard_v3/task_719",
+      "scope": "metadata",
+      "issues": {
+        "meta/stats.json": "missing",
+        "features.qc_sample_valid": "missing",
+        "features.source_timestamp": "missing",
+        "features.mask_source_timestamp": "missing",
+        "features.source_dt": "missing",
+        "features.mask_source_dt": "missing",
+        "features.action_dt": "missing",
+        "features.mask_action_dt": "missing",
+        "custom.standard_format_version": "missing",
+        "custom.data_kind": "missing",
+        "custom.profile_id": "missing",
+        "custom.source": "missing",
+        "custom.frames": "missing",
+        "custom.time_axis": "missing",
+        "meta/video_timing": "missing episode-camera PTS index",
+        "mapping.left_arm_joint": [
+          "component_names",
+          "owner",
+          "provenance",
+          "source"
+        ],
+        "mapping.left_eef": [
+          "frame",
+          "owner",
+          "provenance",
+          "quaternion_order",
+          "reference_point",
+          "source"
+        ],
+        "mapping.left_gripper": [
+          "owner",
+          "provenance",
+          "source"
+        ],
+        "mapping.right_arm_joint": [
+          "component_names",
+          "owner",
+          "provenance",
+          "source"
+        ],
+        "mapping.right_eef": [
+          "frame",
+          "owner",
+          "provenance",
+          "quaternion_order",
+          "reference_point",
+          "source"
+        ],
+        "mapping.right_gripper": [
+          "owner",
+          "provenance",
+          "source"
+        ]
+      },
+      "episodes": 44,
+      "passed": false,
+      "training": {
+        "counts": {
+          "train": 43,
+          "validation": 1,
+          "excluded": 0
+        },
+        "episodes": 44,
+        "issues": {},
+        "passed": true
+      }
+    }
+  ]
+}

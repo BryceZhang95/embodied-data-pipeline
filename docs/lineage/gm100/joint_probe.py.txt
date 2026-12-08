@@ -1,0 +1,20 @@
+from build import *
+from concurrent.futures import ProcessPoolExecutor
+def unit(p):
+    info=read(p/'meta/info.json');fps=info['fps'];hits=[]
+    for row in lines(p/'meta/qc_index.jsonl'):
+        lo,hi=row['window'] or [0,0]
+        if hi-lo<3:continue
+        with pq.ParquetFile(p/row['data_path']) as pf:
+            tb=pf.read_row_group(row['row_group'],columns=['source.observation.state.arm.position','source.action.arm.position','source.observation.state.arm.velocity'],use_threads=False).slice(lo,hi-lo)
+        x,a,v=[np.array(tb[k].to_pylist()) for k in tb.column_names]
+        # Strict single-row zero insertion in a >0.5 rad excursion with independent target corroboration.
+        test=(x[1:-1]==0)&(abs(x[:-2])>.5)&(abs(x[2:]-x[:-2])<.025)&(abs(a[1:-1]-x[:-2])<.08)&(abs(a[:-2]-a[2:])<.04)
+        for j,k in np.argwhere(test):
+            c=int(j+1);hits.append(dict(episode=row['episode_index'],frame=lo+c,axis=int(k),feedback=x[c-1:c+2,k].tolist(),command=a[c-1:c+2,k].tolist(),reported_velocity=v[c-1:c+2,k].tolist(),implied_rad_s=float(abs(x[c-1,k])*fps)))
+    return p.name,hits
+if __name__=='__main__':
+    with ProcessPoolExecutor(18) as pool:out=dict(pool.map(unit,sorted(V.glob('AgileX__*'))))
+    dump(C/'agilex_zero.json',{k:v for k,v in out.items() if v})
+    print('events',sum(map(len,out.values())),'episodes',len({(k,z['episode']) for k,v in out.items() for z in v}))
+

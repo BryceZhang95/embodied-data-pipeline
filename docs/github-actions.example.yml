@@ -1,0 +1,14 @@
+name: release-contract
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r format/tools/requirements.txt
+      - run: python format/tools/selftest.py
+      - run: python -m unittest standard55_pipeline.test_source_mask_window
+      - run: python -m unittest discover -s tests

@@ -1,0 +1,9 @@
+{
+  "dataset": "REPLACE_WITH_REGISTERED_DATASET",
+  "metadata": "meta",
+  "manifest": "sdk-version.json",
+  "wam_parent": "wam-parent",
+  "presets": {
+    "all_trainable": {}
+  }
+}

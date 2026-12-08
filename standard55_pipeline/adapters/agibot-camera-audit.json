@@ -1,0 +1,1442 @@
+{
+ "task_352": {
+  "episode": 414,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_354": {
+  "episode": 257,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_356": {
+  "episode": 237,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_357": {
+  "episode": 214,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_358": {
+  "episode": 235,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_359": {
+  "episode": 319,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_360": {
+  "episode": 258,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_361": {
+  "episode": 1275,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_362": {
+  "episode": 4116,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_363": {
+  "episode": 526,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_365": {
+  "episode": 251,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_366": {
+  "episode": 364,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_367": {
+  "episode": 128,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_368": {
+  "episode": 291,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_369": {
+  "episode": 563,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_372": {
+  "episode": 268,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_374": {
+  "episode": 45,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_375": {
+  "episode": 211,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_376": {
+  "episode": 201,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_378": {
+  "episode": 369,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_380": {
+  "episode": 407,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_384": {
+  "episode": 404,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_385": {
+  "episode": 107,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_388": {
+  "episode": 46,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_389": {
+  "episode": 156,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_390": {
+  "episode": 375,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_392": {
+  "episode": 487,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_398": {
+  "episode": 86,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_410": {
+  "episode": 545,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_414": {
+  "episode": 1030,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_421": {
+  "episode": 826,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_422": {
+  "episode": 1044,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_424": {
+  "episode": 458,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_425": {
+  "episode": 622,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_428": {
+  "episode": 891,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_429": {
+  "episode": 23,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_431": {
+  "episode": 337,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_433": {
+  "episode": 441,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_434": {
+  "episode": 241,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_438": {
+  "episode": 1189,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_440": {
+  "episode": 543,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_444": {
+  "episode": 164,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_445": {
+  "episode": 955,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_446": {
+  "episode": 36,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_451": {
+  "episode": 141,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_452": {
+  "episode": 260,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_453": {
+  "episode": 77,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_454": {
+  "episode": 109,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_455": {
+  "episode": 266,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_460": {
+  "episode": 456,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_462": {
+  "episode": 309,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_463": {
+  "episode": 890,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_464": {
+  "episode": 400,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_465": {
+  "episode": 307,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_466": {
+  "episode": 411,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_468": {
+  "episode": 681,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_470": {
+  "episode": 330,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_471": {
+  "episode": 275,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_474": {
+  "episode": 287,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_477": {
+  "episode": 200,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_478": {
+  "episode": 552,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_480": {
+  "episode": 458,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_483": {
+  "episode": 208,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_485": {
+  "episode": 268,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_486": {
+  "episode": 182,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_487": {
+  "episode": 243,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_491": {
+  "episode": 250,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_492": {
+  "episode": 480,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_494": {
+  "episode": 307,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_497": {
+  "episode": 743,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_498": {
+  "episode": 189,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_501": {
+  "episode": 229,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_503": {
+  "episode": 1555,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_504": {
+  "episode": 1177,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_505": {
+  "episode": 660,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_506": {
+  "episode": 386,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_507": {
+  "episode": 411,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_508": {
+  "episode": 1172,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_509": {
+  "episode": 493,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_510": {
+  "episode": 716,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_511": {
+  "episode": 184,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_512": {
+  "episode": 279,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_515": {
+  "episode": 824,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_520": {
+  "episode": 868,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_521": {
+  "episode": 333,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_522": {
+  "episode": 369,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_524": {
+  "episode": 267,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_525": {
+  "episode": 1089,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_527": {
+  "episode": 659,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_528": {
+  "episode": 145,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_529": {
+  "episode": 162,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_532": {
+  "episode": 2183,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_533": {
+  "episode": 426,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_534": {
+  "episode": 476,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_535": {
+  "episode": 870,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_537": {
+  "episode": 360,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_540": {
+  "episode": 546,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_541": {
+  "episode": 411,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_542": {
+  "episode": 45,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_543": {
+  "episode": 996,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_544": {
+  "episode": 107,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_545": {
+  "episode": 105,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_550": {
+  "episode": 405,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_551": {
+  "episode": 273,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_555": {
+  "episode": 752,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_556": {
+  "episode": 462,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_558": {
+  "episode": 170,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_561": {
+  "episode": 1031,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_563": {
+  "episode": 173,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_566": {
+  "episode": 140,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_567": {
+  "episode": 133,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_568": {
+  "episode": 89,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_570": {
+  "episode": 1075,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_573": {
+  "episode": 59,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_574": {
+  "episode": 297,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_575": {
+  "episode": 77,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_580": {
+  "episode": 14,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_582": {
+  "episode": 111,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_584": {
+  "episode": 50,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_587": {
+  "episode": 52,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_588": {
+  "episode": 340,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_589": {
+  "episode": 274,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_590": {
+  "episode": 68,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_593": {
+  "episode": 65,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_596": {
+  "episode": 394,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_597": {
+  "episode": 647,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_598": {
+  "episode": 112,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_599": {
+  "episode": 1310,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_600": {
+  "episode": 283,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_602": {
+  "episode": 427,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_603": {
+  "episode": 244,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_604": {
+  "episode": 3,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_607": {
+  "episode": 76,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_609": {
+  "episode": 281,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_613": {
+  "episode": 284,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_616": {
+  "episode": 70,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_619": {
+  "episode": 94,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_621": {
+  "episode": 167,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_658": {
+  "episode": 221,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_664": {
+  "episode": 196,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_681": {
+  "episode": 90,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_682": {
+  "episode": 80,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_683": {
+  "episode": 102,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_688": {
+  "episode": 160,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_689": {
+  "episode": 342,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_692": {
+  "episode": 177,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_695": {
+  "episode": 590,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_698": {
+  "episode": 623,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_707": {
+  "episode": 389,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_708": {
+  "episode": 158,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_709": {
+  "episode": 386,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_711": {
+  "episode": 154,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_712": {
+  "episode": 208,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_714": {
+  "episode": 70,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_715": {
+  "episode": 231,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_716": {
+  "episode": 197,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_717": {
+  "episode": 10,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_719": {
+  "episode": 22,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_722": {
+  "episode": 370,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_725": {
+  "episode": 211,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_726": {
+  "episode": 171,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_729": {
+  "episode": 44,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_732": {
+  "episode": 243,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_734": {
+  "episode": 32,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_739": {
+  "episode": 260,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_740": {
+  "episode": 260,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_741": {
+  "episode": 117,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_744": {
+  "episode": 4,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_748": {
+  "episode": 52,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_751": {
+  "episode": 130,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_761": {
+  "episode": 23,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_762": {
+  "episode": 103,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_764": {
+  "episode": 130,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_765": {
+  "episode": 164,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_773": {
+  "episode": 129,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_779": {
+  "episode": 309,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_782": {
+  "episode": 54,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_783": {
+  "episode": 141,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_786": {
+  "episode": 147,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ },
+ "task_787": {
+  "episode": 36,
+  "roles": [
+   "observation.images.head",
+   "observation.images.hand_left",
+   "observation.images.hand_right"
+  ]
+ }
+}

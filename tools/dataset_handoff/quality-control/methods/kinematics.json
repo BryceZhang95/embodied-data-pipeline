@@ -1,0 +1,20 @@
+{
+  "version": "simple-kinematics-v1",
+  "frozen_before_evaluation": true,
+  "threshold_basis": "Pilot engineering thresholds, not manufacturer safety limits; no label fitting",
+  "state_only": true,
+  "no_smoothing": true,
+  "thresholds": {
+    "xyz": {"displacement": 0.1, "velocity": 3.0, "acceleration": 30.0, "jerk": 300.0},
+    "joint": {"displacement": 0.45, "velocity": 13.5, "acceleration": 135.0, "jerk": 1350.0},
+    "rotation": {"displacement": 0.5235987755982988, "velocity": 15.707963267948966, "acceleration": 157.07963267948966, "jerk": 1570.7963267948965}
+  },
+  "sensitivity_multipliers": [0.5, 1.0, 2.0, 4.0],
+  "time_policy": "Use declared valid source_dt where present; otherwise published clock, explicitly not physical certification",
+  "minimum_duration": null,
+  "requires_reversal": false,
+  "requires_multiple_peaks": false,
+  "gap_factor": 3.0,
+  "event_merge_gap_frames": 0,
+  "decision": "shadow_review_candidates_only"
+}

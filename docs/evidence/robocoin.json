@@ -1,0 +1,26 @@
+{
+  "dataset": "RoboCOIN",
+  "at": "2026-12-08 10:33:32 CST",
+  "scope": "all root directories",
+  "units": 814,
+  "episodes": 183216,
+  "passed": 0,
+  "counts": {
+    "custom.time_axis": 814,
+    "custom.standard_format_version": 814,
+    "meta/video_timing": 814,
+    "mapping.left_eef": 2,
+    "mapping.right_eef": 2
+  },
+  "example": {
+    "path": "/mnt/sfs_turbo/public/datasets/robocoin/standard_v3/AI2_Alphabot_2_arrange_teaset",
+    "scope": "metadata",
+    "issues": {
+      "custom.time_axis": "missing",
+      "custom.standard_format_version": "expected 2.0",
+      "meta/video_timing": "missing episode-camera PTS index"
+    },
+    "episodes": 399,
+    "passed": false
+  }
+}

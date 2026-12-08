@@ -1,0 +1,102 @@
+{
+  "dataset": "ABC-130k",
+  "at": "2026-12-08 10:37:36 CST",
+  "scope": "first 8 sorted units with conversion receipt; in progress",
+  "units": 8,
+  "episodes": 180,
+  "passed": 0,
+  "counts": {
+    "layout": 8,
+    "meta/episodes.jsonl": 8,
+    "meta/subtasks.parquet": 8,
+    "meta/stats.json": 8,
+    "features.subtask_index": 8,
+    "features.mask_language": 8,
+    "features.qc_sample_valid": 8,
+    "features.source_timestamp": 8,
+    "features.mask_source_timestamp": 8,
+    "features.source_dt": 8,
+    "features.mask_source_dt": 8,
+    "features.action_dt": 8,
+    "features.mask_action_dt": 8,
+    "features.reliability": 8,
+    "custom.standard_format_version": 8,
+    "custom.data_kind": 8,
+    "custom.profile_id": 8,
+    "custom.source": 8,
+    "custom.frames": 8,
+    "custom.time_axis": 8,
+    "meta/video_timing": 8,
+    "mapping.left_arm_joint": 8,
+    "mapping.left_eef": 8,
+    "mapping.left_gripper": 8,
+    "mapping.right_arm_joint": 8,
+    "mapping.right_eef": 8,
+    "mapping.right_gripper": 8
+  },
+  "example": {
+    "path": "/mnt/sfs/public/datasets/abc-130k/processing-v3/train--assemble_a_carrot_with_lego--0000--0/standard_v3",
+    "scope": "metadata",
+    "issues": {
+      "layout": "expected standard_v3/<unit>",
+      "meta/episodes.jsonl": "missing",
+      "meta/subtasks.parquet": "missing",
+      "meta/stats.json": "missing",
+      "features.subtask_index": "missing",
+      "features.mask_language": "missing",
+      "features.qc_sample_valid": "missing",
+      "features.source_timestamp": "missing",
+      "features.mask_source_timestamp": "missing",
+      "features.source_dt": "missing",
+      "features.mask_source_dt": "missing",
+      "features.action_dt": "missing",
+      "features.mask_action_dt": "missing",
+      "features.reliability": "missing",
+      "custom.standard_format_version": "missing",
+      "custom.data_kind": "missing",
+      "custom.profile_id": "missing",
+      "custom.source": "missing",
+      "custom.frames": "missing",
+      "custom.time_axis": "missing",
+      "meta/video_timing": "missing episode-camera PTS index",
+      "mapping.left_arm_joint": [
+        "component_names",
+        "owner",
+        "provenance",
+        "source"
+      ],
+      "mapping.left_eef": [
+        "owner",
+        "provenance",
+        "quaternion_order",
+        "reference_point",
+        "source"
+      ],
+      "mapping.left_gripper": [
+        "owner",
+        "provenance",
+        "source"
+      ],
+      "mapping.right_arm_joint": [
+        "component_names",
+        "owner",
+        "provenance",
+        "source"
+      ],
+      "mapping.right_eef": [
+        "owner",
+        "provenance",
+        "quaternion_order",
+        "reference_point",
+        "source"
+      ],
+      "mapping.right_gripper": [
+        "owner",
+        "provenance",
+        "source"
+      ]
+    },
+    "episodes": 24,
+    "passed": false
+  }
+}

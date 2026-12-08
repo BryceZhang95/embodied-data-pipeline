@@ -1,0 +1,8 @@
+{
+  "dataset_id": "npz-demo", "data_kind": "robot", "robot_type": "example",
+  "profile_id": "example-joints-v1", "split": "fixture", "fps": 30,
+  "source": {"id":"synthetic-fixture", "revision":"demo-v1"},
+  "media": {"policy":"native"}, "frames": {}, "time": {"kind":"unknown"},
+  "state_fields": [{"source":"state","slot":"left_arm_joint","owner":"example","quantity":"joint_position","unit":"rad","provenance":"measured","component_names":["j0","j1","j2","j3","j4","j5","j6"]}],
+  "action":{"mode":"source","terminal":"keep","fields":[{"source":"action","slot":"left_arm_joint","owner":"example","quantity":"joint_position","unit":"rad","provenance":"commanded","component_names":["j0","j1","j2","j3","j4","j5","j6"]}]}
+}
