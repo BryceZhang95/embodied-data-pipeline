@@ -3,15 +3,15 @@
 下面的例子会创建两集，共 90 帧。两集共用一个视频，第一集有子任务文本，第二集存在一帧 mask 跳变。全过程只写新目录。
 
 ~~~sh
-cd /mnt/sfs_turbo/zhangqinchuan/code/embodied-data-pipeline
+cd /mnt/sfs/public/code/embodied-data-pipeline-v0.1.3
 demo=$(mktemp -d)
 python standard55_pipeline/examples/make_fixture.py "$demo/source/u"
 python -m standard55_pipeline --source "$demo/source" --output "$demo/work" --task u --source-revision fixture-v1 --adapter standard55_pipeline/adapters/example_npz.py
 python pipeline.py finalize "$demo/work/u" examples/npz-profile.json "$demo/release" u
-python pipeline.py audit --training "$demo/release/standard_v3/u"
+cat "$demo/release/standard_v3/u/SUCCESS.json"
 ~~~
 
-验收返回 2 集、90 帧。两集都保留，示例适配器将它们设为待人审；第二集额外带 episode_mask_not_constant。第一集第 2 至 8 帧的 subtask_index 为 0，第 9 帧回到 -1。mask_language 表示本帧的任务文本非空；空白子任务段可以同时有任务级指令。
+发布回执记录 2 集、90 帧。两集都保留，示例适配器将它们设为待人审；第二集额外带 episode_mask_not_constant。第一集第 2 至 8 帧的 subtask_index 为 0，第 9 帧回到 -1。mask_language 表示本帧的任务文本非空；空白子任务段可以同时有任务级指令。
 
 ## 视频质检、发布和重试
 
@@ -34,3 +34,16 @@ python pipeline.py audit --training "$demo/release/standard_v3/u"
 并行入口支持 --manifest（任务名 JSON 数组）、--ready-dir、--jobs、--video-workers。先跑一个包含缺测、跨段边界及实际相机的视频样本，验证动作与图像吻合，再做整库。每个任务先得到 PROCESS_COMPLETE.json；正式发布通过深检之后在 standard_v3/<unit> 下得到 SUCCESS.json，并保存 Git revision。原始相机人工定标、控制器定义和参考系来源需要独立证据。
 
 OBS 使用已配置的 rclone。对冻结的正式目录运行 python handoff/obs/publish.py /dataset/standard_v3/unit obs:egodata/Pretrain/Dataset。中断可续传；标志包含相对路径和字节数，下载方可运行 python handoff/obs/download_ready.py obs:egodata/Pretrain/Dataset unit /download/standard_v3。旧 AgiBot 的 OBS 桶内视频复制属于该库的加速路径，已发布库维持原有标志。数据库操作见 handoff/database/README.md。
+
+## v0.1.3 真实任务验收
+
+29 上从源读取 YAM “Fold the cloth”的连续三集 31748–31750，以及 ABC “put the screwdriver in the bin”的完整 `live_val` 单元。旧版固定为 `v0.1.2`。两版的输出目录独立。比较覆盖每行训练列、逐集 QC（部署路径单独核对）、窗口、训练索引和整条视频的 PTS，并用正式读取器读取每集首、中、尾的三路 RGB。
+
+| 实测（秒） | 旧版转换与 QC | 新版转换与 QC | 旧版发布 | 新版发布 |
+|---|---:|---:|---:|---:|
+| YAM · 3 集，5,041 行 | 49.28 | 49.76 | 937.51 | 7.23 |
+| ABC · 完整验证单元，1 集，132 行 | 14.90 | 8.99 | 8.84 | 5.93 |
+
+YAM 的三路原始长视频共 169,958 帧。同一文件被三集引用时，完整解码次数按物理文件计算。新旧发布的训练行与三路相机抽读结果一致；31749 的视频区间告警继续排除该集。其余两集共有 3,293 个有效动作锚点。ABC 的相机语义待人工审核，该集继续排除。耗时为共享主机各一次实测，输出在本机临时盘；整库吞吐还取决于长视频共享程度、写入盘和并发数。
+
+故障试验在 YAM 的三路视频写完质检证据后中断，旧版重试耗时 49.98 秒，三路视频各重新解码一次。新版重试重做该任务数值与 mask，4.62 秒完成，视频完整解码 0 次。另一次试验在候选时间戳中引入 0.1 毫秒偏差，新版拒绝发布；对原已完成的 staging 重试发布耗时 7.69 秒。[逐阶段计时、训练准入与故障回执](evidence/native-video-v013.json)

@@ -40,6 +40,8 @@ class ReleaseTests(unittest.TestCase):
             out = subprocess.check_output([sys.executable,"pipeline.py","audit","--deep","--training",str(root)],cwd=REPO)
             result = json.loads(out)["results"][0]
             self.assertTrue(result["passed"],result)
+            self.assertEqual(result["readback"]["media_verification"],
+                             {"reused_decode": 0, "decoded_here": 1})
             for name in ("episodes.jsonl","unified_train_index.jsonl"):
                 actual = [json.loads(l)["source_episode_id"] for l in (root/"meta"/name).read_text().splitlines()]
                 self.assertEqual(actual,[323,344])

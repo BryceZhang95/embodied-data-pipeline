@@ -1,6 +1,6 @@
 # 具身数据处理与验收
 
-新数据集从本仓库的适配器和发布入口开始。已有数据集先运行只读 audit。29 和 211 共用一个 Git 版本；各数据集的原始输入、工作区和发布数据独立存放。
+新数据集从本仓库的适配器和发布入口开始。已有数据集先运行只读 audit。新任务按固定版本启动；各数据集的原始输入、工作区和发布数据独立存放。
 
 | 现在要做什么 | 入口 |
 |---|---|
@@ -18,3 +18,5 @@
 开发环境使用 Python 3.12。可用 pip install -r format/tools/requirements.txt 安装基础依赖，运行 scripts/check.sh 做回归。ABC 适配器另需 mcap、mcap-protobuf-support、imageio-ffmpeg。数据库和 OBS 依赖在交接说明中列出。
 
 [两台机器上的实际入口与解释器](docs/environments.md)
+
+新库从大盘固定版本 `/mnt/sfs/public/code/embodied-data-pipeline-v0.1.3` 接入。视频初检同时保存实际时间戳；正式发布对原样复用的媒体校验内容摘要、相机与帧区间。复验范围、重试方法及实测见[新库接入](docs/onboarding.md)。

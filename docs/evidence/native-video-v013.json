@@ -1,0 +1,368 @@
+{
+  "baseline": "7406495dd2c6415efd56a1aac086936fc8fe2ec4",
+  "candidate": "07de43f9712e6c4245b2e735a6c4bc415befa687",
+  "method": "One measured invocation per entry on host 29, shared machine, real source on SFS and isolated candidates in /tmp. YAM timers use monotonic wall time after imports. Concurrent decoder call durations overlap; do not sum them. ABC timings include command startup. Source OS cache was not flushed.",
+  "yam": {
+    "task": "Fold the cloth",
+    "sample": [
+      31748,
+      31749,
+      31750
+    ],
+    "task_population": 599,
+    "physical_video_frames": {
+      "head": 48971,
+      "left_wrist": 59030,
+      "right_wrist": 61957
+    },
+    "baseline": {
+      "stage": {
+        "wall_s": 49.276,
+        "calls": [
+          {
+            "fn": "decode",
+            "seconds": 44.246,
+            "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.top/chunk-002/file-462.mp4"
+          },
+          {
+            "fn": "decode",
+            "seconds": 44.35,
+            "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.right/chunk-001/file-585.mp4"
+          },
+          {
+            "fn": "decode",
+            "seconds": 45.623,
+            "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.left/chunk-001/file-742.mp4"
+          }
+        ]
+      },
+      "publish": {
+        "wall_s": 937.506,
+        "calls": [
+          {
+            "fn": "packet_axis",
+            "seconds": 1.16,
+            "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.top/chunk-002/file-462.mp4"
+          },
+          {
+            "fn": "packet_axis",
+            "seconds": 1.398,
+            "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.left/chunk-001/file-742.mp4"
+          },
+          {
+            "fn": "packet_axis",
+            "seconds": 1.198,
+            "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.right/chunk-001/file-585.mp4"
+          },
+          {
+            "fn": "prepare",
+            "seconds": 5.064
+          },
+          {
+            "fn": "decode_timing",
+            "seconds": 464.755
+          },
+          {
+            "fn": "validate",
+            "seconds": 0.283,
+            "decode": false
+          },
+          {
+            "fn": "validate",
+            "seconds": 463.317,
+            "decode": true
+          }
+        ]
+      },
+      "total_s": 986.782
+    },
+    "candidate": {
+      "stage": {
+        "wall_s": 49.762,
+        "calls": [
+          {
+            "fn": "decode",
+            "seconds": 42.631,
+            "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.top/chunk-002/file-462.mp4"
+          },
+          {
+            "fn": "decode",
+            "seconds": 42.917,
+            "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.left/chunk-001/file-742.mp4"
+          },
+          {
+            "fn": "decode",
+            "seconds": 45.292,
+            "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.right/chunk-001/file-585.mp4"
+          }
+        ]
+      },
+      "publish": {
+        "wall_s": 7.228,
+        "calls": [
+          {
+            "fn": "prepare",
+            "seconds": 1.252
+          },
+          {
+            "fn": "decode_timing",
+            "seconds": 0.009
+          },
+          {
+            "fn": "validate",
+            "seconds": 0.235,
+            "decode": false
+          },
+          {
+            "fn": "validate",
+            "seconds": 2.177,
+            "decode": true
+          }
+        ]
+      },
+      "total_s": 56.99
+    },
+    "parity": {
+      "episodes": [
+        {
+          "source_episode": 31748,
+          "frames": 1439,
+          "trainable": true,
+          "reasons": [],
+          "window": [
+            24,
+            1385
+          ],
+          "anchors": 1360
+        },
+        {
+          "source_episode": 31749,
+          "frames": 1619,
+          "trainable": false,
+          "reasons": [
+            "video_interval_or_clock_mismatch"
+          ],
+          "window": [
+            0,
+            1572
+          ],
+          "anchors": 1571
+        },
+        {
+          "source_episode": 31750,
+          "frames": 1983,
+          "trainable": true,
+          "reasons": [],
+          "window": [
+            0,
+            1934
+          ],
+          "anchors": 1933
+        }
+      ],
+      "all_training_columns_identical": true,
+      "complete_qc_except_path_identical": true,
+      "full_pts_equal": true,
+      "reader_rgb_samples": 27
+    },
+    "media_verification": {
+      "reused_decode": 3,
+      "decoded_here": 0
+    }
+  },
+  "abc": {
+    "unit": "framework-validation-1205/acceptance/live_val",
+    "task": "put the screwdriver in the bin",
+    "baseline_s": {
+      "stage": 14.904,
+      "publish": 8.837
+    },
+    "candidate_s": {
+      "stage": 8.994,
+      "publish": 5.926
+    },
+    "parity": {
+      "episodes": [
+        {
+          "source_episode": "episode_02eb2789-4234-4d4c-984e-08872ed00c1d",
+          "frames": 132,
+          "trainable": false,
+          "reasons": [
+            "camera_semantics_pending_review"
+          ],
+          "window": [
+            0,
+            132
+          ],
+          "anchors": 131
+        }
+      ],
+      "all_training_columns_identical": true,
+      "complete_qc_except_path_identical": true,
+      "full_pts_equal": true,
+      "reader_rgb_samples": 9
+    },
+    "media_verification": {
+      "reused_decode": 3,
+      "decoded_here": 0
+    }
+  },
+  "recovery": {
+    "injection": "Raise after source video QC, before on-disk mask replay; retry with the same content cache. Separately perturb a middle timestamp by 0.1 ms between conversion and final readback. Each failed attempt left no published success marker.",
+    "baseline_stage_failure": {
+      "wall_s": 51.274,
+      "calls": [
+        {
+          "fn": "decode",
+          "seconds": 42.028,
+          "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.top/chunk-002/file-462.mp4"
+        },
+        {
+          "fn": "decode",
+          "seconds": 44.398,
+          "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.left/chunk-001/file-742.mp4"
+        },
+        {
+          "fn": "decode",
+          "seconds": 47.637,
+          "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.right/chunk-001/file-585.mp4"
+        }
+      ]
+    },
+    "baseline_stage_retry": {
+      "wall_s": 49.983,
+      "calls": [
+        {
+          "fn": "decode",
+          "seconds": 44.218,
+          "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.left/chunk-001/file-742.mp4"
+        },
+        {
+          "fn": "decode",
+          "seconds": 44.264,
+          "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.right/chunk-001/file-585.mp4"
+        },
+        {
+          "fn": "decode",
+          "seconds": 46.289,
+          "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.top/chunk-002/file-462.mp4"
+        }
+      ]
+    },
+    "stage_failure": {
+      "wall_s": 53.02,
+      "calls": [
+        {
+          "fn": "decode",
+          "seconds": 43.001,
+          "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.top/chunk-002/file-462.mp4"
+        },
+        {
+          "fn": "decode",
+          "seconds": 47.48,
+          "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.right/chunk-001/file-585.mp4"
+        },
+        {
+          "fn": "decode",
+          "seconds": 48.675,
+          "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.left/chunk-001/file-742.mp4"
+        }
+      ]
+    },
+    "stage_retry": {
+      "wall_s": 4.621,
+      "calls": []
+    },
+    "publication_failure": {
+      "wall_s": 8.287,
+      "calls": [
+        {
+          "fn": "prepare",
+          "seconds": 1.813
+        },
+        {
+          "fn": "decode_timing",
+          "seconds": 0.009
+        },
+        {
+          "fn": "validate",
+          "seconds": 0.264,
+          "decode": false
+        },
+        {
+          "fn": "validate",
+          "seconds": 2.545,
+          "decode": true
+        }
+      ]
+    },
+    "publication_retry": {
+      "wall_s": 7.688,
+      "calls": [
+        {
+          "fn": "prepare",
+          "seconds": 1.339
+        },
+        {
+          "fn": "decode_timing",
+          "seconds": 0.01
+        },
+        {
+          "fn": "validate",
+          "seconds": 0.249,
+          "decode": false
+        },
+        {
+          "fn": "validate",
+          "seconds": 2.469,
+          "decode": true
+        }
+      ]
+    },
+    "baseline_publication_failure": {
+      "wall_s": 938.33,
+      "calls": [
+        {
+          "fn": "packet_axis",
+          "seconds": 1.23,
+          "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.top/chunk-002/file-462.mp4"
+        },
+        {
+          "fn": "packet_axis",
+          "seconds": 1.416,
+          "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.left/chunk-001/file-742.mp4"
+        },
+        {
+          "fn": "packet_axis",
+          "seconds": 1.461,
+          "file": "/localfolder/public/datasets/yam/source/yam/videos/observation.images.right/chunk-001/file-585.mp4"
+        },
+        {
+          "fn": "prepare",
+          "seconds": 5.937
+        },
+        {
+          "fn": "decode_timing",
+          "seconds": 464.399
+        },
+        {
+          "fn": "validate",
+          "seconds": 0.268,
+          "decode": false
+        },
+        {
+          "fn": "validate",
+          "seconds": 463.891,
+          "decode": true
+        }
+      ]
+    },
+    "baseline_error": "ValueError: {\"readback\": [\"Full decoded PTS differs /tmp/native-video-1208-real/old-fault/release/standard_v3/.build-uwc6zs1f/fold_the_cloth/videos/observation.images.head/chunk-000/file-000.mp4\"]}",
+    "candidate_error": "ValueError: {\"readback\": [\"ValueError: Published video or PTS differs from decode evidence: videos/observation.images.head/chunk-000/file-000.mp4\"]}"
+  },
+  "tests": {
+    "format": 16,
+    "source_mask": 4,
+    "discovered": 13
+  }
+}
