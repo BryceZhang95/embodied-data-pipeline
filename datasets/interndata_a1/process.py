@@ -15,6 +15,7 @@ def put(p,data):
     p.parent.mkdir(parents=True,exist_ok=True);t=p.with_suffix('.tmp');t.write_text(json.dumps(data,ensure_ascii=False));t.replace(p)
 def process(src,unit):
     from parity import verify
+    from reviewed_motion import apply_review
     area=ROOT/'staging-v1';area.mkdir(exist_ok=True)
     stage=area/unit
     target=OUT/'standard_v3'/unit
@@ -28,11 +29,13 @@ def process(src,unit):
             put(tmp/'profile.json',adapter.profile(src))
             tmp.rename(stage)
         history['stage_s']=time.monotonic()-start;put(metrics,history)
+    apply_review(stage / 'episode-qc.jsonl', unit)
     if not (target/'SUCCESS.json').is_file():
         start=time.monotonic()
         pipeline.build(stage/'profile.json',OUT,unit,work=stage)
         history['publish_s']=time.monotonic()-start;put(metrics,history)
     start=time.monotonic()
+    apply_review(target / 'episode-qc.jsonl', unit)
     report=verify(src,target)
     history['independent_s']=time.monotonic()-start;put(metrics,history)
     put(CONTROL/'passed'/(unit+'.json'),dict(**report,unit=unit,source=str(src),finished=time.time(),**history))
