@@ -10,7 +10,7 @@ sys.path.insert(0,str(CODE))
 import pipeline,adapter
 from standard55_pipeline.engine import write_task
 CONTROL=ROOT/'control'
-OUT=ROOT/'candidates-v1'
+OUT=ROOT
 def put(p,data):
     p.parent.mkdir(parents=True,exist_ok=True);t=p.with_suffix('.tmp');t.write_text(json.dumps(data,ensure_ascii=False));t.replace(p)
 def process(src,unit):

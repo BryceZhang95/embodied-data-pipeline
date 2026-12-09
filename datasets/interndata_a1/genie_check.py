@@ -24,7 +24,7 @@ if __name__=='__main__':
     marker=load(src/'EXTRACTED.json')
     src=src/marker['roots'][0]
     expected,minimum=scan(src)
-    dest=ROOT/'candidates-v1/standard_v3'/UNIT
+    dest=ROOT/'standard_v3'/UNIT
     while not (dest/'SUCCESS.json').exists():time.sleep(12)
     actual={}
     for line in (dest/'episode-qc.jsonl').open():

@@ -31,7 +31,7 @@ def reconcile():
                 continue
             data=load(CONTROL/'passed'/(unit+'.json'))
             assert Path(data['source']).samefile(src)
-            candidate=ROOT/'candidates-v1'/'standard_v3'/unit
+            candidate=ROOT/'standard_v3'/unit
             assert load(qual)['manifest_sha256']==load(candidate/'SUCCESS.json')['manifest_sha256']
             info=load(src/'meta/info.json')
             c=Counter(units=1,source_frames=info['total_frames'],episodes=info['total_episodes'],published_frames=data['frames'])
