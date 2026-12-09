@@ -53,11 +53,12 @@
     "side": "right",
     "frame": 980,
     "screen": "rebound",
-    "decision": "exclude",
+    "decision": "retain",
     "feedback": "保留训练",
-    "note": "",
+    "note": "画面和动作曲线均无明显跳变，属于正常摆动。",
     "round": "boundary",
-    "issue": "reviewed_motion"
+    "issue": "normal_swing",
+    "original_split": "train"
   },
   {
     "unit": "articulation_tasks--split_aloha--push_the_storagefurniture_right_arm_top",

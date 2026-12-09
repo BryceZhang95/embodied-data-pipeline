@@ -1,4 +1,4 @@
-"""Replay the reviewer's episode exclusions when rebuilding the pinned source snapshot."""
+"""Replay the reviewer's episode decisions when rebuilding the pinned source snapshot."""
 import json
 import os
 import tempfile
@@ -6,6 +6,34 @@ from pathlib import Path
 
 DECISIONS = Path(__file__).with_name("reviewed_motion.json")
 REASON = "human_review_motion_excluded"
+
+def set_decision(row, review):
+    reasons = row["exclusion_reasons"]
+    split = row["split"]
+    eligible = row["is_trainable"]
+    decision = review["decision"]
+    if decision == "exclude":
+        if REASON not in reasons:
+            reasons = [*reasons, REASON]
+        split, eligible = None, False
+    elif decision == "retain":
+        if REASON in reasons:
+            reasons = [reason for reason in reasons if reason != REASON]
+            # A corrected motion verdict only lifts its own gate.
+            if not reasons:
+                split = review["original_split"]
+                if split not in ("train", "validation"):
+                    raise ValueError("Restoring a reviewed episode requires its original split")
+                eligible = True
+    else:
+        raise ValueError(f"Unknown motion verdict {decision}")
+    evidence = row["qc_results"]["motion"]["result"]
+    if (row["split"], row["is_trainable"], row["exclusion_reasons"], evidence.get("human_review")) == (split, eligible, reasons, review):
+        return False
+    row.update(split=split, is_trainable=eligible, exclusion_reasons=reasons)
+    evidence["human_review"] = review
+    return True
+
 
 def apply_review(ledger, unit):
     reviews = {row["episode"]: row for row in json.loads(DECISIONS.read_bytes()) if row["unit"] == unit}
@@ -22,16 +50,10 @@ def apply_review(ledger, unit):
                 episode = row["episode_index"]
                 if episode in reviews:
                     review = reviews[episode]
-                    if episode in matched or review["decision"] != "exclude":
+                    if episode in matched:
                         raise ValueError(f"Invalid review for {unit}/{episode}")
                     matched.add(episode)
-                    reasons = row["exclusion_reasons"]
-                    evidence = row["qc_results"]["motion"]["result"]
-                    if row["is_trainable"] or row["split"] is not None or REASON not in reasons or evidence.get("human_review") != review:
-                        row.update(is_trainable=False, split=None)
-                        if REASON not in reasons:
-                            reasons.append(REASON)
-                        evidence["human_review"] = review
+                    if set_decision(row, review):
                         line = (json.dumps(row, ensure_ascii=False) + "\n").encode()
                         changed = True
                 output.write(line)
