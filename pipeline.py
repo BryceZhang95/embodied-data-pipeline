@@ -1,70 +1,22 @@
-"""Team entry point. Build from an adapter manifest, or audit existing LeRobot units read-only."""
+"""Convert datasets through adapters, finalize existing work, or audit LeRobot units read-only."""
 import argparse
 import json
-import shutil
 from pathlib import Path
 import sys
-import tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "format/tools"))
 from release.audit import inspect_unit
-
-
+from release.build import build
 from release.version import revision
-
-
-def build(manifest, dataset, unit, ledger=None, work=None):
-    from convert import convert
-    if not unit or Path(unit).name != unit or unit.startswith("."):
-        raise ValueError("unit must be one directory name")
-    # Keep the registered mount spelling even when it aliases another NFS mount.
-    parent = dataset.absolute() / "standard_v3"
-    parent.mkdir(parents=True, exist_ok=True)
-    dest = parent / unit
-    if dest.exists() or dest.is_symlink():
-        raise FileExistsError(dest)
-    with tempfile.TemporaryDirectory(prefix=".build-", dir=parent) as tmp:
-        out = Path(tmp)/unit
-        if work is None:
-            built = convert(manifest, out)
-        else:
-            from release import staged
-            document = staged.manifest(work.resolve(), manifest, Path(tmp))
-            from video_evidence import staged_evidence
-            evidence = staged_evidence(work)
-            built = convert(document, out, prepared=True, evidence=evidence)
-            staged.handoff(work.resolve(), out, dest)
-        result = inspect_unit(out, deep=True, layout=False, verified_native=built["verified_native"])
-        if not result["passed"]:
-            raise ValueError(json.dumps(result["issues"], ensure_ascii=False))
-        if ledger is not None or work is not None:
-            from release.training import audit_training
-            copied = out / "episode-qc.jsonl"
-            if ledger is not None:
-                shutil.copyfile(ledger, copied)
-            check = audit_training(out, copied)
-            if not check["passed"]:
-                raise ValueError(f"training mask mismatch: {list(check['issues'])[:5]}")
-            with copied.open() as stream:
-                for line in stream:
-                    if Path(json.loads(line)["lerobot_path"]) != dest:
-                        raise ValueError("QC lerobot_path must match the final registered path")
-        receipt = out/"SUCCESS.json"
-        record = json.loads(receipt.read_bytes())
-        record["media_verification"] = result["readback"]["media_verification"]
-        record.update(pipeline_revision=revision(), full_decode=True, training_ledger_checked=ledger is not None or work is not None)
-        if work is not None:
-            record["stage_pipeline"] = json.loads((work/"PROCESS_COMPLETE.json").read_bytes()).get("pipeline")
-        receipt.write_text(json.dumps(record, indent=2) + "\n")
-        out.rename(dest)
-    return dest
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     cmds = parser.add_subparsers(dest="command", required=True)
+    from standard55_pipeline.workflow import add_command
+    add_command(cmds)
     b = cmds.add_parser("build", help="build and qualify one new standard_v3/<unit>")
     b.add_argument("manifest",type=Path)
     b.add_argument("dataset",type=Path)
@@ -88,6 +40,15 @@ def main():
     a.add_argument("--ledger", type=Path, help="external per-unit QC JSONL for --training; single unit only")
     a.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
+    if args.command == "run":
+        from standard55_pipeline.workflow import run
+        options = vars(args)
+        options.pop("command")
+        try:
+            run(**options)
+        except (OSError, ValueError, RuntimeError, TypeError) as exc:
+            parser.error(str(exc))
+        return 0
     if args.command == "postprocess":
         from release.postprocess import run
         try:

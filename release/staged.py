@@ -1,5 +1,6 @@
 """Finalize one converted unit under a reviewed semantic profile, preserving its physical labels."""
 import json
+from contextlib import ExitStack
 from pathlib import Path
 
 import numpy as np
@@ -61,13 +62,13 @@ def manifest(work, profile, tmp):
     return out
 
 
-def handoff(work, out, destination):
+def handoff(work, out, destination, *, qc=True):
     """Rebuild row-group and video references on the new shards; prove frame/target and label parity."""
     src = work/"standard_v3"
     indexes = records(src/"meta/unified_train_index.jsonl")
-    ledger = records(work/"episode-qc.jsonl")
+    ledger = records(work/"episode-qc.jsonl") if qc else {}
     published = records(out/"meta/episodes.jsonl")
-    if ledger.keys() != indexes.keys():
+    if qc and ledger.keys() != indexes.keys():
         raise ValueError("stage index/QC membership mismatch")
     def words(root):
         return {r["subtask_index"]:r["subtask"] for r in pq.read_table(root/"meta/subtasks.parquet").to_pylist()}
@@ -78,15 +79,19 @@ def handoff(work, out, destination):
     mask_keys = ["state_unified","action_unified","mask_state","mask_action"]
     keys = ["episode_index","frame_index","subtask_index","mask_language",*mask_keys]
     cursors = {}
-    with (out/"episode-qc.jsonl").open("w") as q, (out/"meta/unified_train_index.jsonl").open("w") as ix:
+    with ExitStack() as files:
+        if qc:
+            q = files.enter_context((out/"episode-qc.jsonl").open("w"))
+            ix = files.enter_context((out/"meta/unified_train_index.jsonl").open("w"))
         for row in rows:
             eid = row["episode_index"]
             old = indexes.pop(eid)
-            record = ledger.pop(eid)
-            if Path(record["lerobot_path"]).resolve() != src.resolve():
-                raise ValueError("QC ledger refers to a different staged unit")
-            if record["qc_results"]["window"]["result"]["training_window"] != old["window"]:
-                raise ValueError(f"episode {eid}: QC/index windows disagree")
+            if qc:
+                record = ledger.pop(eid)
+                if Path(record["lerobot_path"]).resolve() != src.resolve():
+                    raise ValueError("QC ledger refers to a different staged unit")
+                if record["qc_results"]["window"]["result"]["training_window"] != old["window"]:
+                    raise ValueError(f"episode {eid}: QC/index windows disagree")
             rel = info["data_path"].format(chunk_index=row["data/chunk_index"],file_index=row["data/file_index"])
             group = cursors.get(rel,0)
             cursors[rel] = group+1
@@ -100,7 +105,6 @@ def handoff(work, out, destination):
                 return [None if i == -1 else vocab[i] for i in table["subtask_index"].to_pylist()]
             if labels(a,before_words) != labels(b,after_words):
                 raise ValueError(f"episode {eid}: changed frame labels")
-            integrity = record["qc_results"]["integrity"]["result"]
             maps = published[eid]["videos"]
             roles = [Path(v["path"]).parts[1].removeprefix("observation.images.") for v in old["views"]]
             if len(roles) != len(set(roles)) or set(roles) != set(maps):
@@ -120,10 +124,15 @@ def handoff(work, out, destination):
                         or mapping["video_frame_offset"] != axis["video_frame_offset"]
                         or axis["length"] != row["length"]):
                     raise ValueError(f"episode {eid}: changed {role} video or frame interval")
+                if not qc:
+                    continue
+                integrity = record["qc_results"]["integrity"]["result"]
                 view.update(path=path,frame_offset=axis["video_frame_offset"],
                             frames=len(np.load(out/axis["pts_path"],mmap_mode="r",allow_pickle=False)))
                 if role in integrity.get("views", {}):
                     integrity["views"][role] = {**integrity["views"][role], **view}
+            if not qc:
+                continue
             old.update(data_path=rel,row_group=group,source_episode_id=published[eid]["source_episode_id"])
             record["lerobot_path"] = str(destination)
             q.write(json.dumps(record,ensure_ascii=False)+"\n")

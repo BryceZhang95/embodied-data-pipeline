@@ -57,6 +57,9 @@ class Task:
     videos: Iterable[Path] | None  # None for views produced one episode at a time.
     episodes: Iterable[Episode]
     prepare_video: Callable[[Path], None] | None = None
+    # Native media and absolute targets. A dataset can describe each robot here
+    # instead of maintaining one external JSON profile per task.
+    profile: dict | None = None
 
 
 def check(status, **evidence):

@@ -10,6 +10,7 @@ import sys
 import tempfile
 import time
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
 from pathlib import Path
 
 import av
@@ -29,6 +30,8 @@ def dump(path, value):
 
 
 def load_adapter(path):
+    if not path.is_file() or path.suffix != ".py":
+        raise ValueError(f"Expected a Python adapter file: {path}")
     spec = importlib.util.spec_from_file_location("_standard55_user_adapter", path)
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
@@ -96,7 +99,8 @@ def link_views(ep, out, row, fps, measured, declared, view_sources, role_sizes):
                 raise ValueError(f"Video destination collision: {rel}")
         else:
             dest.parent.mkdir(parents=True, exist_ok=True)
-            dest.symlink_to(os.path.relpath(source, dest.parent))
+            # Compute relative links in one namespace, including aliased mounts.
+            dest.symlink_to(os.path.relpath(source, dest.parent.resolve()))
         offset = round(v.start * fps)
         start = offset + ep.source_start
         ok = (
@@ -159,7 +163,7 @@ def check_rows(ep, length, info):
         raise ValueError(f"{eid}: table columns and target features differ")
 
 
-def write_task(plan, task, work, dest, video_workers, first_index=0, *, video_cache=None):
+def write_task(plan, task, work, dest, video_workers, first_index=0, *, video_cache=None, qc=True):
     stream_views = plan.videos is None
     start = time.monotonic()
     video_wait = numeric_write = 0.0
@@ -216,7 +220,7 @@ def write_task(plan, task, work, dest, video_workers, first_index=0, *, video_ca
         with (
             ThreadPoolExecutor(max_workers=video_workers) as decoders,
             (meta / "episodes.jsonl").open("w") as sidecar,
-            (work / "qc-first-pass.jsonl").open("w") as qc,
+            (work / "qc-first-pass.jsonl").open("w") if qc else nullcontext() as ledger,
             (meta / "unified_train_index.jsonl").open("w") as ix,
         ):
             paths = dict.fromkeys(Path(p).resolve(strict=plan.prepare_video is None) for p in (plan.videos or ()))
@@ -246,7 +250,13 @@ def write_task(plan, task, work, dest, video_workers, first_index=0, *, video_ca
                 views = link_views(ep, out, row, info["fps"], measured, declared, view_sources, by_role)
                 before_write = time.monotonic()
                 video_wait += before_write - before_video
-                record, index = assess(ep, info, views, dest / "standard_v3")
+                if qc:
+                    record, index = assess(ep, info, views, dest / "standard_v3")
+                    ledger.write(json.dumps(record, allow_nan=False) + "\n")
+                else:
+                    # Physical references are needed for parity, even without
+                    # training windows. Never invent a pass or a full window.
+                    index = dict(episode_index=eid, views=list(views.values()))
                 t = ep.published
                 language = ep.language_record
                 if language is None:
@@ -286,7 +296,6 @@ def write_task(plan, task, work, dest, video_workers, first_index=0, *, video_ca
                 rows.append(row)
                 index.update(data_path=str(shard.relative_to(out)), row_group=group)
                 ix.write(json.dumps(index, allow_nan=False) + "\n")
-                qc.write(json.dumps(record, allow_nan=False) + "\n")
                 group += 1
                 offset += len(t)
                 numeric_write += time.monotonic() - before_write
@@ -310,8 +319,11 @@ def write_task(plan, task, work, dest, video_workers, first_index=0, *, video_ca
     info["total_frames"] = offset - first_index
     dump(meta / "info.json", info)
     replay_start = time.monotonic()
-    checks = replay_masks(work, out, len(rows))
+    checks = replay_masks(work, out, len(rows)) if qc else {}
+    if plan.profile is not None:
+        dump(work / "profile.json", plan.profile)
     dump(work / "PROCESS_COMPLETE.json", dict(task=task, episodes=len(rows), frames=offset - first_index,
+         episode_qc="checked" if qc else "skipped",
          video_evidence_sha256=digest(evidence_dir / "files.json"), **checks))
     if stream_views:
         return dict(first_write_s=first_write, writer_total_s=time.monotonic()-start,
@@ -319,18 +331,18 @@ def write_task(plan, task, work, dest, video_workers, first_index=0, *, video_ca
                     disk_replay_s=time.monotonic()-replay_start)
 
 
-def process_task(adapter, source, output, task, video_workers):
+def process_task(adapter, source, output, task, video_workers, *, qc=True):
     # File-backed inventories are immutable. Coordinate priority and regular
     # workers on this host before either can touch the unit's video cache.
     item = source / task
     if item.is_file():
         with item.open("rb") as handle:
             fcntl.flock(handle, fcntl.LOCK_EX)
-            return _publish_task(adapter, source, output, task, video_workers)
-    return _publish_task(adapter, source, output, task, video_workers)
+            return _publish_task(adapter, source, output, task, video_workers, qc=qc)
+    return _publish_task(adapter, source, output, task, video_workers, qc=qc)
 
 
-def _publish_task(adapter, source, output, task, video_workers):
+def _publish_task(adapter, source, output, task, video_workers, *, qc=True):
     dest = output / task
     if (dest / "PROCESS_COMPLETE.json").is_file():
         return
@@ -340,7 +352,8 @@ def _publish_task(adapter, source, output, task, video_workers):
     plan = load_adapter(adapter).open_task(source / task)
     work = Path(tempfile.mkdtemp(dir=output, prefix="." + task + "-"))
     try:
-        timings = write_task(plan, task, work, dest, video_workers, video_cache=output / ".video-qc-cache")
+        timings = write_task(plan, task, work, dest, video_workers,
+                             video_cache=output / ".video-qc-cache", qc=qc)
         run_info = output/".pipeline-run.json"
         if run_info.is_file():
             receipt = work/"PROCESS_COMPLETE.json"

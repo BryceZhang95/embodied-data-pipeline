@@ -19,14 +19,25 @@ def inventory(path):
 
 
 def publish(root, base):
+    validate_target(root, base)
+    # Standalone uploads have no in-process proof that the files were audited.
+    subprocess.run([sys.executable,str(REPO/"pipeline.py"),"audit","--deep",str(root)],check=True)
+    upload_verified(root, base)
+
+
+def validate_target(root, base):
     if not base.startswith("obs:") or not base[4:].strip("/"):
         raise ValueError("expected obs:bucket/release")
-    base = base.rstrip("/")
-    unit = root.name
     if root.parent.name != "standard_v3":
         raise ValueError("expected standard_v3/<unit>")
+
+
+def upload_verified(root, base):
+    """Called immediately after local build + readback, or a standalone deep audit."""
+    validate_target(root, base)
+    base = base.rstrip("/")
+    unit = root.name
     # OBS advertises physical completeness. Training admission has its own DB stage.
-    subprocess.run([sys.executable,str(REPO/"pipeline.py"),"audit","--deep",str(root)],check=True)
     marker_dir = base+"/ready/standard_v3"
     data = base+"/standard_v3/"+unit
     rclone("mkdir",marker_dir)

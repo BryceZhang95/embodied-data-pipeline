@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 
 from . import check
+from .decision import decide
 
 qc_dir = Path(__file__).resolve().parents[1] / "tools/dataset_handoff/quality-control"
 sys.path.insert(0, str(qc_dir))
@@ -91,33 +92,16 @@ def assess(ep, info, views, final_root):
             wrist[f"{role}.{side}"] = dict(
                 valid=int(np.isfinite(q).all(1).sum()), spikes=spikes(q, raw_clock, raw_fid, fps)
             )
-    reasons = list(ep.reasons)
-    if not all(v["ok"] for v in views.values()):
-        reasons.append("video_interval_or_clock_mismatch")
-    bad = any(
-        target[k]
-        for k in ("invalid_next_targets", "nonfinite_state", "nonfinite_action", "mask_differences")
-    )
-    if bad:
-        reasons.append("action_target_validation_failed")
     mask_evidence = {"source_episode_masks": source_masks}
     source_ok = source_masks["ok"]
     if ep.source_mask_window is not None:
         gate = source_mask_gate(ep, rs, ra, source_masks)
         mask_evidence["source_mask_gate"] = gate
         source_ok = gate["effective_masks"]["ok"]
-    if not source_ok:
-        reasons.append("source_episode_mask_invalid")
-    if ep.require_dual_pose and not (xs[:, 14:28].all() and ys[:, 14:28].all()):
-        reasons.append("incomplete_dual_pose")
-    relevant_wrists = ["state.left", "state.right"]
-    for side, start in [("left", 17), ("right", 24)]:
-        if not slots[start : start + 4].all():
-            relevant_wrists.append("native_action." + side)
-    if ep.review_wrist_spikes and any(wrist[k]["spikes"] for k in relevant_wrists):
-        reasons.append("wrist_spike_requires_verification")
-    if not reasons and ep.split is None:
-        reasons.append("pending_release")
+    reasons, bad = decide(
+        ep, views=views, target=target, source_ok=source_ok, state_mask=xs,
+        action_mask=ys, wrist=wrist, next_slots=slots,
+    )
     action_status = ep.action_status or ("derived_validated" if derived else "review")
     qc = dict(
         integrity=check(
@@ -151,7 +135,7 @@ def assess(ep, info, views, final_root):
         is_trainable=not reasons,
         split=None if reasons else ep.split,
         effector_type=ep.effector_type,
-        exclusion_reasons=list(dict.fromkeys(reasons)),
+        exclusion_reasons=reasons,
         qc_results=qc,
     )
     index = dict(

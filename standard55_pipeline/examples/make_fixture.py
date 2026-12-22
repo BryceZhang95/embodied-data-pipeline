@@ -35,6 +35,10 @@ for eid in (0, 1):
         action=s + 0.001 * mask,
         mask_state=mask,
         mask_action=mask,
+        # The raw adapter uses sensor fields, never the prebuilt 55D columns.
+        joint_deg=np.rad2deg(s[:, :6]),
+        width_mm=np.linspace(0, 80, n),
+        command_closed=np.linspace(1, 0, n),
     )
     rows.append(dict(id=eid, frames=n, first_frame=eid * n))
 (root / "episodes.json").write_text(json.dumps(dict(fps=fps, shape=[48, 64, 3], episodes=rows)))

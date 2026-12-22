@@ -1,12 +1,26 @@
 """Example source: NPZ episodes in Standard55 order with one shared head video."""
 
 import json
+from pathlib import Path
+from urllib.parse import quote
 
 import numpy as np
 import pyarrow as pa
 
 from standard55_pipeline import Episode, Task, View
+from standard55_pipeline.ingest import download_file
 from standard55_pipeline.tables import frame_table, standard_info
+
+
+def download_task(remote, task, destination):
+    """Optional. Download the same directory structure used by local open_task."""
+    base = remote.rstrip("/") + "/" + quote(task, safe="") + "/"
+    download_file(base + "episodes.json", destination / "episodes.json")
+    catalog = json.loads((destination / "episodes.json").read_bytes())
+    for row in catalog["episodes"]:
+        filename = f"{int(row['id'])}.npz"
+        download_file(base + filename, destination / filename, sha256=row.get("sha256"))
+    download_file(base + "head.mp4", destination / "head.mp4", sha256=catalog.get("video_sha256"))
 
 
 def open_task(source):
@@ -47,4 +61,5 @@ def open_task(source):
             )
 
     tasks = pa.table({"task_index": [0], "task": ["example"]})
-    return Task(info, tasks, lengths, [head], read())
+    profile = Path(__file__).resolve().parents[2] / "examples/npz-profile.json"
+    return Task(info, tasks, lengths, [head], read(), profile=json.loads(profile.read_bytes()))
