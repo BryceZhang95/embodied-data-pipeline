@@ -40,7 +40,7 @@ def matrix(column):
     return np.asarray(rows, dtype=np.float64)
 
 
-def scan_root(root):
+def scan_root(root, *, windows=None):
     """Carry an episode across batches and shards. Verify row coverage against v3 metadata."""
     root = Path(root)
     lengths = {}
@@ -61,6 +61,11 @@ def scan_root(root):
         if current in scanned or current not in lengths or not np.array_equal(frame, np.arange(lengths[current])):
             raise ValueError(f'{root}: missing, repeated, or unordered frames for episode {current}')
         scanned[current] = check_episode_masks(state, action)
+        if windows and current in windows:
+            lo,hi=windows[current]
+            if not 0<=lo<hi-1<len(state):
+                raise ValueError(f"Invalid mask window {current}: {lo},{hi}")
+            scanned[current]=dict(check_episode_masks(state[lo:hi],action[lo:hi]),full_episode=scanned[current])
         chunks.clear()
 
     for path in sorted((root/'data').rglob('*.parquet')):

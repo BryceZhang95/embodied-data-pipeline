@@ -176,12 +176,9 @@ def map_rows(t, eid, fields, cap):
     return native, out, mask, why, copied
 
 
-def open_task(src):
-    """Open one unpacked <robot>/<task>. Preserve every original numeric column.
-
-    Generic QC alone does not reproduce the separately reviewed simulation
-    exclusions. Leave the training split unset until that policy is supplied.
-    """
+def open_task(src, subset=None):
+    """Open a snapshot task. Only the QC path evaluates the 30 Hz motion policy."""
+    from standard55_pipeline.adapters.intern_motion import motion_policy
     src = Path(src)
     i, cams, fields, md, cap = layout(src)
     if set(i["splits"]) != {"train"}:
@@ -215,6 +212,10 @@ def open_task(src):
         or sum(lengths.values()) != i["total_frames"]
     ):
         raise ValueError("incomplete source inventory")
+    if subset is not None:
+        rows = [r for r in rows if r["episode_index"] in subset]
+        lengths = {r["episode_index"]:r["length"] for r in rows}
+    unit = "--".join(src.parts[-3:])
     tasks = pq.read_table(src / "meta/tasks.parquet")
     words = {r["task_index"]: r["task"] for r in tasks.to_pylist()}
     features = i["features"]
@@ -287,7 +288,8 @@ def open_task(src):
                 views,
                 "next_state_after_copy" if derived else "publisher_absolute",
                 next_slots=tuple(np.flatnonzero(mask[0]).tolist()) if derived else (),
-                split=None,
+                split="train",
+                motion_check=motion_policy(t,unit,eid,cap,i["fps"]),
                 camera=check("publisher_named_views", mapping=cams),
                 effector_type="gripper",
                 effector=check("publisher_range", raw_open=cap, raw_closed=0),

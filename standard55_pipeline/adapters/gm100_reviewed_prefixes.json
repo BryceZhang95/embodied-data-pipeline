@@ -1,0 +1,18 @@
+{
+  "AgiBotG1/BM-048": {
+    "42": {
+      "decision": "exclude",
+      "stop": null,
+      "source_frames": 1568,
+      "sha256": "9be58b69c7bb7c387712ef2f81c8443bd37a59fb5af420810e9c310d071308cf",
+      "reason": "right gripper feedback dropout inside manipulation"
+    },
+    "45": {
+      "decision": "retain_prefix",
+      "stop": 1029,
+      "source_frames": 1128,
+      "sha256": "1227487521edcc8d7142aac668417d79c2264a2cce1c043cd6373a90684a3196",
+      "reason": "right gripper feedback plateau then zero at recording tail"
+    }
+  }
+}

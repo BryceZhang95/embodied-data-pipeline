@@ -11,11 +11,8 @@ from fractions import Fraction
 from pathlib import Path
 
 import av
-import imageio_ffmpeg
 import numpy as np
 import pyarrow as pa
-from mcap.reader import make_reader
-from mcap_protobuf.decoder import DecoderFactory
 from scipy.spatial.transform import Rotation
 from standard55_pipeline import Episode, Task, View, check
 from standard55_pipeline.tables import frame_table, standard_info
@@ -33,6 +30,11 @@ FIELDS = [dict(slot=f'{side}_{group}', quantity=quantity, unit=unit, **extra)
               ('gripper','gripper_opening_fraction','1',{}))]
 
 def reader(stream):
+    try:
+        from mcap.reader import make_reader
+        from mcap_protobuf.decoder import DecoderFactory
+    except ModuleNotFoundError as exc:
+        raise ValueError("ABC needs mcap, mcap-protobuf-support and imageio-ffmpeg") from exc
     return make_reader(stream,decoder_factories=[DecoderFactory()])
 
 def probe_frame(reader_, topic):
@@ -129,6 +131,7 @@ def align_video(src,dest,index,count,shape):
         dest = dest.with_name(dest.stem+'-repaired.mp4')
     part=dest.with_suffix('.tmp.mp4')
     if contiguous:
+        import imageio_ffmpeg
         subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(),'-loglevel','error','-y','-r',str(FPS),
                         '-i',str(src),'-map','0:v:0','-c','copy',str(part)],check=True)
     else:
@@ -324,12 +327,13 @@ def episode_inventory(path, head):
         return span * FPS // NS + 1, label or path.parent.parent.name
 
 
-def open_task(path):
-    plan = json.loads(path.read_text())
+def open_task(path, *, plan=None, transform=None, scratch=None):
+    if plan is None:
+        plan = json.loads(path.read_text())
     layout, split = plan['layout'], plan['split']
     if set(layout["cams"]) != set(ROLES) or set(layout["shapes"]) != set(ROLES):
         raise ValueError(f'{path}: ABC requires all three camera roles')
-    source, media_root = Path(plan['source']), Path(plan['media'])
+    source, media_root = Path(plan['source']), scratch or Path(plan['media'])
     scratch = Path(os.environ.get('ABC_TEMP_DIR', media_root))
     scratch.mkdir(parents=True, exist_ok=True)
     paths = [Path(rel) for rel in plan['episodes']]
@@ -351,7 +355,7 @@ def open_task(path):
         ep.metadata['task_index'] = idx
         ep.published = ep.published.set_column(ep.published.schema.get_field_index('task_index'),
                     'task_index', pa.array(np.full(len(ep.published), idx, dtype='int64')))
-        return ep
+        return transform(ep) if transform is not None else ep
 
     first = prepare_one(0)
     columns = first.published.column_names

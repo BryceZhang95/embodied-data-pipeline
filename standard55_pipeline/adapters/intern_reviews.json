@@ -1,0 +1,832 @@
+{
+  "articulation_tasks--franka--close_the_electriccooker": {
+    "1332": {
+      "review": "exclude"
+    },
+    "332": {
+      "review": "retain"
+    },
+    "968": {
+      "initial": "pending"
+    }
+  },
+  "articulation_tasks--franka--close_the_laptop": {
+    "192": {
+      "review": "exclude"
+    }
+  },
+  "articulation_tasks--franka--close_the_pot": {
+    "2077": {
+      "review": "pending"
+    },
+    "2083": {
+      "review": "exclude"
+    },
+    "537": {
+      "review": "exclude"
+    },
+    "898": {
+      "review": "retain"
+    }
+  },
+  "articulation_tasks--franka--close_the_trashcan": {
+    "2046": {
+      "review": "exclude"
+    },
+    "2275": {
+      "initial": "exclude"
+    },
+    "2568": {
+      "initial": "retain",
+      "review": "retain"
+    }
+  },
+  "articulation_tasks--franka--close_the_washingmachine_left": {
+    "0": {
+      "initial": "prior_exclude"
+    },
+    "13": {
+      "initial": "exclude"
+    },
+    "53": {
+      "review": "pending"
+    }
+  },
+  "articulation_tasks--franka--close_the_washingmachine_right": {
+    "145": {
+      "initial": "exclude"
+    },
+    "159": {
+      "review": "exclude"
+    }
+  },
+  "articulation_tasks--franka--open_the_microwave_part2": {
+    "886": {
+      "initial": "exclude"
+    }
+  },
+  "articulation_tasks--franka--open_the_pot": {
+    "1368": {
+      "initial": "prior_exclude"
+    },
+    "1448": {
+      "last": true,
+      "review": "retain"
+    },
+    "1540": {
+      "review": "retain"
+    },
+    "1732": {
+      "review": "exclude"
+    },
+    "2124": {
+      "review": "exclude"
+    },
+    "2549": {
+      "initial": "prior_exclude"
+    },
+    "2831": {
+      "review": "exclude"
+    },
+    "2874": {
+      "review": "exclude"
+    },
+    "3152": {
+      "review": "retain"
+    }
+  },
+  "articulation_tasks--franka--open_the_trashcan": {
+    "1360": {
+      "initial": "prior_exclude"
+    },
+    "2013": {
+      "review": "retain"
+    },
+    "2780": {
+      "initial": "exclude"
+    },
+    "3114": {
+      "review": "exclude"
+    },
+    "73": {
+      "review": "exclude"
+    }
+  },
+  "articulation_tasks--lift2--close_the_microwave_right_arm_part1": {
+    "1325": {
+      "initial": "exclude"
+    }
+  },
+  "articulation_tasks--lift2--close_the_package": {
+    "117": {
+      "review": "exclude"
+    }
+  },
+  "articulation_tasks--lift2--pull_the_storagefurniture_left_arm_middle": {
+    "177": {
+      "review": "retain"
+    }
+  },
+  "articulation_tasks--lift2--pull_the_storagefurniture_right_arm_middle": {
+    "247": {
+      "review": "exclude"
+    }
+  },
+  "articulation_tasks--lift2--pull_the_storagefurniture_right_arm_top": {
+    "278": {
+      "review": "exclude"
+    }
+  },
+  "articulation_tasks--lift2--push_the_storagefurniture_left_arm_middle": {
+    "705": {
+      "review": "retain"
+    }
+  },
+  "articulation_tasks--lift2--push_the_storagefurniture_left_arm_top": {
+    "793": {
+      "review": "retain"
+    }
+  },
+  "articulation_tasks--lift2--rotate_the_left_hearth_left_arm_clockwise": {
+    "739": {
+      "initial": "retain",
+      "review": "retain"
+    }
+  },
+  "articulation_tasks--lift2--rotate_the_left_hearth_right_arm_clockwise": {
+    "281": {
+      "review": "retain"
+    }
+  },
+  "articulation_tasks--lift2--rotate_the_left_hearth_right_arm_counterclockwise": {
+    "146": {
+      "review": "retain"
+    },
+    "432": {
+      "review": "retain"
+    }
+  },
+  "articulation_tasks--split_aloha--close_the_microwave_left_arm": {
+    "1951": {
+      "review": "exclude"
+    },
+    "2254": {
+      "initial": "prior_exclude"
+    },
+    "421": {
+      "initial": "prior_exclude"
+    }
+  },
+  "articulation_tasks--split_aloha--open_the_microwave_right_arm": {
+    "581": {
+      "review": "exclude"
+    }
+  },
+  "articulation_tasks--split_aloha--pull_the_storagefurniture_left_arm_bottom": {
+    "665": {
+      "review": "exclude"
+    }
+  },
+  "articulation_tasks--split_aloha--pull_the_storagefurniture_right_arm_bottom": {
+    "587": {
+      "review": "exclude"
+    }
+  },
+  "articulation_tasks--split_aloha--pull_the_storagefurniture_right_arm_middle": {
+    "562": {
+      "review": "exclude"
+    }
+  },
+  "articulation_tasks--split_aloha--push_the_storagefurniture_left_arm_middle": {
+    "60": {
+      "review": "exclude"
+    }
+  },
+  "articulation_tasks--split_aloha--push_the_storagefurniture_right_arm_middle": {
+    "747": {
+      "review": "exclude"
+    }
+  },
+  "articulation_tasks--split_aloha--push_the_storagefurniture_right_arm_top": {
+    "269": {
+      "initial": "prior_exclude"
+    },
+    "349": {
+      "review": "exclude"
+    },
+    "693": {
+      "initial": "exclude"
+    }
+  },
+  "basic_tasks--franka--organize_the_alarm_clocks_language": {
+    "1919": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--franka--organize_the_brushes_language": {
+    "3702": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--franka--organize_the_colorful_cups_language": {
+    "364": {
+      "review": "retain"
+    },
+    "3862": {
+      "initial": "retain",
+      "review": "retain"
+    }
+  },
+  "basic_tasks--franka--organize_the_glues_language": {
+    "1432": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--franka--organize_the_teaboxes_language": {
+    "3017": {
+      "initial": "exclude"
+    },
+    "3932": {
+      "review": "exclude"
+    }
+  },
+  "basic_tasks--franka--sort_the_table_waste_language": {
+    "1199": {
+      "review": "retain"
+    },
+    "3437": {
+      "review": "retain"
+    },
+    "3580": {
+      "initial": "prior_retain",
+      "review": "retain"
+    },
+    "36": {
+      "review": "retain"
+    },
+    "4734": {
+      "initial": "retain",
+      "review": "retain"
+    },
+    "525": {
+      "review": "retain"
+    },
+    "991": {
+      "initial": "retain",
+      "review": "retain"
+    }
+  },
+  "basic_tasks--genie1--scan_qrcode_part1": {
+    "3": {
+      "review": "exclude"
+    },
+    "982": {
+      "initial": "prior_exclude"
+    }
+  },
+  "basic_tasks--genie1--scan_qrcode_part2": {
+    "0": {
+      "last": true,
+      "review": "retain"
+    },
+    "1320": {
+      "review": "retain"
+    },
+    "143": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--genie1--store_the_eggs_part2": {
+    "1251": {
+      "review": "exclude"
+    },
+    "2111": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--genie1--take_shelf_items_to_cart_left_arm_part2": {
+    "575": {
+      "initial": "retain",
+      "review": "retain"
+    }
+  },
+  "basic_tasks--genie1--take_shelf_items_to_cart_right_arm_part1": {
+    "1325": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--lift2--arrange_the_tableware": {
+    "61": {
+      "review": "exclude"
+    }
+  },
+  "basic_tasks--lift2--fold_short_pants": {
+    "219": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--lift2--fold_short_shirts": {
+    "430": {
+      "review": "exclude"
+    },
+    "50": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--lift2--gather_toothbrush_and_toothpaste_part1": {
+    "143": {
+      "review": "retain"
+    },
+    "649": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--lift2--gather_toothbrush_and_toothpaste_part2": {
+    "428": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--lift2--gather_toothbrush_and_toothpaste_part3": {
+    "101": {
+      "review": "exclude"
+    }
+  },
+  "basic_tasks--lift2--organize_the_glues_language": {
+    "1392": {
+      "review": "exclude"
+    },
+    "2477": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--lift2--pick_beef_sandwich_on_conveyor": {
+    "1928": {
+      "initial": "prior_exclude"
+    }
+  },
+  "basic_tasks--lift2--pour_Baijiu_left_arm": {
+    "1094": {
+      "review": "exclude"
+    },
+    "1658": {
+      "review": "exclude"
+    },
+    "229": {
+      "review": "exclude"
+    },
+    "234": {
+      "initial": "exclude"
+    },
+    "35": {
+      "review": "exclude"
+    }
+  },
+  "basic_tasks--lift2--pour_Baijiu_right_arm": {
+    "110": {
+      "review": "exclude"
+    },
+    "680": {
+      "review": "exclude"
+    }
+  },
+  "basic_tasks--lift2--pour_redwine_left_arm": {
+    "2364": {
+      "review": "exclude"
+    },
+    "468": {
+      "review": "exclude"
+    }
+  },
+  "basic_tasks--lift2--pour_redwine_right_arm": {
+    "908": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--lift2--recovery_pick_objects_left_arm": {
+    "1948": {
+      "review": "exclude"
+    },
+    "2010": {
+      "review": "exclude"
+    },
+    "5034": {
+      "review": "exclude"
+    }
+  },
+  "basic_tasks--lift2--recovery_pick_objects_right_arm": {
+    "2762": {
+      "review": "retain"
+    },
+    "3433": {
+      "review": "exclude"
+    }
+  },
+  "basic_tasks--lift2--select_a_drink": {
+    "1520": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--lift2--sort_the_tray_on_rack": {
+    "346": {
+      "review": "retain"
+    },
+    "648": {
+      "review": "exclude"
+    }
+  },
+  "basic_tasks--lift2--stack_the_boxes_part4": {
+    "273": {
+      "initial": "prior_exclude"
+    },
+    "750": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--lift2--stack_the_boxes_part5": {
+    "1030": {
+      "review": "exclude"
+    },
+    "871": {
+      "initial": "prior_exclude"
+    }
+  },
+  "basic_tasks--lift2--stack_the_boxes_part6": {
+    "560": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--lift2--watering_plants_left_arm": {
+    "1116": {
+      "review": "exclude"
+    }
+  },
+  "basic_tasks--split_aloha--collect_the_shoes_language": {
+    "2159": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--split_aloha--insert_the_flower_in_vase_right_arm": {
+    "2065": {
+      "review": "exclude"
+    }
+  },
+  "basic_tasks--split_aloha--insert_the_markpen_in_penholder_left_arm": {
+    "1177": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--split_aloha--organize_the_alarm_clocks": {
+    "926": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--split_aloha--organize_the_alarm_clocks_language": {
+    "2386": {
+      "review": "retain"
+    }
+  },
+  "basic_tasks--split_aloha--pick_beef_sandwich_on_conveyor": {
+    "1209": {
+      "review": "retain"
+    },
+    "1919": {
+      "initial": "prior_exclude"
+    },
+    "2447": {
+      "initial": "exclude"
+    },
+    "2460": {
+      "review": "exclude"
+    }
+  },
+  "basic_tasks--split_aloha--pour_Baijiu_left_arm": {
+    "1077": {
+      "initial": "exclude"
+    },
+    "1210": {
+      "initial": "exclude"
+    },
+    "1412": {
+      "review": "exclude"
+    },
+    "2090": {
+      "review": "exclude"
+    },
+    "641": {
+      "initial": "prior_exclude"
+    }
+  },
+  "basic_tasks--split_aloha--pour_Baijiu_right_arm": {
+    "1320": {
+      "review": "retain"
+    },
+    "948": {
+      "initial": "exclude"
+    }
+  },
+  "basic_tasks--split_aloha--pour_redwine_left_arm": {
+    "548": {
+      "review": "exclude"
+    }
+  },
+  "basic_tasks--split_aloha--pour_water_left_arm": {
+    "1753": {
+      "review": "exclude"
+    }
+  },
+  "basic_tasks--split_aloha--select_a_drink": {
+    "334": {
+      "last": true,
+      "review": "exclude"
+    }
+  },
+  "basic_tasks--split_aloha--sort_the_tray_on_rack": {
+    "1140": {
+      "review": "exclude"
+    },
+    "1653": {
+      "review": "exclude"
+    }
+  },
+  "basic_tasks--split_aloha--stack_the_boxes_part1": {
+    "630": {
+      "initial": "exclude"
+    }
+  },
+  "basic_tasks--split_aloha--stack_the_boxes_part5": {
+    "1101": {
+      "initial": "exclude"
+    }
+  },
+  "basic_tasks--split_aloha--watering_plants_left_arm": {
+    "1274": {
+      "review": "retain"
+    },
+    "2168": {
+      "initial": "retain",
+      "review": "retain"
+    }
+  },
+  "basic_tasks--split_aloha--watering_plants_right_arm": {
+    "1332": {
+      "review": "exclude"
+    },
+    "1349": {
+      "review": "exclude"
+    }
+  },
+  "long_horizon_tasks--franka--manipulate_the_microwave": {
+    "1447": {
+      "initial": "prior_exclude"
+    },
+    "566": {
+      "initial": "exclude"
+    }
+  },
+  "long_horizon_tasks--franka--put_the_trashcan_in_trashcan_long": {
+    "116": {
+      "review": "retain"
+    },
+    "138": {
+      "review": "exclude"
+    }
+  },
+  "long_horizon_tasks--franka--sort_bowls_and_cups": {
+    "1032": {
+      "review": "exclude"
+    },
+    "2624": {
+      "initial": "exclude"
+    },
+    "3164": {
+      "initial": "exclude"
+    },
+    "3240": {
+      "review": "retain"
+    },
+    "3539": {
+      "review": "exclude"
+    },
+    "596": {
+      "initial": "prior_exclude"
+    },
+    "874": {
+      "review": "exclude"
+    },
+    "898": {
+      "review": "exclude"
+    }
+  },
+  "long_horizon_tasks--franka--sweep_the_trash": {
+    "1018": {
+      "review": "retain"
+    },
+    "13": {
+      "review": "retain"
+    },
+    "1426": {
+      "review": "exclude"
+    },
+    "1689": {
+      "review": "exclude"
+    },
+    "1885": {
+      "initial": "exclude"
+    },
+    "1920": {
+      "initial": "exclude"
+    },
+    "2035": {
+      "review": "retain"
+    }
+  },
+  "long_horizon_tasks--lift2--clean_the_dirt_with_brown_cloth_left_arm": {
+    "1280": {
+      "review": "exclude"
+    },
+    "57": {
+      "review": "pending"
+    }
+  },
+  "long_horizon_tasks--lift2--clean_the_dirt_with_brown_cloth_right_arm": {
+    "413": {
+      "review": "retain"
+    },
+    "735": {
+      "review": "exclude"
+    },
+    "980": {
+      "review": "exclude"
+    }
+  },
+  "long_horizon_tasks--lift2--clean_the_dirt_with_sponge_right_arm": {
+    "1047": {
+      "review": "exclude"
+    }
+  },
+  "long_horizon_tasks--lift2--clean_the_dirt_with_white_cloth_right_arm": {
+    "198": {
+      "review": "retain"
+    }
+  },
+  "long_horizon_tasks--lift2--handover_objects_left_right_part1": {
+    "124": {
+      "initial": "exclude"
+    }
+  },
+  "long_horizon_tasks--lift2--handover_objects_left_right_part7": {
+    "220": {
+      "review": "retain"
+    },
+    "394": {
+      "review": "exclude"
+    }
+  },
+  "long_horizon_tasks--lift2--handover_objects_right_left_part3": {
+    "463": {
+      "initial": "exclude"
+    }
+  },
+  "long_horizon_tasks--lift2--handover_objects_right_left_part5": {
+    "346": {
+      "review": "retain"
+    }
+  },
+  "long_horizon_tasks--lift2--pack_in_objects_part1": {
+    "1036": {
+      "review": "exclude"
+    },
+    "306": {
+      "review": "exclude"
+    },
+    "529": {
+      "review": "exclude"
+    },
+    "784": {
+      "initial": "exclude"
+    },
+    "969": {
+      "review": "exclude"
+    }
+  },
+  "long_horizon_tasks--lift2--pack_in_objects_part2": {
+    "1093": {
+      "review": "exclude"
+    },
+    "1471": {
+      "initial": "prior_exclude"
+    },
+    "1670": {
+      "review": "exclude"
+    },
+    "1728": {
+      "last": true,
+      "review": "exclude"
+    },
+    "684": {
+      "review": "exclude"
+    }
+  },
+  "long_horizon_tasks--lift2--pack_in_objects_part3": {
+    "113": {
+      "initial": "exclude"
+    }
+  },
+  "long_horizon_tasks--lift2--sort_the_rubbish_part1": {
+    "1065": {
+      "review": "exclude"
+    },
+    "1534": {
+      "last": true,
+      "review": "retain"
+    }
+  },
+  "long_horizon_tasks--lift2--sort_the_rubbish_part2": {
+    "451": {
+      "last": true,
+      "review": "retain"
+    }
+  },
+  "long_horizon_tasks--lift2--sort_the_rubbish_part3": {
+    "394": {
+      "initial": "prior_exclude"
+    }
+  },
+  "long_horizon_tasks--lift2--sort_the_rubbish_part4": {
+    "243": {
+      "review": "exclude"
+    }
+  },
+  "long_horizon_tasks--lift2--stack_a_beef_sandwich": {
+    "272": {
+      "review": "retain"
+    }
+  },
+  "long_horizon_tasks--lift2--store_objects_in_the_drawer_part3": {
+    "106": {
+      "review": "retain"
+    }
+  },
+  "long_horizon_tasks--split_aloha--clean_the_dirt_with_brown_cloth_right_arm": {
+    "205": {
+      "review": "retain"
+    }
+  },
+  "long_horizon_tasks--split_aloha--make_a_sandwich": {
+    "1397": {
+      "review": "retain"
+    },
+    "1812": {
+      "review": "retain"
+    }
+  },
+  "long_horizon_tasks--split_aloha--pack_in_objects_part1": {
+    "419": {
+      "initial": "exclude"
+    },
+    "53": {
+      "review": "exclude"
+    },
+    "797": {
+      "review": "exclude"
+    }
+  },
+  "long_horizon_tasks--split_aloha--pack_in_objects_part2": {
+    "162": {
+      "review": "exclude"
+    },
+    "266": {
+      "review": "exclude"
+    },
+    "52": {
+      "review": "exclude"
+    }
+  },
+  "long_horizon_tasks--split_aloha--pack_out_objects_part1": {
+    "342": {
+      "initial": "prior_exclude"
+    },
+    "367": {
+      "initial": "exclude"
+    },
+    "369": {
+      "review": "pending"
+    }
+  },
+  "long_horizon_tasks--split_aloha--pack_out_objects_part3": {
+    "160": {
+      "initial": "exclude"
+    },
+    "179": {
+      "initial": "exclude"
+    },
+    "54": {
+      "review": "exclude"
+    }
+  },
+  "long_horizon_tasks--split_aloha--pack_out_objects_part4": {
+    "98": {
+      "review": "retain"
+    }
+  }
+}

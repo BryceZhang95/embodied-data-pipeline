@@ -45,6 +45,14 @@ class Episode:
     source_mask_window: tuple[int, int] | None = None
     # Native annotations normalized to the published frame clock by the adapter.
     language_record: dict | None = None
+    # Optional dataset-specific limits and motion checks. A hook can add a veto,
+    # never remove an integrity failure or activate an unverified target.
+    training_window: tuple[int, int] | None = None
+    # Only for explicit continuous-window recovery. Disk replay still inspects every row.
+    masks_in_window: bool = False
+    # For sources with an independent split, rejection does not reassign membership.
+    keep_source_split: bool = False
+    motion_check: Callable[[int, int], tuple[dict, list[str]]] | None = None
 
 
 @dataclass

@@ -1,0 +1,1552 @@
+{
+  "scope": "Selected historical source episodes only; published roots read-only",
+  "counts": {
+    "episodes": 57,
+    "frames": 43411,
+    "matched": 52,
+    "trainable": 42,
+    "rgb_pairs": 477,
+    "subtasks": 63
+  },
+  "comparisons": {
+    "yam": {
+      "counts": {
+        "episodes": 3,
+        "frames": 5041,
+        "matched": 3,
+        "trainable": 2,
+        "rgb_pairs": 27,
+        "subtasks": 0
+      },
+      "units": [
+        {
+          "unit": "yam",
+          "episodes": 3,
+          "frames": 5041,
+          "matched": 3,
+          "samples": [
+            {
+              "source_id": 31748,
+              "reference_id": 31736,
+              "frames": 1439,
+              "window": [
+                24,
+                1385
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 31749,
+              "reference_id": 31737,
+              "frames": 1619,
+              "window": [
+                0,
+                1572
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": false,
+              "reasons": [
+                "video_interval_or_clock_mismatch"
+              ],
+              "difference": {}
+            },
+            {
+              "source_id": 31750,
+              "reference_id": 31738,
+              "frames": 1983,
+              "window": [
+                0,
+                1934
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            }
+          ]
+        }
+      ]
+    },
+    "agibot": {
+      "counts": {
+        "episodes": 3,
+        "frames": 3569,
+        "matched": 3,
+        "trainable": 3,
+        "rgb_pairs": 27,
+        "subtasks": 12
+      },
+      "units": [
+        {
+          "unit": "task_352",
+          "episodes": 3,
+          "frames": 3569,
+          "matched": 3,
+          "samples": [
+            {
+              "source_id": 0,
+              "reference_id": 0,
+              "frames": 1171,
+              "window": [
+                31,
+                1148
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 4,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 1,
+              "reference_id": 1,
+              "frames": 1283,
+              "window": [
+                0,
+                1258
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 4,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 2,
+              "reference_id": 2,
+              "frames": 1115,
+              "window": [
+                0,
+                1115
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 4,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            }
+          ]
+        }
+      ]
+    },
+    "interndata_a1": {
+      "counts": {
+        "episodes": 18,
+        "frames": 3867,
+        "matched": 18,
+        "trainable": 10,
+        "rgb_pairs": 126,
+        "subtasks": 0
+      },
+      "units": [
+        {
+          "unit": "articulation_tasks--franka--close_the_washingmachine_left",
+          "episodes": 12,
+          "frames": 2547,
+          "matched": 12,
+          "samples": [
+            {
+              "source_id": "articulation_tasks/franka/close_the_washingmachine_left/0",
+              "reference_id": 0,
+              "frames": 103,
+              "window": [
+                0,
+                103
+              ],
+              "rgb_pairs": 6,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": false,
+              "reasons": [
+                "human_review_motion_excluded"
+              ],
+              "difference": {}
+            },
+            {
+              "source_id": "articulation_tasks/franka/close_the_washingmachine_left/1",
+              "reference_id": 1,
+              "frames": 161,
+              "window": [
+                0,
+                161
+              ],
+              "rgb_pairs": 6,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": false,
+              "reasons": [
+                "motion_reviewed_policy_exclusion"
+              ],
+              "difference": {}
+            },
+            {
+              "source_id": "articulation_tasks/franka/close_the_washingmachine_left/2",
+              "reference_id": 2,
+              "frames": 169,
+              "window": [
+                0,
+                169
+              ],
+              "rgb_pairs": 6,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": false,
+              "reasons": [
+                "motion_reviewed_policy_exclusion"
+              ],
+              "difference": {}
+            },
+            {
+              "source_id": "articulation_tasks/franka/close_the_washingmachine_left/3",
+              "reference_id": 3,
+              "frames": 234,
+              "window": [
+                0,
+                234
+              ],
+              "rgb_pairs": 6,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": "articulation_tasks/franka/close_the_washingmachine_left/4",
+              "reference_id": 4,
+              "frames": 252,
+              "window": [
+                0,
+                252
+              ],
+              "rgb_pairs": 6,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": "articulation_tasks/franka/close_the_washingmachine_left/6",
+              "reference_id": 6,
+              "frames": 281,
+              "window": [
+                0,
+                281
+              ],
+              "rgb_pairs": 6,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": false,
+              "reasons": [
+                "motion_reviewed_policy_exclusion"
+              ],
+              "difference": {}
+            },
+            {
+              "source_id": "articulation_tasks/franka/close_the_washingmachine_left/10",
+              "reference_id": 10,
+              "frames": 312,
+              "window": [
+                0,
+                312
+              ],
+              "rgb_pairs": 6,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": "articulation_tasks/franka/close_the_washingmachine_left/13",
+              "reference_id": 13,
+              "frames": 315,
+              "window": [
+                0,
+                315
+              ],
+              "rgb_pairs": 6,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": false,
+              "reasons": [
+                "pre_cohort_motion_exclusion"
+              ],
+              "difference": {}
+            },
+            {
+              "source_id": "articulation_tasks/franka/close_the_washingmachine_left/21",
+              "reference_id": 21,
+              "frames": 150,
+              "window": [
+                0,
+                150
+              ],
+              "rgb_pairs": 6,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": false,
+              "reasons": [
+                "pre_cohort_motion_exclusion"
+              ],
+              "difference": {}
+            },
+            {
+              "source_id": "articulation_tasks/franka/close_the_washingmachine_left/30",
+              "reference_id": 30,
+              "frames": 267,
+              "window": [
+                0,
+                267
+              ],
+              "rgb_pairs": 6,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": "articulation_tasks/franka/close_the_washingmachine_left/39",
+              "reference_id": 39,
+              "frames": 141,
+              "window": [
+                0,
+                141
+              ],
+              "rgb_pairs": 6,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": "articulation_tasks/franka/close_the_washingmachine_left/61",
+              "reference_id": 61,
+              "frames": 162,
+              "window": [
+                0,
+                162
+              ],
+              "rgb_pairs": 6,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            }
+          ]
+        },
+        {
+          "unit": "articulation_tasks--split_aloha--rotate_the_left_hearth_right_arm_counterclockwise",
+          "episodes": 6,
+          "frames": 1320,
+          "matched": 6,
+          "samples": [
+            {
+              "source_id": "articulation_tasks/split_aloha/rotate_the_left_hearth_right_arm_counterclockwise/0",
+              "reference_id": 0,
+              "frames": 200,
+              "window": [
+                0,
+                200
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": "articulation_tasks/split_aloha/rotate_the_left_hearth_right_arm_counterclockwise/1",
+              "reference_id": 1,
+              "frames": 213,
+              "window": [
+                0,
+                213
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": "articulation_tasks/split_aloha/rotate_the_left_hearth_right_arm_counterclockwise/2",
+              "reference_id": 2,
+              "frames": 212,
+              "window": [
+                0,
+                212
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": "articulation_tasks/split_aloha/rotate_the_left_hearth_right_arm_counterclockwise/40",
+              "reference_id": 40,
+              "frames": 221,
+              "window": [
+                0,
+                221
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": false,
+              "reasons": [
+                "motion_reviewed_policy_exclusion"
+              ],
+              "difference": {}
+            },
+            {
+              "source_id": "articulation_tasks/split_aloha/rotate_the_left_hearth_right_arm_counterclockwise/50",
+              "reference_id": 50,
+              "frames": 228,
+              "window": [
+                0,
+                228
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": "articulation_tasks/split_aloha/rotate_the_left_hearth_right_arm_counterclockwise/103",
+              "reference_id": 103,
+              "frames": 246,
+              "window": [
+                0,
+                246
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": false,
+              "reasons": [
+                "motion_reviewed_policy_exclusion"
+              ],
+              "difference": {}
+            }
+          ]
+        }
+      ]
+    },
+    "gm100": {
+      "counts": {
+        "episodes": 20,
+        "frames": 20580,
+        "matched": 20,
+        "trainable": 17,
+        "rgb_pairs": 180,
+        "subtasks": 0
+      },
+      "units": [
+        {
+          "unit": "AgileX__BM-001",
+          "episodes": 3,
+          "frames": 1504,
+          "matched": 3,
+          "samples": [
+            {
+              "source_id": 0,
+              "reference_id": 0,
+              "frames": 428,
+              "window": [
+                26,
+                368
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 1,
+              "reference_id": 1,
+              "frames": 462,
+              "window": [
+                39,
+                309
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 2,
+              "reference_id": 2,
+              "frames": 614,
+              "window": [
+                38,
+                614
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            }
+          ]
+        },
+        {
+          "unit": "GalaxeaR1Pro__BM-001",
+          "episodes": 3,
+          "frames": 287,
+          "matched": 3,
+          "samples": [
+            {
+              "source_id": 0,
+              "reference_id": 0,
+              "frames": 95,
+              "window": [
+                0,
+                95
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 1,
+              "reference_id": 1,
+              "frames": 95,
+              "window": [
+                0,
+                95
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 23,
+              "reference_id": 23,
+              "frames": 97,
+              "window": [
+                19,
+                97
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            }
+          ]
+        },
+        {
+          "unit": "AgiBotG1__BM-001",
+          "episodes": 4,
+          "frames": 2456,
+          "matched": 4,
+          "samples": [
+            {
+              "source_id": 0,
+              "reference_id": 0,
+              "frames": 574,
+              "window": [
+                0,
+                574
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 1,
+              "reference_id": 1,
+              "frames": 848,
+              "window": [
+                0,
+                848
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 2,
+              "reference_id": 2,
+              "frames": 623,
+              "window": [
+                0,
+                623
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 13,
+              "reference_id": 13,
+              "frames": 411,
+              "window": [
+                0,
+                411
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            }
+          ]
+        },
+        {
+          "unit": "AgileX__BM-002",
+          "episodes": 1,
+          "frames": 1963,
+          "matched": 1,
+          "samples": [
+            {
+              "source_id": 122,
+              "reference_id": 122,
+              "frames": 1963,
+              "window": [
+                0,
+                1914
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": false,
+              "reasons": [
+                "confirmed_joint_feedback_zero"
+              ],
+              "difference": {}
+            }
+          ]
+        },
+        {
+          "unit": "AgiBotG1__BM-048",
+          "episodes": 5,
+          "frames": 6484,
+          "matched": 5,
+          "samples": [
+            {
+              "source_id": 0,
+              "reference_id": 0,
+              "frames": 1519,
+              "window": [
+                0,
+                1519
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 1,
+              "reference_id": 1,
+              "frames": 1193,
+              "window": [
+                0,
+                1193
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 2,
+              "reference_id": 2,
+              "frames": 1175,
+              "window": [
+                0,
+                1175
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 42,
+              "reference_id": 42,
+              "frames": 1568,
+              "window": null,
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": false,
+              "reasons": [
+                "confirmed_gripper_dropout"
+              ],
+              "difference": {}
+            },
+            {
+              "source_id": 45,
+              "reference_id": 45,
+              "frames": 1029,
+              "window": [
+                0,
+                1029
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            }
+          ]
+        },
+        {
+          "unit": "AgiBotG1__BM-006",
+          "episodes": 4,
+          "frames": 7886,
+          "matched": 4,
+          "samples": [
+            {
+              "source_id": 0,
+              "reference_id": 0,
+              "frames": 1691,
+              "window": [
+                0,
+                1691
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 1,
+              "reference_id": 1,
+              "frames": 1167,
+              "window": [
+                0,
+                1167
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 2,
+              "reference_id": 2,
+              "frames": 2391,
+              "window": [
+                0,
+                2391
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 65,
+              "reference_id": 65,
+              "frames": 2637,
+              "window": [
+                0,
+                2637
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": false,
+              "reasons": [
+                "reviewed_gripper_feedback_mismatch"
+              ],
+              "difference": {}
+            }
+          ]
+        }
+      ]
+    },
+    "robocoin": {
+      "counts": {
+        "episodes": 10,
+        "frames": 5706,
+        "matched": 8,
+        "trainable": 8,
+        "rgb_pairs": 90,
+        "subtasks": 21
+      },
+      "units": [
+        {
+          "unit": "AI2_Alphabot_2_pour_liquid",
+          "episodes": 2,
+          "frames": 1557,
+          "matched": 2,
+          "samples": [
+            {
+              "source_id": 0,
+              "reference_id": 0,
+              "frames": 699,
+              "window": [
+                83,
+                699
+              ],
+              "rgb_pairs": 9,
+              "roboatom_segments": 0,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 1,
+              "reference_id": 1,
+              "frames": 858,
+              "window": [
+                62,
+                858
+              ],
+              "rgb_pairs": 9,
+              "roboatom_segments": 0,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            }
+          ]
+        },
+        {
+          "unit": "AgiBot-g1_box_storage_tool",
+          "episodes": 2,
+          "frames": 744,
+          "matched": 2,
+          "samples": [
+            {
+              "source_id": 0,
+              "reference_id": 0,
+              "frames": 345,
+              "window": [
+                37,
+                345
+              ],
+              "rgb_pairs": 9,
+              "roboatom_segments": 3,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 4,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 1,
+              "reference_id": 1,
+              "frames": 399,
+              "window": [
+                0,
+                369
+              ],
+              "rgb_pairs": 9,
+              "roboatom_segments": 2,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 3,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            }
+          ]
+        },
+        {
+          "unit": "Agilex_Cobot_Magic_erase_board_right",
+          "episodes": 2,
+          "frames": 1138,
+          "matched": 2,
+          "samples": [
+            {
+              "source_id": 0,
+              "reference_id": 0,
+              "frames": 644,
+              "window": [
+                22,
+                609
+              ],
+              "rgb_pairs": 9,
+              "roboatom_segments": 0,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 5,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 1,
+              "reference_id": 1,
+              "frames": 494,
+              "window": [
+                0,
+                494
+              ],
+              "rgb_pairs": 9,
+              "roboatom_segments": 0,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 5,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            }
+          ]
+        },
+        {
+          "unit": "leju_robot_pass_the_cleaner_e",
+          "episodes": 2,
+          "frames": 989,
+          "matched": 2,
+          "samples": [
+            {
+              "source_id": 0,
+              "reference_id": 0,
+              "frames": 742,
+              "window": [
+                0,
+                742
+              ],
+              "rgb_pairs": 9,
+              "roboatom_segments": 0,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 2,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            },
+            {
+              "source_id": 1,
+              "reference_id": 1,
+              "frames": 247,
+              "window": [
+                0,
+                247
+              ],
+              "rgb_pairs": 9,
+              "roboatom_segments": 0,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 2,
+              "trainable": true,
+              "reasons": [],
+              "difference": {}
+            }
+          ]
+        },
+        {
+          "unit": "AI2_Alphabot_2_brush_egg_wash",
+          "episodes": 2,
+          "frames": 1278,
+          "matched": 0,
+          "samples": [
+            {
+              "source_id": 0,
+              "reference_id": 0,
+              "frames": 623,
+              "window": [
+                0,
+                602
+              ],
+              "rgb_pairs": 9,
+              "roboatom_segments": 0,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": false,
+              "reasons": [
+                "unverified_representation"
+              ],
+              "difference": {
+                "mask_action": {
+                  "values": 56,
+                  "max_abs": 1.0,
+                  "slots": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    21,
+                    22,
+                    23,
+                    28,
+                    29,
+                    42,
+                    43,
+                    44,
+                    45,
+                    46,
+                    47
+                  ],
+                  "first_frame": 601,
+                  "frames": [
+                    601,
+                    622
+                  ],
+                  "only_successor_boundaries": true
+                }
+              }
+            },
+            {
+              "source_id": 1,
+              "reference_id": 1,
+              "frames": 655,
+              "window": [
+                21,
+                655
+              ],
+              "rgb_pairs": 9,
+              "roboatom_segments": 0,
+              "source_alignment_columns": [],
+              "max_rgb_mae": 0.0,
+              "subtasks": 0,
+              "trainable": false,
+              "reasons": [
+                "unverified_representation"
+              ],
+              "difference": {
+                "mask_action": {
+                  "values": 56,
+                  "max_abs": 1.0,
+                  "slots": [
+                    0,
+                    1,
+                    2,
+                    3,
+                    4,
+                    5,
+                    6,
+                    7,
+                    8,
+                    9,
+                    10,
+                    11,
+                    12,
+                    13,
+                    14,
+                    15,
+                    16,
+                    21,
+                    22,
+                    23,
+                    28,
+                    29,
+                    42,
+                    43,
+                    44,
+                    45,
+                    46,
+                    47
+                  ],
+                  "first_frame": 20,
+                  "frames": [
+                    20,
+                    654
+                  ],
+                  "only_successor_boundaries": true
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "abc": {
+      "counts": {
+        "episodes": 3,
+        "frames": 4648,
+        "matched": 0,
+        "trainable": 2,
+        "rgb_pairs": 27,
+        "subtasks": 30
+      },
+      "units": [
+        {
+          "unit": "train--clip_the_socks_to_the_hanger--640x480-640x480-640x480",
+          "episodes": 2,
+          "frames": 4108,
+          "matched": 0,
+          "samples": [
+            {
+              "source_id": "episode_09c5271a-76b2-4c7e-9314-3f5d9929cc9d",
+              "reference_id": 11,
+              "frames": 1227,
+              "window": [
+                0,
+                1227
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [
+                "source.head_frame",
+                "source.head_timestamp_ns",
+                "source.left_wrist_frame",
+                "source.left_wrist_timestamp_ns",
+                "source.right_wrist_frame",
+                "source.right_wrist_timestamp_ns",
+                "source.left_arm_state_timestamp_ns",
+                "source.left_ee_state_timestamp_ns",
+                "source.left_arm_action_timestamp_ns",
+                "source.left_ee_action_timestamp_ns",
+                "source.right_arm_state_timestamp_ns",
+                "source.right_ee_state_timestamp_ns",
+                "source.right_arm_action_timestamp_ns",
+                "source.right_ee_action_timestamp_ns"
+              ],
+              "max_rgb_mae": 1.9758018663194445,
+              "subtasks": 11,
+              "trainable": true,
+              "reasons": [],
+              "difference": {
+                "camera_rgb": [
+                  [
+                    "observation.images.right_wrist",
+                    0
+                  ],
+                  [
+                    "observation.images.right_wrist",
+                    613
+                  ],
+                  [
+                    "observation.images.right_wrist",
+                    1226
+                  ],
+                  [
+                    "observation.images.head",
+                    0
+                  ],
+                  [
+                    "observation.images.head",
+                    613
+                  ],
+                  [
+                    "observation.images.head",
+                    1226
+                  ],
+                  [
+                    "observation.images.left_wrist",
+                    0
+                  ],
+                  [
+                    "observation.images.left_wrist",
+                    613
+                  ],
+                  [
+                    "observation.images.left_wrist",
+                    1226
+                  ]
+                ]
+              }
+            },
+            {
+              "source_id": "episode_0447115d-4215-4106-a539-6715b789b691",
+              "reference_id": 3,
+              "frames": 2881,
+              "window": [
+                0,
+                0
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [
+                "source.head_frame",
+                "source.head_timestamp_ns",
+                "source.left_wrist_frame",
+                "source.left_wrist_timestamp_ns",
+                "source.right_wrist_frame",
+                "source.right_wrist_timestamp_ns",
+                "source.left_arm_state_timestamp_ns",
+                "source.left_ee_state_timestamp_ns",
+                "source.left_arm_action_timestamp_ns",
+                "source.left_ee_action_timestamp_ns",
+                "source.right_arm_state_timestamp_ns",
+                "source.right_ee_state_timestamp_ns",
+                "source.right_arm_action_timestamp_ns",
+                "source.right_ee_action_timestamp_ns"
+              ],
+              "max_rgb_mae": 2.061137152777778,
+              "subtasks": 19,
+              "trainable": false,
+              "reasons": [
+                "subtask_needs_review"
+              ],
+              "difference": {
+                "camera_rgb": [
+                  [
+                    "observation.images.right_wrist",
+                    0
+                  ],
+                  [
+                    "observation.images.right_wrist",
+                    1440
+                  ],
+                  [
+                    "observation.images.right_wrist",
+                    2880
+                  ],
+                  [
+                    "observation.images.head",
+                    0
+                  ],
+                  [
+                    "observation.images.head",
+                    1440
+                  ],
+                  [
+                    "observation.images.head",
+                    2880
+                  ],
+                  [
+                    "observation.images.left_wrist",
+                    0
+                  ],
+                  [
+                    "observation.images.left_wrist",
+                    1440
+                  ],
+                  [
+                    "observation.images.left_wrist",
+                    2880
+                  ]
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "unit": "train--build_the_wood_block_tower--640x480-640x480-640x480",
+          "episodes": 1,
+          "frames": 540,
+          "matched": 0,
+          "samples": [
+            {
+              "source_id": "episode_3be4f09b-685a-4c59-8af8-8d51ab184e7e",
+              "reference_id": 87,
+              "frames": 540,
+              "window": [
+                0,
+                540
+              ],
+              "rgb_pairs": 9,
+              "source_alignment_columns": [
+                "source.head_frame",
+                "source.head_timestamp_ns",
+                "source.left_wrist_frame",
+                "source.left_wrist_timestamp_ns",
+                "source.right_wrist_frame",
+                "source.right_wrist_timestamp_ns",
+                "source.left_arm_state_timestamp_ns",
+                "source.left_ee_state_timestamp_ns",
+                "source.left_arm_action_timestamp_ns",
+                "source.left_ee_action_timestamp_ns",
+                "source.right_arm_state_timestamp_ns",
+                "source.right_ee_state_timestamp_ns",
+                "source.right_arm_action_timestamp_ns",
+                "source.right_ee_action_timestamp_ns"
+              ],
+              "max_rgb_mae": 1.0791851128472223,
+              "subtasks": 0,
+              "trainable": true,
+              "reasons": [],
+              "difference": {
+                "state_unified": {
+                  "values": 1,
+                  "max_abs": 0.0001811981201171875,
+                  "slots": [
+                    29
+                  ],
+                  "first_frame": 14
+                },
+                "camera_rgb": [
+                  [
+                    "observation.images.head",
+                    0
+                  ],
+                  [
+                    "observation.images.head",
+                    270
+                  ],
+                  [
+                    "observation.images.head",
+                    539
+                  ],
+                  [
+                    "observation.images.right_wrist",
+                    0
+                  ],
+                  [
+                    "observation.images.right_wrist",
+                    270
+                  ],
+                  [
+                    "observation.images.right_wrist",
+                    539
+                  ],
+                  [
+                    "observation.images.left_wrist",
+                    0
+                  ],
+                  [
+                    "observation.images.left_wrist",
+                    270
+                  ],
+                  [
+                    "observation.images.left_wrist",
+                    539
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "abc_same_machine_old_vs_new_media": [
+    {
+      "source": "episode_3be4f09b-685a-4c59-8af8-8d51ab184e7e",
+      "role": "head",
+      "same": true,
+      "old_sha256": "c03f10c662c1c6cdd32fcabddb0d2540c183c6baedb2834c28f763e0b82d5d09",
+      "new_sha256": "c03f10c662c1c6cdd32fcabddb0d2540c183c6baedb2834c28f763e0b82d5d09"
+    },
+    {
+      "source": "episode_3be4f09b-685a-4c59-8af8-8d51ab184e7e",
+      "role": "left_wrist",
+      "same": true,
+      "old_sha256": "1c86eb0911906ddc37bfbe58a111f9a7a290d994f198585747782f5b35e4aac3",
+      "new_sha256": "1c86eb0911906ddc37bfbe58a111f9a7a290d994f198585747782f5b35e4aac3"
+    },
+    {
+      "source": "episode_3be4f09b-685a-4c59-8af8-8d51ab184e7e",
+      "role": "right_wrist",
+      "same": true,
+      "old_sha256": "db190e693302cbbfa68b40c4b8a2674f19e130e47a7b50ad583ee774e964d83e",
+      "new_sha256": "db190e693302cbbfa68b40c4b8a2674f19e130e47a7b50ad583ee774e964d83e"
+    },
+    {
+      "source": "episode_09c5271a-76b2-4c7e-9314-3f5d9929cc9d",
+      "role": "head",
+      "same": true,
+      "old_sha256": "3fc087d1762553171b3988b3eb7c821ef8d9bc389bf32c38d78f4ac82f17200c",
+      "new_sha256": "3fc087d1762553171b3988b3eb7c821ef8d9bc389bf32c38d78f4ac82f17200c"
+    },
+    {
+      "source": "episode_09c5271a-76b2-4c7e-9314-3f5d9929cc9d",
+      "role": "left_wrist",
+      "same": true,
+      "old_sha256": "d70f7b9a6536e0f9068d6982acbca062302981b4369e56f269d1256203a06706",
+      "new_sha256": "d70f7b9a6536e0f9068d6982acbca062302981b4369e56f269d1256203a06706"
+    },
+    {
+      "source": "episode_09c5271a-76b2-4c7e-9314-3f5d9929cc9d",
+      "role": "right_wrist",
+      "same": true,
+      "old_sha256": "1e8fa093787ad809992c15a5c4b1ed6fe51cf3059c2b46919da8a9d253db9543",
+      "new_sha256": "1e8fa093787ad809992c15a5c4b1ed6fe51cf3059c2b46919da8a9d253db9543"
+    },
+    {
+      "source": "episode_0447115d-4215-4106-a539-6715b789b691",
+      "role": "head",
+      "same": true,
+      "old_sha256": "fc38252d7bb4b1fe896fb0d03be6ecd86b1fb44a2a925b23714dd9522a7cae04",
+      "new_sha256": "fc38252d7bb4b1fe896fb0d03be6ecd86b1fb44a2a925b23714dd9522a7cae04"
+    },
+    {
+      "source": "episode_0447115d-4215-4106-a539-6715b789b691",
+      "role": "left_wrist",
+      "same": true,
+      "old_sha256": "f46511f298ed6265293e4c819968c9cfe8f998155c2d7f6fc5fc69220b06235a",
+      "new_sha256": "f46511f298ed6265293e4c819968c9cfe8f998155c2d7f6fc5fc69220b06235a"
+    },
+    {
+      "source": "episode_0447115d-4215-4106-a539-6715b789b691",
+      "role": "right_wrist",
+      "same": true,
+      "old_sha256": "b0132d7a81054a52ac4b74be72d9166214d736dc71f1fcbbd433208946778b68",
+      "new_sha256": "b0132d7a81054a52ac4b74be72d9166214d736dc71f1fcbbd433208946778b68"
+    }
+  ],
+  "specialist_rechecks": [
+    {
+      "task": "AgiBotG1__BM-006",
+      "source_id": 0,
+      "reasons": [],
+      "events": []
+    },
+    {
+      "task": "AgiBotG1__BM-006",
+      "source_id": 1,
+      "reasons": [],
+      "events": []
+    },
+    {
+      "task": "AgiBotG1__BM-006",
+      "source_id": 2,
+      "reasons": [],
+      "events": []
+    },
+    {
+      "task": "AgiBotG1__BM-006",
+      "source_id": 65,
+      "reasons": [
+        "reviewed_gripper_feedback_mismatch"
+      ],
+      "events": [
+        [
+          "left",
+          1180,
+          1182
+        ]
+      ]
+    },
+    {
+      "task": "AI2_Alphabot_2_brush_egg_wash",
+      "source_id": 0,
+      "reasons": [
+        "unverified_representation"
+      ],
+      "events": null
+    },
+    {
+      "task": "AI2_Alphabot_2_brush_egg_wash",
+      "source_id": 1,
+      "reasons": [
+        "unverified_representation"
+      ],
+      "events": null
+    },
+    {
+      "task": "clip_the_socks_to_the_hanger",
+      "source_id": "episode_09c5271a-76b2-4c7e-9314-3f5d9929cc9d",
+      "fk_parity": true
+    },
+    {
+      "task": "clip_the_socks_to_the_hanger",
+      "source_id": "episode_0447115d-4215-4106-a539-6715b789b691",
+      "fk_parity": true
+    },
+    {
+      "task": "build_the_wood_block_tower",
+      "source_id": "episode_3be4f09b-685a-4c59-8af8-8d51ab184e7e",
+      "fk_parity": true
+    }
+  ]
+}

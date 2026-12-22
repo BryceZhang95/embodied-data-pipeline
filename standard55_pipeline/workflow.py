@@ -13,6 +13,7 @@ from release.build import build
 from release.version import bind, run_identity
 from .engine import load_adapter, process_task
 from .ingest import acquire
+from .selection import adapter_path, episode_ids
 from .runner import schedule, scheduler_lock, validate_tasks
 
 
@@ -27,6 +28,7 @@ class Workflow:
     publish: str | None
     video_workers: int
     run_id: str
+    episodes: tuple | None
 
     def __call__(self, task):
         unit = self.dataset / "standard_v3" / task
@@ -44,7 +46,9 @@ class Workflow:
             )
         if (stage / task).is_symlink():
             raise FileExistsError(f"Staging path cannot be a symlink: {stage / task}")
-        process_task(self.adapter, source, stage, task, self.video_workers, qc=self.qc)
+        process_task(
+            self.adapter, source, stage, task, self.video_workers, qc=self.qc, subset=self.episodes
+        )
         receipt = json.loads((stage / task / "PROCESS_COMPLETE.json").read_bytes())
         if receipt.get("task") != task or receipt.get("pipeline") != json.loads(
             (stage / ".pipeline-run.json").read_bytes()
@@ -57,6 +61,9 @@ class Workflow:
 
         # Only our private task directories are disposable. Source datasets are read-only.
         shutil.rmtree(stage / task)
+        media = stage / ".media" / task
+        if media.is_dir() and not media.is_symlink():
+            shutil.rmtree(media)
         if self.remote:
             shutil.rmtree(self.source / task)
         if self.publish:
@@ -88,6 +95,7 @@ def run(
     source=None,
     remote=None,
     tasks=None,
+    episodes=None,
     manifest=None,
     source_revision=None,
     profile=None,
@@ -99,13 +107,21 @@ def run(
     """Run a local directory or a remote source. No registration or upload by default."""
     if bool(source) == bool(remote):
         raise ValueError("Choose one local source or remote source")
-    adapter, dataset = Path(adapter).resolve(), Path(dataset).absolute()
+    adapter, dataset = adapter_path(adapter), Path(dataset).absolute()
+    episodes = episode_ids(episodes)
+    if episodes and (remote or not tasks or len(tasks) != 1):
+        raise ValueError("Sampling requires --source and exactly one --task")
+    if episodes and publish:
+        raise ValueError(
+            "Samples cannot be published. Remove --publish or use a separate full run."
+        )
     profile = Path(profile).resolve() if profile else None
     control = dataset / ".pipeline"
     for path in (
         control,
         control / "downloads",
         control / "stage",
+        control / "stage" / ".media",
         control / "errors",
         dataset / "standard_v3",
     ):
@@ -118,6 +134,8 @@ def run(
         for out in (control, dataset / "standard_v3"):
             if out.resolve().is_relative_to(source) or source.is_relative_to(out.resolve()):
                 raise ValueError("Source must be separate from work and standard_v3 directories")
+    if not adapter.is_file():
+        raise ValueError(f"Adapter not found: {adapter}. Use a built-in name or a .py file.")
     plugin = load_adapter(adapter)
     if not callable(getattr(plugin, "open_task", None)):
         raise ValueError("Adapter must define open_task(path)")
@@ -146,15 +164,18 @@ def run(
     stage.mkdir(exist_ok=True)
     with scheduler_lock(control):
         identity = run_identity(adapter, source, source_revision)
+        if hasattr(plugin, "auxiliary_source"):
+            identity["auxiliary_source"] = plugin.auxiliary_source()
         identity.update(
             episode_qc=qc,
+            episode_subset=list(episodes) if episodes else None,
             profile_sha256=digest(profile) if profile else None,
             remote_sha256=hashlib.sha256(remote.encode()).hexdigest() if remote else None,
         )
         bind(stage, identity)
         run_id = hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
         worker = Workflow(
-            adapter, source, remote, dataset, profile, qc, publish, video_workers, run_id
+            adapter, source, remote, dataset, profile, qc, publish, video_workers, run_id, episodes
         )
         schedule(names, worker, jobs, errors)
 
@@ -162,7 +183,10 @@ def run(
 def add_command(commands):
     cli = commands.add_parser("run", help="convert local or remote tasks to standard_v3")
     cli.add_argument(
-        "--adapter", required=True, type=Path, help="Python file implementing open_task(path)"
+        "--adapter",
+        required=True,
+        type=Path,
+        help="Built-in name (yam, agibot, gm100, robocoin, abc, interndata_a1) or a Python file",
     )
     cli.add_argument("--dataset", required=True, type=Path, help="output parent of standard_v3")
     origin = cli.add_mutually_exclusive_group(required=True)
@@ -174,6 +198,7 @@ def add_command(commands):
     )
     select.add_argument("--manifest", type=Path, help="JSON array of task names")
     cli.add_argument("--profile", type=Path, help="explicit JSON profile instead of Task.profile")
+    cli.add_argument("--episodes", help="Only these source IDs, e.g. 0,3,9 (one local task)")
     cli.add_argument("--source-revision", help="immutable input snapshot ID for safe resumption")
     cli.add_argument(
         "--qc", action="store_true", help="compute episode quality and training admission"

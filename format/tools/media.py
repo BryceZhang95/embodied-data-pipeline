@@ -81,7 +81,8 @@ def _concat_group(items, destination, key, file_index):
                 tb = stream.time_base
                 if output is None:
                     output = av.open(str(temporary), "w", format="mp4")
-                    target = output.add_stream_from_template(stream)
+                    # libdav1d is a decoder. AV1 stream copy must not look it up as an encoder.
+                    target = output.add_stream_from_template(stream, opaque=True)
                     target.time_base = tb
                 first_pts, count, end, first_key = None, 0, None, None
                 for packet in source.demux(stream):

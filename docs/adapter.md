@@ -70,12 +70,41 @@ python pipeline.py run --adapter /code/mine.py --remote org/dataset --manifest t
 - 本地成功后清理该任务的私有下载与暂存，不删除本地输入。上传失败仍保留成品，重试时对存量成品独立深检后续传，可能重新解码。首次随转换发布复用同一次验收。
 - 使用不可变的源快照并显式传 `--source-revision`。流水线不扫描全部源文件来识别同路径内容变化。版本、源、适配器、语义声明或 QC 模式变化时，使用新输出根目录，避免复用旧结果。不要将工作目录放在 Git 检出里。
 
-## 可以参考的真实适配器
+## 复现已有库，先挑几集
 
-| 数据集 | 参考范围 |
-|---|---|
-| [InternData-A1](../standard55_pipeline/adapters/interndata_a1.py) | 解包后以本体目录为 `--source`，按任务读。单臂用左槽，保留原始数值列。未接入历史人工确认的仿真专项排除表，训练保持待准入 |
-| [ABC](../standard55_pipeline/adapters/abc_mcap.py) · [YAM](../standard55_pipeline/adapters/yam.py) | MCAP 多时钟与流式视频、分片和运动学。需要各自资料和匹配的 [profile](../examples/profiles/)，注意源 ID 和 split |
-| [AgiBot](../standard55_pipeline/adapters/agibot.py) | 旧版 v0 数据、夹爪和手腕逐字段动作来源。依赖既有清单和审核证据，使用时还需提供匹配的 profile |
+**先确定输入层级。** 下表的六个入口都提供了 `Task.profile`，通常无需手写 `--profile`。已发布成品用[只读验收](audit.md)，此处需要源文件。抽样输出请放到全新的独立目录。
 
-RoboCOIN、GM100 的历史处理记录在[复盘](retrospective.md)，目前没有等价的全流程新适配器。已有成品先做[只读验收](audit.md)。旧作业继续使用[分阶段入口](onboarding.md)。
+| `--adapter` | `--source` 与 `--task` 的组合 | 核心处理和限制 |
+|---|---|---|
+| [robocoin](../standard55_pipeline/adapters/robocoin.py) | 原始 v2.1 子库的上级目录，任务如 `AI2_Alphabot_2_pour_liquid`，子库内要有 `sample_manifest.json` 绑定仓库和 revision | 已审相机、SDK 四元数或分 state/action 确认的欧拉角、关节跟随与整集回退、分组补齐、原生子任务。详见[字段映射](../standard55_pipeline/adapters/robocoin_mapping.py) |
+| [gm100](../standard55_pipeline/adapters/gm100.py) | `.work/source_v21` 和 `AgileX__BM-002`。源文件实际位于 `AgileX/BM-002` | AgileX、AgiBotG1、GalaxeaR1Pro 分本体校准夹爪和正运动学。优先读同级 `media_v3` 的 verified.json 与媒体，缺少缓存时读源视频 |
+| [interndata_a1](../standard55_pipeline/adapters/interndata_a1.py) | `…/articulation_tasks/franka` 和 `close_the_washingmachine_left`。保持原有的任务组、本体、任务名三级 | 单臂左槽，四元数转 xyzw。[运动规则](../standard55_pipeline/adapters/intern_motion.py) 仅对原 30 Hz 快照使用 |
+| [abc](../standard55_pipeline/adapters/abc.py) | `…/<revision>/data/train` 和任务名，或清单的父目录与清单文件名 | MCAP 主时钟、各臂基座 FK、连续对齐窗口和切断标注检查。安装 `mcap mcap-protobuf-support imageio-ffmpeg`。分开不同 split 和相机规格。旧 `abc_mcap` 只负责读取 |
+| [agibot](../standard55_pipeline/adapters/agibot.py) | processed-v0 根目录和 `task_352`，可有原始 `canonical_55d` 层 | 使用 v0 夹爪本体清单、相机审核和腕部证据。关节下一帧实测，夹爪当前命令，保留逐帧子任务 |
+| [yam](../standard55_pipeline/adapters/yam.py) | `…/source` 和 `yam`，同级 `…/receipts/objects.json` | 设置 `YAM_REFERENCE_DIR` 指向原 `ai2_yam.urdf` 和 `hf_episodes.parquet` 所在目录。按上游全局集号定位跨分片数据，读取前校验参考文件摘要 |
+
+### RoboCOIN 的两份标注
+
+主标注由源文件 `subtask_annotation` 和 `annotations/subtask_annotations.jsonl` 还原。复现第二份标注时，把 `ROBOCOIN_ANNOTATIONS_DIR` 指向已有的 `production_v21/annotations` 目录，文件名为 `<子库>.json`。也可以提供单库的 `annotations/roboatom.json`。输入是已对齐的索引，含 `current`、`historical`、`holds` 三组。仅写出当前版本且不在暂缓名单的记录，核对来源、版本、集号、帧数和区间。用原始观测帧号保存在 `meta/annotations/roboatom.jsonl`，不覆盖主词表。缺少附件时 QC 明示 `not_supplied`。同一路径更新附件时请更换 `--source-revision` 和输出目录。
+
+### 一次抽样与对照
+
+在仓库根目录使用以下示例。先给 `GMROOT` 指定已有 GM100 根目录，保留其中的 `.work`、`control` 和 `standard_v3`。输出写入临时目录。
+
+```bash
+sample=$(mktemp -d)
+python pipeline.py run --adapter gm100 --source "$GMROOT/.work/source_v21" \
+  --task AgileX__BM-002 --episodes 122 --dataset "$sample" --qc --jobs 1
+python scripts/compare_samples.py "$sample/standard_v3/AgileX__BM-002" \
+  "$GMROOT/standard_v3/AgileX__BM-002" \
+  --ledger "$GMROOT/control/handoff-v1/human-reviewed/meta/episodes.parquet"
+```
+
+预期这集依然被 `confirmed_joint_feedback_zero` 排除。**成功复现排除也算匹配**。查看 JSON 的 `matched` 和 `samples[].difference`。任一逐值差异都会以非零状态退出。原库已有 `episode-qc.jsonl` 时省略 `--ledger`，RoboCOIN 需要原始 `episode_qc_export/build/episodes.parquet`，路径要与表内的 `lerobot_path` 一致。
+
+- `--episodes` 只支持一个本地任务。传**原始整数集号**，用逗号分隔。ABC 用清单位置或按目录名排序后的位置，从 0 开始。历史 ABC 清单最少包含 `source`（revision 目录）、`split` 和 `episodes`（相对该目录的 MCAP 路径列表）。结果以 UUID 对比，忽略旧清单里媒体输出路径。
+- 新适配器要支持抽样，请实现 `open_task(path, subset=None)`。收到集合后先限定读取范围，保留原集号与顺序，返回的 `Task.lengths` 必须与请求完全相同。公共层连续编号并保留 `source_episode_id`。缺少抽样支持会提前报错。共享视频或 Parquet 分片可能包含相邻集，质检只提交选中集。
+- 变更抽样清单需更换输出目录。抽样禁止 `--publish`。GM100 的 G1 若缺少稳定开度依据，RoboCOIN 若缺少同任务对照，单集判定可能与整库不同。需要时在同一次抽样里补选几集同任务的参考动作。
+- 质检的 `Episode.training_window` 使用左闭右开帧号。默认检查整集 mask。只有明确支持连续区间恢复时才使用 `masks_in_window=True`，同时检查区间内源与成品 mask，区间外异常另存。运动专项检查可提供 `motion_check(lo, hi)` 返回证据和附加排除原因，不能撤销完整性错误。
+
+[真实样本回归与已知差异](six-dataset-regression.md) · [历史处理记录](retrospective.md)

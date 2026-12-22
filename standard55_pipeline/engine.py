@@ -22,6 +22,7 @@ from format.tools.language import Vocabulary, encode_segments
 from format.tools.video_evidence import digest, save_axis, source_stamp
 from .video_cache import measure
 from .quality import assess, replay_masks
+from .selection import open_selected
 
 
 def dump(path, value):
@@ -212,6 +213,7 @@ def write_task(plan, task, work, dest, video_workers, first_index=0, *, video_ca
     sub_vocab = Vocabulary()
     seen = set()
     rows = []
+    mask_windows = {}
     writer = None
     shard = None
     offset = first_index
@@ -258,6 +260,15 @@ def write_task(plan, task, work, dest, video_workers, first_index=0, *, video_ca
                     # training windows. Never invent a pass or a full window.
                     index = dict(episode_index=eid, views=list(views.values()))
                 t = ep.published
+                if qc and ep.masks_in_window:
+                    mask_windows[eid]=record['qc_results']['integrity']['result']['physical_window']
+                    # Masks describe available dimensions. Eligibility describes
+                    # the one contiguous interval accepted by the adapter.
+                    lo,hi=index["window"]
+                    valid=np.zeros(len(t),dtype=bool)
+                    valid[lo:hi]=True
+                    row["qc_active_window"]=[lo,hi]
+                    t=t.append_column("qc_sample_valid",pa.array(valid))
                 language = ep.language_record
                 if language is None:
                     raise ValueError(f"episode {eid}: adapter must declare action_config, including [] when absent")
@@ -314,12 +325,16 @@ def write_task(plan, task, work, dest, video_workers, first_index=0, *, video_ca
     path.parent.mkdir(parents=True)
     pq.write_table(pa.Table.from_pylist(rows), path)
     sub_vocab.write(meta / "subtasks.parquet", "subtask")
+    if mask_windows:
+        if len(mask_windows)!=len(rows):
+            raise ValueError("Inconsistent mask scope within one task")
+        info["features"]={**info["features"],"qc_sample_valid":dict(dtype="bool",shape=[1],names=None)}
     info["features"] = {**info["features"], **{name: dict(dtype=dtype, shape=[1], names=None)
                         for name,dtype in (("subtask_index","int64"),("mask_language","bool"))}}
     info["total_frames"] = offset - first_index
     dump(meta / "info.json", info)
     replay_start = time.monotonic()
-    checks = replay_masks(work, out, len(rows)) if qc else {}
+    checks = replay_masks(work, out, len(rows),windows=mask_windows) if qc else {}
     if plan.profile is not None:
         dump(work / "profile.json", plan.profile)
     dump(work / "PROCESS_COMPLETE.json", dict(task=task, episodes=len(rows), frames=offset - first_index,
@@ -331,25 +346,27 @@ def write_task(plan, task, work, dest, video_workers, first_index=0, *, video_ca
                     disk_replay_s=time.monotonic()-replay_start)
 
 
-def process_task(adapter, source, output, task, video_workers, *, qc=True):
+def process_task(adapter, source, output, task, video_workers, *, qc=True, subset=None):
     # File-backed inventories are immutable. Coordinate priority and regular
     # workers on this host before either can touch the unit's video cache.
     item = source / task
     if item.is_file():
         with item.open("rb") as handle:
             fcntl.flock(handle, fcntl.LOCK_EX)
-            return _publish_task(adapter, source, output, task, video_workers, qc=qc)
-    return _publish_task(adapter, source, output, task, video_workers, qc=qc)
+            return _publish_task(adapter, source, output, task, video_workers, qc=qc, subset=subset)
+    return _publish_task(adapter, source, output, task, video_workers, qc=qc, subset=subset)
 
 
-def _publish_task(adapter, source, output, task, video_workers, *, qc=True):
+def _publish_task(adapter, source, output, task, video_workers, *, qc=True, subset=None):
     dest = output / task
     if (dest / "PROCESS_COMPLETE.json").is_file():
         return
     if dest.exists():
         raise FileExistsError(f"Uncommitted destination: {dest}")
+    if (output/".media").is_symlink() or (output/".media"/task).is_symlink():
+        raise FileExistsError("Media cache cannot be a symlink")
     started = time.time()
-    plan = load_adapter(adapter).open_task(source / task)
+    plan = open_selected(load_adapter(adapter), source / task, subset,output/".media"/task)
     work = Path(tempfile.mkdtemp(dir=output, prefix="." + task + "-"))
     try:
         timings = write_task(plan, task, work, dest, video_workers,
@@ -362,7 +379,7 @@ def _publish_task(adapter, source, output, task, video_workers, *, qc=True):
             dump(receipt,record)
         work.rename(dest)
         if timings is not None:
-            print("ABC_STAGE " + json.dumps(dict(task=task, start=started, end=time.time(), **timings)), flush=True)
+            print("TASK_STAGE " + json.dumps(dict(task=task, start=started, end=time.time(), **timings)), flush=True)
     finally:
         if work.exists():
             shutil.rmtree(work)

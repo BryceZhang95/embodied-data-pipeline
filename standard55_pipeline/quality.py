@@ -13,6 +13,7 @@ qc_dir = Path(__file__).resolve().parents[1] / "tools/dataset_handoff/quality-co
 sys.path.insert(0, str(qc_dir))
 from methods.episode_masks import apply_gate, check_episode_masks, scan_root
 from methods.qc_baseline.baseline import inspect
+from methods import rotation_spikes as rotation_spikes
 from methods.rotation_spikes import column_array, rotations, spikes
 from methods.validation import check_target
 from methods.window_and_scores import consistency, smooth, trim
@@ -70,7 +71,9 @@ def assess(ep, info, views, final_root):
     slots = np.zeros(55, dtype=bool)
     slots[list(ep.next_slots)] = True
     derived = bool(slots.any())
-    lo, hi = map(int, trim(x, xs, y, ys, derived, fps))
+    lo, hi = map(int, ep.training_window or trim(x, xs, y, ys, derived, fps))
+    if not 0 <= lo < hi - 1 < n:
+        raise ValueError(f"Invalid training window {(lo, hi)} for {n} observations")
     target = check_target(x, y, xs, ys, lo, hi, slots)
     following = consistency(native_s, native_a, sm, am, "source_native", np.ones(len(sm), bool))
     kin = inspect(
@@ -94,22 +97,46 @@ def assess(ep, info, views, final_root):
             )
     mask_evidence = {"source_episode_masks": source_masks}
     source_ok = source_masks["ok"]
-    if ep.source_mask_window is not None:
+    if ep.masks_in_window:
+        if ep.training_window is None:
+            raise ValueError("Windowed masks need an explicit training window")
+        left, right = ep.source_start + lo, ep.source_start + hi
+        effective = check_episode_masks(rs[left:right], ra[left:right])
+        source_ok = effective["ok"]
+        mask_evidence.update(
+            physical_window=[lo, hi],
+            source_mask_gate=dict(
+                status=("warning_outside_window" if not source_masks["ok"] else "passed")
+                if source_ok
+                else "failed_in_window",
+                effective_masks=effective,
+                source_window=[left, right],
+            ),
+        )
+    elif ep.source_mask_window is not None:
         gate = source_mask_gate(ep, rs, ra, source_masks)
         mask_evidence["source_mask_gate"] = gate
         source_ok = gate["effective_masks"]["ok"]
     reasons, bad = decide(
-        ep, views=views, target=target, source_ok=source_ok, state_mask=xs,
-        action_mask=ys, wrist=wrist, next_slots=slots,
+        ep,
+        views=views,
+        target=target,
+        source_ok=source_ok,
+        state_mask=xs[lo:hi] if ep.masks_in_window else xs,
+        action_mask=ys[lo:hi] if ep.masks_in_window else ys,
+        wrist=wrist,
+        next_slots=slots,
     )
     action_status = ep.action_status or ("derived_validated" if derived else "review")
     qc = dict(
-        integrity=check(
-            "checked", source_frames=len(sm), views=views, **mask_evidence
-        ),
+        integrity=check("checked", source_frames=len(sm), views=views, **mask_evidence),
         camera=ep.camera,
         window=check(
-            "checked", training_window=[lo, hi], original_frames=len(sm), published_frames=n, fps=fps
+            "checked",
+            training_window=[lo, hi],
+            original_frames=len(sm),
+            published_frames=n,
+            fps=fps,
         ),
         wrist_pose=check("checked_candidates", source=wrist),
         action_target=check(
@@ -129,11 +156,21 @@ def assess(ep, info, views, final_root):
         effector=ep.effector,
         annotations=ep.annotations,
     )
+    if ep.motion_check is not None:
+        details, extra = ep.motion_check(lo, hi)
+        qc["motion"]["result"]["training_admission"] = details
+        reasons = list(dict.fromkeys([*reasons, *extra]))
+    # Recovered windows are a frame-level admission contract. Retain the measured
+    # interval for diagnostics even when no frame is eligible for training.
+    if ep.masks_in_window and reasons:
+        qc["window"]["result"]["candidate_window"] = [lo, hi]
+        qc["window"]["result"]["training_window"] = [0, 0]
+        lo = hi = 0
     record = dict(
         lerobot_path=str(final_root),
         episode_index=eid,
         is_trainable=not reasons,
-        split=None if reasons else ep.split,
+        split=None if reasons and not ep.keep_source_split else ep.split,
         effector_type=ep.effector_type,
         exclusion_reasons=reasons,
         qc_results=qc,
@@ -144,22 +181,31 @@ def assess(ep, info, views, final_root):
         window=[lo, hi],
         views=list(views.values()),
         kind=ep.action_kind,
-        anchors=hi - lo - 1,
+        anchors=max(0, hi - lo - 1),
     )
+    if ep.action_kind == "unavailable":
+        if not reasons or ys.any():
+            raise ValueError(
+                "Unavailable targets require an exclusion reason and empty action mask"
+            )
+        index.update(window=None, anchors=0)
+        qc["window"]["result"]["training_window"] = None
     return record, index
 
 
-def replay_masks(work, out, count):
+def replay_masks(work, out, count, *, windows=None):
     """Read every output mask from Parquet before a task can receive a completion receipt."""
-    evidence = scan_root(out)
+    first = work / "qc-first-pass.jsonl"
+    evidence = scan_root(out, windows=windows) if windows else scan_root(out)
     raw_failed = source_blocked = outside_only = final_failed = checked = 0
     windowed = False
-    first = work / "qc-first-pass.jsonl"
     with first.open() as src, (work / "episode-qc.jsonl").open("w") as dest:
         for line in src:
             rec = json.loads(line)
             mask = evidence.pop(rec["episode_index"])
             integrity = rec["qc_results"]["integrity"]
+            if "full_episode" in mask:
+                integrity["result"]["full_published_masks"] = mask.pop("full_episode")
             apply_gate(rec, integrity, mask)
             validate(identity(rec), rec)
             checked += 1
@@ -176,8 +222,11 @@ def replay_masks(work, out, count):
     if evidence or checked != count:
         raise ValueError("Incomplete mask replay")
     first.unlink()
-    counts = dict(episode_masks_checked=checked, published_mask_failed=final_failed,
-                  source_mask_failed=source_blocked)
+    counts = dict(
+        episode_masks_checked=checked,
+        published_mask_failed=final_failed,
+        source_mask_failed=source_blocked,
+    )
     if windowed:
         counts.update(source_mask_raw_failed=raw_failed, source_mask_outside_only=outside_only)
     return counts

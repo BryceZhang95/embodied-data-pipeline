@@ -136,12 +136,21 @@ class Stats:
         if a.ndim==1:a=a[:,None]
         good=np.isfinite(a) if mask is None else np.asarray(mask,bool)&np.isfinite(a)
         state=self.data.setdefault(key,[np.zeros(a.shape[1]),np.zeros(a.shape[1]),np.zeros(a.shape[1]),np.full(a.shape[1],np.inf),np.full(a.shape[1],-np.inf)])
-        state[0]+=good.sum(0);state[1]+=np.where(good,a,0).sum(0);state[2]+=np.where(good,a*a,0).sum(0)
+        # Merge centred sums of squares. E[x²] - E[x]² loses precision for a
+        # nearly fixed finger, and can depend on how episodes are batched.
+        count,mean,m2=state[:3]
+        size=good.sum(0)
+        local=np.where(good,a,0).sum(0)/np.maximum(1,size)
+        delta=local-mean
+        weight=size/np.maximum(1,count+size)
+        m2+=np.square(np.where(good,a-local,0)).sum(0)+delta**2*count*weight
+        mean+=delta*weight
+        count+=size
         state[3]=np.minimum(state[3],np.where(good,a,np.inf).min(0));state[4]=np.maximum(state[4],np.where(good,a,-np.inf).max(0))
     def export(self):
         result={}
-        for key,(count,total,sq,lo,hi) in self.data.items():
-            mean=total/np.maximum(count,1);var=np.maximum(0,sq/np.maximum(count,1)-mean*mean)
+        for key,(count,mean,m2,lo,hi) in self.data.items():
+            var=m2/np.maximum(count,1)
             result[key]={'min':np.where(count,lo,0).tolist(),'max':np.where(count,hi,0).tolist(),'mean':mean.tolist(),'std':np.sqrt(var).tolist(),'count':count.astype(int).tolist()}
         return result
 

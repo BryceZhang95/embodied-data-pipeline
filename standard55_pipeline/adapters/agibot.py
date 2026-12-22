@@ -10,6 +10,7 @@ import pyarrow.parquet as pq
 
 from standard55_pipeline import Episode, Task, View, check
 from standard55_pipeline.quality import matrices
+from standard55_pipeline.adapters.profiles import dual_profile
 
 CAMERAS = {"head": "head", "hand_left": "left_wrist", "hand_right": "right_wrist"}
 FIELDS = [
@@ -23,10 +24,10 @@ FIELDS = [
 ]
 
 
-def episodes(src):
+def episodes(src, files=None):
     parts = []
     current = None
-    for path in sorted((src / "data").rglob("*.parquet")):
+    for path in sorted(files or (src / "data").rglob("*.parquet")):
         with pq.ParquetFile(path) as pf:
             for batch in pf.iter_batches(batch_size=4096):
                 table = pa.Table.from_batches([batch])
@@ -69,7 +70,11 @@ def opening(raw):
 
 
 def mapped_episodes(src, metadata, views, inventory, limits, camera, pose_review):
-    for eid, table in episodes(src):
+    files = {src / "data" / f"chunk-{r['data/chunk_index']:03}/file-{r['data/file_index']:03}.parquet"
+             for r in metadata.values()}
+    for eid, table in episodes(src, files):
+        if eid not in metadata:
+            continue
         row = metadata[eid]
         if not np.array_equal(
             table["index"].to_numpy(), np.arange(row["dataset_from_index"], row["dataset_to_index"])
@@ -114,6 +119,15 @@ def mapped_episodes(src, metadata, views, inventory, limits, camera, pose_review
         sources = dict(arm_joints="next_measured", wrist_pose="publisher_command" if use_native else "next_measured",
                        grippers="publisher_command_current_frame", wrist_evidence=decision or {"reason": "same_frame_copy"})
         published = table.slice(0, n)
+        if "subtask_index" in published.column_names:
+            published = published.drop(["subtask_index"])
+        segments = []
+        for segment in row["_language"].get("action_config") or []:
+            start, stop = segment["start_frame"], segment["end_frame"]
+            if not 0 <= start < stop <= len(table):
+                raise ValueError(f"{eid}: invalid native subtask interval")
+            if start < n:
+                segments.append(dict(segment, end_frame=min(n,stop)))
         for key in ("state_unified", "action_unified", "mask_state", "mask_action"):
             published = published.append_column("source." + key, published[key])
         for key, value in [
@@ -136,7 +150,7 @@ def mapped_episodes(src, metadata, views, inventory, limits, camera, pose_review
             effector=check("checked", gripper_slots=[28, 29], supervised=grip_ok,
                            open_fraction=True, actuator_open=35, actuator_closed=120,
                            target_source="publisher_command_current_frame"),
-            language_record={**row["_language"], "action_config": row["_language"].get("action_config") or []},
+            language_record={"action_config": segments},
             annotations=check("source_checked", source="meta/episodes.jsonl"),
             action_evidence=sources,
             action_status="fieldwise_checked",
@@ -146,8 +160,8 @@ def mapped_episodes(src, metadata, views, inventory, limits, camera, pose_review
         )
 
 
-def open_task(path):
-    src = path / "canonical_55d"
+def open_task(path, subset=None):
+    src = path / "canonical_55d" if (path/"canonical_55d").is_dir() else path
     rows = [
         r
         for f in sorted((src / "meta/episodes").rglob("*.parquet"))
@@ -200,11 +214,18 @@ def open_task(path):
         )
     for key in ("state_unified", "action_unified", "mask_state", "mask_action"):
         info["features"]["source." + key] = info["features"][key].copy()
+    info["features"].pop("subtask_index",None)
+    if subset is not None:
+        md = {eid:md[eid] for eid in sorted(subset)}
     views = {eid: cameras(src, row) for eid, row in md.items()}
+    info["robot_type"] = info.get("robot_type") or "agibot_v0"
+    profile = dual_profile("AgiBot", "processed-v0", info["robot_type"],info["fps"],7,
+                           ["v0_left_reference","v0_right_reference"],["v0_left_ee","v0_right_ee"])
     return Task(
         info=info,
         tasks=src / "meta/tasks.parquet",
         lengths={eid: r["length"] for eid, r in md.items()},
         videos=(v.source for group in views.values() for v in group),
         episodes=mapped_episodes(src, md, views, inventory, limits, camera, pose_review),
+        profile=profile,
     )

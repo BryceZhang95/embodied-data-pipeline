@@ -167,6 +167,8 @@ def open_task(src, subset=None):
         if any(type(value) is not int or value < 0 for value in shard):
             raise ValueError(f"{src}: invalid upstream shard indices")
         src = (src.parent / spec["source"]).resolve()
+    if not MODEL.is_file() or not UPSTREAM.is_file():
+        raise FileNotFoundError("Set YAM_REFERENCE_DIR to the folder containing ai2_yam.urdf and hf_episodes.parquet")
     if hashlib.sha256(MODEL.read_bytes()).hexdigest() != MODEL_SHA or hashlib.sha256(UPSTREAM.read_bytes()).hexdigest() != UPSTREAM_SHA:
         raise ValueError("YAM reference artifact digest mismatch")
     receipts = src.parent.parent / "receipts"
@@ -175,7 +177,7 @@ def open_task(src, subset=None):
     def ready(path):
         size = sizes[path.relative_to(src).as_posix()]
         while not path.is_file() or path.stat().st_size != size:
-            if (receipts / "DOWNLOAD_COMPLETE.json").exists():
+            if subset or (receipts / "DOWNLOAD_COMPLETE.json").exists():
                 raise OSError(f"Verified source object missing: {path}")
             time.sleep(4)
 
@@ -193,6 +195,13 @@ def open_task(src, subset=None):
     vocab = {r["task"]:r["task_index"] for r in tasks.to_pylist()}
     assert len(vocab) == len(tasks) == len(set(vocab.values()))
     assert set(vocab) == {r["tasks"][0] for r in rows}
+    # Missing physical tails in the verified v0 snapshot. These source IDs
+    # were quarantined before dense release numbering, not a training split.
+    quarantine = {7133,7163,7277,7315,7412,7415,7417,8016,8019,12061,25337,28216}
+    if subset and set(subset) & quarantine:
+        raise ValueError(f"Quarantined YAM source episodes: {sorted(set(subset)&quarantine)}")
+    if shard is None and subset is None:
+        rows = [r for r in rows if r["episode_index"] not in quarantine]
     if shard is not None:
         rows = [r for r in rows if (r["data/chunk_index"], r["data/file_index"]) == shard]
     rows = sorted((r for r in rows if subset is None or r["episode_index"] in subset), key=lambda r:r["dataset_from_index"])
@@ -225,4 +234,9 @@ def open_task(src, subset=None):
                 yield convert(table, by_id[eid], views[eid], vocab, info["fps"])
                 if subset is not None and eid == rows[-1]["episode_index"]:
                     break
-    return Task(info, tasks, lengths, [v.source for group in views.values() for v in group], episodes(), ready)
+    profile = json.loads((Path(__file__).resolve().parents[2]/"examples/profiles/yam-train.json").read_bytes())
+    plan = Task(info, tasks, lengths, [v.source for group in views.values() for v in group], episodes(), ready, profile)
+    if subset is None and shard is None:
+        from standard55_pipeline.selection import compact
+        return compact(plan)
+    return plan

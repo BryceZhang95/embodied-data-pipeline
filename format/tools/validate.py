@@ -83,11 +83,26 @@ def validate(root,decode=False,samples=5, *, verified_native=None):
                 if np.any(ma[:-1]>ms[1:]):errors.append(f'EP {ep}: action target has unavailable state component')
             if mode=='none' and (ma.any() or action.any()):errors.append(f'EP {ep}: absent action must be zero')
             if custom['data_kind']=='video_only' and any(x.any() for x in arrays.values()):errors.append(f'EP {ep}: video_only 55D not empty')
+            # RoboCOIN keeps the availability mask constant. At the last
+            # observation of each slice the successor target is a zero sentinel.
+            edges=np.zeros(n,dtype=bool)
+            successor=set()
+            if custom.get("successor_boundary")=="zero_without_successor" and "successor_window" in s["source"]:
+                lo,hi=s["source"]["successor_window"]
+                successor=set(s["source"]["successor_slots"])
+                if not 0<=lo<hi<=n or not successor or not successor.issubset(range(55)):
+                    raise ValueError(f'EP {ep}: invalid successor contract')
+                edges[[i for i in (lo-1,hi-1,n-1) if i>=0]]=True
+                ids=sorted(successor)
+                if action[edges][:,ids].any() or not np.array_equal(action[lo:hi-1,ids],state[lo+1:hi,ids]):
+                    errors.append(f'EP {ep}: successor boundary or target mismatch')
             for start,end in [(14,21),(21,28)]:
                 for arr,mask in [(state,ms),(action,ma)]:
                     qm=mask[:,start+3:end]
                     if np.any(qm.any(1)!=qm.all(1)):errors.append(f'EP {ep}: partial quaternion mask')
                     good=qm.all(1)
+                    if arr is action and successor.issuperset(range(start+3,end)):
+                        good &= ~edges
                     if good.any() and not np.allclose(np.linalg.norm(arr[good,start+3:end],axis=1),1,atol=1e-4):errors.append(f'EP {ep}: quaternion normalization')
             for arr,mask in [(state,ms),(action,ma)]:
                 for slot in (28,29):
@@ -124,7 +139,14 @@ def validate(root,decode=False,samples=5, *, verified_native=None):
             if not np.array_equal(sids,expected_sub):errors.append(f'EP {ep}: subtask/frame mismatch')
             if not s.get('video_valid',True) and (ms.any() or ma.any()):errors.append(f'EP {ep}: excluded video supervised')
             invalid=~values(t['qc_sample_valid']).astype(bool)
-            if ms[invalid].any() or ma[invalid].any():errors.append(f'EP {ep}: invalid sample supervised')
+            if custom.get("qc_sample_valid")=="contiguous_training_window":
+                # Retain sensor availability outside the accepted interval, as
+                # required for recovery audits. No holes, including rejected rows.
+                lo,hi=s["source"]["qc_active_window"]
+                keep=(np.arange(n)>=lo)&(np.arange(n)<hi)
+                if not (0<=lo<hi<=n or lo==hi==0) or not np.array_equal(~invalid,keep):
+                    errors.append(f'EP {ep}: QC bit disagrees with accepted training window')
+            elif ms[invalid].any() or ma[invalid].any():errors.append(f'EP {ep}: invalid sample supervised')
             for key,f in info['features'].items():
                 if f['dtype']!='video':continue
                 cam=key.removeprefix('observation.images.');prefix='videos/'+key+'/';r=timing[(ep,cam)]

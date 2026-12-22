@@ -1,5 +1,6 @@
 """Finalize one converted unit under a reviewed semantic profile, preserving its physical labels."""
 import json
+import re
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -80,12 +81,23 @@ def handoff(work, out, destination, *, qc=True):
     keys = ["episode_index","frame_index","subtask_index","mask_language",*mask_keys]
     cursors = {}
     with ExitStack() as files:
+        tracks = {}
         if qc:
             q = files.enter_context((out/"episode-qc.jsonl").open("w"))
             ix = files.enter_context((out/"meta/unified_train_index.jsonl").open("w"))
         for row in rows:
             eid = row["episode_index"]
             old = indexes.pop(eid)
+            # Keep additional annotations on the full observation clock.
+            # Never overwrite the primary vocabulary or per-frame labels.
+            for name, track in published[eid]["source"].get("auxiliary_annotations", {}).items():
+                if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+                    raise ValueError(f"Invalid secondary annotation name: {name}")
+                if name not in tracks:
+                    directory=out/"meta/annotations"
+                    directory.mkdir(exist_ok=True)
+                    tracks[name]=files.enter_context((directory/(name+".jsonl")).open("x"))
+                print(json.dumps(dict(track,episode_index=eid),ensure_ascii=False,allow_nan=False),file=tracks[name])
             if qc:
                 record = ledger.pop(eid)
                 if Path(record["lerobot_path"]).resolve() != src.resolve():

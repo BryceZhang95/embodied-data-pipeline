@@ -16,6 +16,7 @@ cat "$demo/result/standard_v3/pick/SUCCESS.json"
 
 | 现在要做什么 | 入口 |
 |---|---|
+| 抽几集对照旧版，检查是否有偏差 | [六库输入目录及命令](docs/adapter.md#复现已有库先挑几集) · [回归结果](docs/six-dataset-regression.md) |
 | 写新适配器，使用统一入口 | [适配器指南](docs/adapter.md) · [最小原始数据示例](standard55_pipeline/adapters/example_raw.py) |
 | 维护分开运行的转换与验收作业 | [分阶段入口和视频复用](docs/onboarding.md) |
 | ABC / YAM 整库处理完成后，一次性后处理 | [后处理命令和完成判据](docs/postprocess.md) |
